@@ -224,7 +224,8 @@ Si può calcolare direttamente dagli alberi sintattici:
 $$P_G = \sum_{w \in \Sigma^*} \sum_{T \in Tree_G(w)} P_G(T) = \sum_{T \in Tree_G} P_G(T)$$
 dove $Tree_G$ è l'insieme di **tutti** gli alberi sintattici di $G$.
 
-Significato: è la probabilità totale che il processo di derivazione **termini con successo**, producendo un vero albero sintattico $T$, cioè un albero **finito** che genera una stringa $w \in \Sigma^*$.
+> [!quote] Significato 
+>  È la probabilità totale che il processo di derivazione **termini con successo**, producendo un vero albero sintattico $T$, cioè un albero **finito** che genera una stringa $w \in \Sigma^*$.
 
 ### PCFG consistente
 

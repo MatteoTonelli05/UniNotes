@@ -227,23 +227,18 @@ dove $Tree_G$ è l'insieme di **tutti** gli alberi sintattici di $G$.
 > [!quote] Significato 
 >  È la probabilità totale che il processo di derivazione **termini con successo**, producendo un vero albero sintattico $T$, cioè un albero **finito** che genera una stringa $w \in \Sigma^*$.
 
-### PCFG consistente
+### Consistenza
 
-Una PCFG $G$ è **consistente** se $P_G = 1$:
-
-$$P_G = \sum_{w \in \Sigma^*} P_G(w) = 1$$
-
-Una PCFG consistente rappresenta:
-
-- un **linguaggio formale probabilistico**, la distribuzione $P_G(w)$ su $\Sigma^*$ definita da $P_G(w) = \sum_{T \in Tree_G(w)} P_G(T)$;
-- anche una **distribuzione $P_G(T)$ sugli alberi sintattici** $T \in Tree_G$.
-
-Esempi:
-
-- tiny English PCFG: $P_G = 1$, quindi **consistente**;
-- l'esempio con $A \to A$: $P_G = 0.4$, quindi **non consistente**.
-
-### Condizione necessaria per la consistenza
+> [!abstract] **PCFG consistenti**
+> Una PCFG $G$ è **consistente** se la sua probabilità di terminazione $P_G$ vale 1
+> > [!question] Perchè ci interessa?
+> > Se $G$ è consistente, $G$ rappresenta
+> > 1. Un linguaggio formale probabilistico: la funzione
+> >$$P_G(w) = \sum_{T \in Tree_G(w)} P_G(T)$$
+> >è una distribuzione su $\Sigma^*$ (le probabilità di tutte le frasi sommano a 1).
+> >
+> >2. Una distribuzione sugli alberi sintattici: $P_G(T)$ per $T \in Tree_G$ (anche le probabilità di tutti gli alberi sommano a 1
+#### Condizione necessaria per la consistenza
 
 > **Ogni variabile raggiungibile è generante.**
 

@@ -517,31 +517,33 @@ Un **HMM** è una **5-upla** $(Q, \Sigma, \delta, E, \pi)$, dove:
 >>[!example] Esempio
 >>Dentro un edificio c'è una persona che non vede il tempo, vede solo se la gente ha l'ombrello. Se piove, quasi tutti ce l'hanno (0.9); se c'è il sole, pochi (0.2). Il tempo è lo stato nascosto, l'ombrello è l'osservazione._
 
-### Generare sequenze di osservazioni
+#### Inferenza negli HMM
+
+> [!abstract] **Inferenza** negli HMM  
+> Data una sequenza di osservazioni (una stringa, per esempio $w = true\ false\ true\ true$), determinare la probabilità di una **sequenza di stati nascosti**. È l'analogo del **parsing** nelle PCFG, dove da una frase si ricava l'albero.
 
 - Gli **stati nascosti** rappresentano **categorie** che generano osservazioni: il giorno Sunny o Rainy nel mondo esterno che genera le osservazioni dell'ombrello (fatte, per esempio, da dentro un edificio).
 - Anche le **categorie lessicali** che generano parole/token: le emissioni sono come le produzioni delle categorie lessicali in una PCFG.
 - Gli HMM generano **sequenze di osservazioni**.
 - L'**inferenza** negli HMM è il problema di determinare la probabilità di una **sequenza di stati nascosti** a partire da una sequenza di osservazioni (rappresentata da una stringa, per esempio $w = true\ false\ true\ true$). Come l'inferenza degli alberi sintattici nelle PCFG (**parsing** di $w$).
 
-### Probabilità di generare una stringa via una sequenza di stati
+#### Probabilità di generare una stringa via una sequenza di stati
 
-Stringa $w = o_{1:N}$ (osservazioni $o_1, \dots, o_N$), tramite una sequenza di stati $Seq = Categ_{1:N}$:
+Per una stringa $w = o_1 \dots o_N$ generata attraverso una sequenza di stati $Seq = Categ_1 \dots Categ_N$:
 
 $$P(Seq, w) = P(Seq)\, P(w \mid Seq) = P(Seq) \prod_{i=1}^{N(w)} P(o_i \mid Categ_i)$$
 
 dove $N(w) = |w| = N$ è il numero di osservazioni necessarie.
 
+> [!hint] Si moltiplicano due cose: la probabilità della **storia degli stati** e la probabilità che **ogni stato emetta la sua osservazione**.
+
 **Esempio:** $w = true\ false\ true\ true$ via $Seq = Sunny \to Sunny \to Rainy \to Rainy$:
 
 - sequenza di stati: $P(Seq) = 0.7 \cdot 0.8 \cdot 0.2 \cdot 0.6 = 0.0672$;
 - emissioni: $P(w \mid Seq) = 0.2 \cdot 0.8 \cdot 0.9 \cdot 0.9$ (Sunny emette $true$: 0.2; Sunny emette $false$: 0.8; Rainy emette $true$: 0.9; Rainy emette $true$: 0.9);
-
 $$P(Seq, w) = 0.0672 \cdot 0.2 \cdot 0.8 \cdot 0.9 \cdot 0.9 = 0.00870912$$
 
-Corrisponde a quanto si fa per la probabilità $P(T)$ di un albero di una PCFG: si **moltiplicano le probabilità** (stessa assunzione di indipendenza).
-
-### Probabilità totale
+#### Probabilità totale
 
 Ogni stringa $w$ può essere generata da **più sequenze di stati** $Seq$ (in numero **esponenziale**). Quella sopra è, come si vedrà, **quella che dà la probabilità di generazione massima** per $w = true\ false\ true\ true$.
 

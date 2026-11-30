@@ -480,32 +480,27 @@ Questo insieme forma il cosiddetto **sensor model**. L'estensione dell'MDP si ch
 
 ### Catena di Markov
 
-Una **catena di Markov** è un automa a stati finiti probabilistico **senza etichette sulle transizioni e senza stati finali**: per ogni stato c'è una distribuzione di probabilità sulle transizioni uscenti.
+Una **catena di Markov** è un automa a stati finiti probabilistico (PFA) **senza etichette sulle transizioni e senza stati finali**: per ogni stato c'è una distribuzione di probabilità sulle transizioni uscenti.
 
 Una **catena di Markov a tempo discreto (MC)** è una **tripla** $(Q, \delta, \pi)$, dove:
 
 - $Q$ è un insieme finito di **stati**;
-- $\delta$ è una **funzione di transizione** dagli stati $Q$ a distribuzioni di probabilità su $Q$;
-- $\pi$ è una **distribuzione di probabilità iniziale** su $Q$.
+- $\delta$ è, per ogni stato, una **distribuzione di probabilità sugli stati successivi** (le probabilità uscenti da ogni stato sommano a 1);
+- $\pi$ è una **distribuzione di probabilità iniziale** su $Q$ (la probabilità di partire da ciascun stato).
 
-### Esempio: giorno soleggiato / piovoso
-
-$Q = \{Sunny, Rainy\}$, con:
-![[Pasted image 20261130130050.png|389]]
-
-(Ogni riga di uscita somma a 1: $0.8 + 0.2 = 1$, $0.6 + 0.4 = 1$, $0.7 + 0.3 = 1$.)
-
-### Probabilità di una sequenza di stati
-
-$Seq = Sunny \to Sunny \to Rainy \to Rainy$:
-
-$$P(Seq) = 0.7 \cdot 0.8 \cdot 0.2 \cdot 0.6 = 0.0672$$
-
-(prima probabilità iniziale, poi le tre transizioni). Se si fissa una lunghezza $k$, $P(Seq)$ è una **distribuzione di probabilità su tutte le sequenze $Seq$ di lunghezza $k$**.
+> [!example] Giorno soleggiato / Piovoso
+>
+>$Q = \{Sunny, Rainy\}$, con:
+>
+>![[Pasted image 20261130130050.png|389]]
+>
+> Quindi per calcolare la probabilità di una sequenza 
+$$Seq = Sunny \to Sunny \to Rainy \to Rainy$$$$P(Seq) = 0.7 \cdot 0.8 \cdot 0.2 \cdot 0.6 = 0.0672$$
 
 ### Aggiungere le emissioni: HMM
 
-Per ottenere automi a stati finiti probabilistici che **generano dati**, bisogna aggiungere alle catene di Markov un **alfabeto $\Sigma$** per i simboli delle sequenze generate.
+> [!abstract] Idea
+> Per ottenere automi a stati finiti probabilistici che **generano dati**, bisogna aggiungere alle catene di Markov un **alfabeto $\Sigma$** per i simboli delle sequenze generate.
 
 Gli **HMM**, invece di usare i simboli di $\Sigma$ come etichette delle transizioni (come nei PFA), **associano a ogni stato delle emissioni probabilistiche** di simboli di $\Sigma$.
 
@@ -515,20 +510,10 @@ Un **HMM** è una **5-upla** $(Q, \Sigma, \delta, E, \pi)$, dove:
 - $\Sigma$ sono i simboli dell'alfabeto, detti **osservazioni**;
 - $E$ è una **funzione di emissione** dagli stati $Q$ a distribuzioni di probabilità sulle osservazioni $\Sigma$.
 
-Graficamente le emissioni (da stati a osservazioni) si rappresentano con frecce come le transizioni (nelle slide: **frecce tratteggiate**).
+![[Pasted image 20261130133121.png|454]]_**Lettura**: chi osserva dall'interno non vede il tempo, vede solo se la gente ha l'ombrello. Se piove, quasi tutti ce l'hanno (0.9); se c'è il sole, pochi (0.2). Il tempo è lo stato nascosto, l'ombrello è l'osservazione._
 
-**Perché "hidden":** si assume di **non poter osservare direttamente gli stati** (sono *nascosti*), ma solo i loro effetti, tramite le osservazioni. Come nei POMDP: per questo la funzione di emissione si chiama anche **sensor model**.
-
-### Esempio di HMM
-
-$(Q, \delta, \pi)$ è la catena Sunny/Rainy di prima; un'osservazione è: **una persona porta l'ombrello o no**, quindi $\Sigma = \{true, false\}$.
-
-| Stato | $P(true)$ | $P(false)$ |
-|---|---|---|
-| $Sunny$ | 0.2 | 0.8 |
-| $Rainy$ | 0.9 | 0.1 |
-
-(Con $\delta$ e $\pi$ come nella catena di Markov di sopra.)
+> [!question] **Perché "hidden"?** 
+> Si assume di **non poter osservare direttamente gli stati**, ma solo i loro effetti, cioè le osservazioni. È la stessa idea dei POMDP, e per questo la funzione di emissione si chiama anche **sensor model**.
 
 ### Generare sequenze di osservazioni
 
@@ -704,15 +689,14 @@ Rispetto all'esempio dell'ombrello (osservazioni: ombrello sì/no; stati nascost
 
 ## 17. I compiti dei generative model
 
-Compiti (calcolabili) di un generative model:
-
 ### Generation (generazione)
 
-**Campionamento** (*sampling*) di valori dello spazio dei dati (e dei valori nascosti / di classificazione). Esempi:
+**Campionamento** (*sampling*) di valori dello spazio dei dati (e dei valori nascosti / di classificazione). 
 
-- modello **PCFG**: campionare una frase (insieme all'albero sintattico usato per generarla);
-- modello **Mixture of BOW**: campionare una frase (insieme alla categoria usata per generarla);
-- modello **HMM**: campionare una sequenza di osservazioni (insieme alla sequenza di categorie usata per generarla).
+> [!example] Esempi:
+>- modello **PCFG**: campionare una frase (insieme all'albero sintattico usato per generarla);
+>- modello **Mixture of BOW**: campionare una frase (insieme alla categoria usata per generarla);
+>- modello **HMM**: campionare una sequenza di osservazioni (insieme alla sequenza di categorie usata per generarla).
 
 ### Inference (inferenza)
 

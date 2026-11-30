@@ -396,9 +396,7 @@ Quindi, al posto della generazione ad albero, una **generazione sequenziale da s
 ### Formule
 
 Probabilità di generare una stringa $w = t_{1:N}$ (sequenza di $N$ token $t_1, \dots, t_N$) più $t_{N+1} = \langle EOS \rangle$ **tramite una categoria** $Categ$:
-
 $$P(Categ, w) = P(Categ)\, P(w \mid Categ) = P(Categ) \prod_{i=1}^{N(w)} P(t_i \mid Categ)$$
-
 dove $N(w) = |w| + 1 = N + 1$ è il **numero di token necessari** per generare $w$ (compreso $\langle EOS \rangle$).
 
 È la stessa cosa che si fa per $P(T)$ in una PCFG: si **moltiplicano le probabilità di tutte le scelte**, con la stessa **assunzione di indipendenza** (la scelta dell'$i$-esimo token).
@@ -409,7 +407,7 @@ $$P(w) = \sum_{Categ} P(Categ, w)$$
 
 È questo il linguaggio formale probabilistico rappresentato.
 
-### È un modello utile?
+> [!question] È un modello utile?
 
 - Assumere che ogni parola sia **indipendente dalle altre** è chiaramente **irrealistico**: il modello **può generare frasi inglesi scorrette**.
 - È però **buono a classificare** una frase data: nell'esempio la generazione via Weather risulta la più probabile. È analogo a inferire la probabilità degli alberi di una frase $w$ nelle PCFG (**parsing**).

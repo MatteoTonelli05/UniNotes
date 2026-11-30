@@ -14,29 +14,76 @@
 ## Ciclo dell'innovazione
 
 ![[Pasted image 20261123164006.png]]
-Solitamente nelle aziende occidentali il ciclo ha la tempistica dell'anno
+> [!important] Non necessariamente le quattro fasi sono *eseguite in maniera sequenziale*.
+>- Alcune fasi potrebbero essere ***sovrapposte***, come per esempio l'*attuazione* e la *verifica*, poco prima della scadenza del progetto si inizia ad eseguire l'analisi dell'as-is.
+>- Si può partire da ***qualsiasi dei 4 punti*** del ciclo
 
-1. **PIANIFICAZIONE:** Si formalizzano le strategie, si validano i progetti selezionati e si assegnano:
-	  - priorità di intervento;
-	  - risorse, budget e valore economico;
-	  - tempistiche e responsabilità.
-        
-2. **ATTUAZIONE (o Realizzazione):** È la fase operativa più lunga (spesso pluriennale per i progetti strategici), in cui si eseguono gli studi di fattibilità, si acquisiscono/sviluppano i sistemi dal mercato e si erogano i servizi.
-    
-3. **VERIFICA:** Si raccolgono dati e misure per monitorare e diagnosticare lo stato attuale (**as-is**) di processi, risorse informative e sistemi informatici (efficacia, efficienza, qualità e costi), individuando eventuali criticità.
-    
-4. **INTERVENTO:** Sulla base della diagnosi precedente, si progettano e avviano le azioni correttive (**to-be**), ovvero la reingegnerizzazione dei processi di servizio e l'adeguamento delle infrastrutture informatiche.
+Generalmente il ciclo dura ***un anno***.
+- Il termine *ciclo* vuole enfatizzare la ***ripetitività delle fasi*** che si devono ripetere durante la vita dell'azienda.
+### Esecuzione
+
+> [!hint] Pianificazione
+> La ***pianificazione*** definisce il *primo periodo*, momento in cui un’azienda definisce in modo strategico come innovare e migliorare i suoi processi
+
+- Prendiamo una serie di *potenziali iniziative*, che sono stati pensati nelle fasi precedenti
+- in base alle scelte strategiche dell'associazione si da una **priorità**
+- definizione degli impegni e delle risorse necessarie per i progetti in base agli obbiettivi aziendali
+
+> [!todo] Attuazione
+> Durante la fase di ***attuazione*** vengono svolte le attività di progetto.
+> Momento in cui le idee e strategie pianificate vengono realizzate, è la *fase più lunga*.
+
+- Studio di Fattibilità
+- Definizione di progetti esecutivi
+- Acquisizione di prodotti e servizi dal mercato
+- Realizzazione dei progetti
+- Conduzione operativa dei sistemi e manutenzione
+
+> [!check] Verifica
+> ***Verifica*** dello stato di "*salute*" dei processi aziendali e dei servizi.
+> Verifico effettivamente lo **stato intero dell'azienda**.
+
+Analisi e diagnosi dell'as-is, raccolgo tutte le informazioni necessarie come:
+- dove sono più carente/scoperto
+- dove la tecnologia è più arretrata
+
+> [!caution] Intervento
+> La fase di ***intervento*** è la parte un po' più creativa, si propone una lista di iniziative su processi o `SI` da applicare al prossimo ciclo di pianificazione
+
+Raccolgo le info dalle varie sezioni aziendali e **definisco nuovi progetti**.
+- Definizione di *possibili interventi*.
+- In questa fase esco con una **serie di progetti** con *stime* dei costi e dei tempi, che porto nuovamente in fase di pianificazione.
+
+> [!example]  Acquisto di un nuovo software o l'integrazione di una base di dati
+
+A partire da una diagnosi cerco di capire quali attività devono essere fatte poiché l'innovazione venga implementata veramente.
+- Pensare nella pratica il cambiamento.
 
 ---
-
 ## Definizione degli obiettivi
 
-Per assicurare il raggiungimento degli obiettivi è necessario formalizzare responsabilità, tempi e priorità nel **piano di informatizzazione**, approvato dai vertici decisionali.
+Per assicurare il raggiungimento degli obiettivi è necessario formalizzare responsabilità, tempi e priorità nel **PIANO DI INFORMATIZZAZIONE**, approvato dai vertici decisionali.
 
-| Tipo di Piano | Orizzonte Temporale | Contenuto e Scopo |
-| --- | --- | --- |
-| **Piano Strategico** | **3 - 5 anni** | Dà unitarietà evitando sistemi frammentati e incompatibili. Contiene obiettivi strategici, architetture tecnologiche/applicative di riferimento e grandi progetti. Spesso gestito **a scorrimento** (aggiornato annualmente). |
-| **Piano Operativo** | **1 anno** | Dettaglia gli interventi previsti dal piano strategico per l'esercizio in corso e introduce eventuali elementi correttivi. |
+> [!question] Cos'è il piano di informatizzazione?
+> 
+##### **Piano Strategico**
+
+- **Orizzonte temporale:** 3–5 anni.
+- **Contenuto e scopo:**
+    - Dà unitarietà, evitando sistemi frammentati e incompatibili.
+    - Contiene:
+        - Obiettivi strategici.
+        - Architetture tecnologiche e applicative di riferimento.
+        - Grandi progetti.
+    - È spesso gestito **a scorrimento**, ovvero aggiornato annualmente
+
+##### **Piano Operativo**
+
+- **Orizzonte temporale:** 1 anno.
+- **Contenuto e scopo:**
+    - Dettaglia gli interventi previsti dal Piano Strategico per l'esercizio in corso.
+    - Introduce eventuali elementi correttivi.
+
 
 ### Approcci alla definizione: Top-Down vs Bottom-Up
 

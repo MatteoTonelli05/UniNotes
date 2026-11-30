@@ -468,22 +468,15 @@ Un **MDP** è una **6-upla** $(Q, \Sigma, \delta, R, \pi, F)$, dove:
 
 ### POMDP
 
+> [!warning] L'MDP pretende che l'agente abbia tutta la rete di pesi visibile 
+
 Spesso l'agente ha una **visibilità parziale** dello stato dell'ambiente: nel Wumpus world lo osserva (e ne deduce parti) solo tramite i **sensori** (Stench, Breeze, Glitter, Bump, Scream). Un'**osservazione** è un insieme di questi valori.
-
-In questo caso gli **stati dell'MDP sono nascosti** all'agente e si associano loro **osservazioni probabilistiche**:
-
-- agli **stati**, per esempio per Stench, Breeze e Glitter;
-- ed eventualmente anche alle **azioni** eseguite per arrivarci, per esempio per Bump (azione Forward) e Scream (azione Shoot).
 
 Questo insieme forma il cosiddetto **sensor model**. L'estensione dell'MDP si chiama **POMDP** (*Partially Observable Markov Decision Process*).
 
-Collegamento con quello che segue: l'idea di "stati nascosti + osservazioni" è proprio quella degli **HMM**.
-
 ---
 
-## 13. Catene di Markov e Hidden Markov Model
-
-Obiettivo: una versione probabilistica degli automi a stati finiti che sia davvero **generativa**. Servono prima le **catene di Markov**, poi gli **HMM**.
+## Catene di Markov e Hidden Markov Model
 
 ### Catena di Markov
 
@@ -498,15 +491,7 @@ Una **catena di Markov a tempo discreto (MC)** è una **tripla** $(Q, \delta, \p
 ### Esempio: giorno soleggiato / piovoso
 
 $Q = \{Sunny, Rainy\}$, con:
-
-| | Valore |
-|---|---|
-| $\pi(Sunny)$ | 0.7 |
-| $\pi(Rainy)$ | 0.3 |
-| $\delta(Sunny \to Sunny)$ | 0.8 |
-| $\delta(Sunny \to Rainy)$ | 0.2 |
-| $\delta(Rainy \to Rainy)$ | 0.6 |
-| $\delta(Rainy \to Sunny)$ | 0.4 |
+![[Pasted image 20261130130050.png|389]]
 
 (Ogni riga di uscita somma a 1: $0.8 + 0.2 = 1$, $0.6 + 0.4 = 1$, $0.7 + 0.3 = 1$.)
 

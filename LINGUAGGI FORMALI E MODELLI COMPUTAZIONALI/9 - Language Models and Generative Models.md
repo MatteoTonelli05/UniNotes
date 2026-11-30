@@ -575,7 +575,7 @@ Il Mixture of BOW è semplicemente un terminating HMM in cui gli stati sono le c
 - ogni stato ha un **self-loop con probabilità 1**;
 - le **emissioni** di ogni stato sono le probabilità condizionate sui token di ciascuna categoria del Mixture of BOW.
 
-Nell'esempio: stati $Business$ (iniziale 0.6) e $Weather$ (iniziale 0.4), ciascuno con self-loop di probabilità 1; $Business$ emette $\langle EOS \rangle$ con 0.08, $[cloudy]$ con 0.01, $[continued]$ con 0.04, ...; $Weather$ emette $\langle EOS \rangle$ con 0.08, $[cloudy]$ con 0.16, $[continued]$ con 0.04, ...
+![[Pasted image 20261130153345.png|498]]
 
 ### Non tutti i terminating HMM sono consistenti
 

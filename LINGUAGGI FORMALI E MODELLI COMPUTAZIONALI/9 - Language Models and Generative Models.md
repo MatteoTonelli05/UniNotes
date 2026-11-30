@@ -254,19 +254,19 @@ dove $Tree_G$ è l'insieme di **tutti** gli alberi sintattici di $G$.
 
 #### La condizione NON è sufficiente
 
-Esempio di PCFG non consistente dove **ogni variabile raggiungibile è generante**:
-
-$$\begin{align} S &\to a\ [0.4] \\ S &\to S\ S\ [0.6] \end{align}$$
-
-$P_G$ (cioè la probabilità di terminazione di $S$) deve soddisfare, perché le due $S$ vengono sostituite **in modo indipendente**:
-
-$$P_G = 0.4 + 0.6 \cdot P_G \cdot P_G$$
-
-Lettura: o si usa $S \to a$ (probabilità 0.4), oppure $S \to SS$ (0.6) e **entrambe** le $S$ devono terminare (probabilità $P_G \cdot P_G$).
-
-L'equazione $0.6\,P^2 - P + 0.4 = 0$ ha **due soluzioni**: $P = 1$ e $P = \tfrac{2}{3}$. Verifica per $\tfrac{2}{3}$:
-
-$$0.4 + 0.6 \cdot \left(\tfrac{2}{3}\right)^2 = \tfrac{4}{10} + \tfrac{6}{10}\cdot\tfrac{4}{9} = \tfrac{4}{10} + \tfrac{4}{15} = \tfrac{12}{30} + \tfrac{8}{30} = \tfrac{20}{30} = \tfrac{2}{3}$$
+> [!example] Esempio di PCFG non consistente dove **ogni variabile raggiungibile è generante**:
+>
+>$$\begin{align} S &\to a\ [0.4] \\ S &\to S\ S\ [0.6] \end{align}$$
+>
+>$P_G$ (cioè la probabilità di terminazione di $S$) deve soddisfare, perché le due $S$ vengono sostituite **in modo indipendente**:
+>
+>$$P_G = 0.4 + 0.6 \cdot P_G \cdot P_G$$
+>
+>Lettura: o si usa $S \to a$ (probabilità 0.4), oppure $S \to SS$ (0.6) e **entrambe** le $S$ devono terminare (probabilità $P_G \cdot P_G$).
+>
+>L'equazione $0.6\,P^2 - P + 0.4 = 0$ ha **due soluzioni**: $P = 1$ e $P = \tfrac{2}{3}$. Verifica per $\tfrac{2}{3}$:
+>
+>$$0.4 + 0.6 \cdot \left(\tfrac{2}{3}\right)^2 = \tfrac{4}{10} + \tfrac{6}{10}\cdot\tfrac{4}{9} = \tfrac{4}{10} + \tfrac{4}{15} = \tfrac{12}{30} + \tfrac{8}{30} = \tfrac{20}{30} = \tfrac{2}{3}$$
 
 **Qual è quella giusta?** $P_G$ si calcola **sommando progressivamente le probabilità di tutti gli alberi**:
 

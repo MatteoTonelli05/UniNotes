@@ -448,22 +448,23 @@ Un **MDP** è una **6-upla** $(Q, \Sigma, \delta, R, \pi, F)$, dove:
 - $(Q, \Sigma, \delta, \pi, F)$ è un **PFA**;
 - $R$ è una **funzione di ricompensa** (*reward*) dalle transizioni del PFA $Q \times \Sigma \times Q$ ai numeri reali $\mathbb{R}$: assegna una ricompensa $r$ positiva, nulla (assente) o negativa a ogni transizione $s \xrightarrow{a} s'$.
 ![[Pasted image 20261130123601.png|511]]
-### Come interagisce un agente con un MDP
+#### Come interagisce un agente con un MDP
 
-1.1 L'agente sceglie un'**azione** secondo una **policy** (per esempio nel Wumpus world: *TurnLeft, TurnRight, Forward, Grab, Shoot, Climb*).
-- L'MDP riceve in input l'azione (come i simboli di una stringa in un automa a stati finiti standard) e **reagisce** passando a un nuovo stato e dando una **ricompensa** (per esempio oro $+1000$, morte $-1000$, $-1$ per passo, $-10$ per la freccia).
-- L'agente **impara dalla ricompensa** e **aggiorna la policy**.
+1. L'agente sceglie un'**azione** secondo una **policy** (per esempio nel Wumpus world: *TurnLeft, TurnRight, Forward, Grab, Shoot, Climb*).
+2. L'MDP riceve in input l'azione (come i simboli di una stringa in un automa a stati finiti standard) e **reagisce** passando a un nuovo stato e dando una **ricompensa** (per esempio oro $+1000$, morte $-1000$, $-1$ per passo, $-10$ per la freccia).
+3. L'agente **impara dalla ricompensa** e **aggiorna la policy**.
 
-### Il Wumpus World (PEAS)
 
-Il Wumpus world è l'ambiente d'esempio del libro. Descrizione **PEAS** (*Performance, Environment, Actuators, Sensors*):
-
-| PEAS | Contenuto | Ruolo nel modello MDP |
-|---|---|---|
-| **Performance measure** | uscire dalla caverna con l'oro $+1000$; cadere in una buca o essere mangiati dal wumpus $-1000$; $-1$ per passo; $-10$ per l'uso della freccia | **reward** |
-| **Environment** | griglia $4 \times 4$ di stanze circondata da muri; l'agente parte da $[1,1]$; le altre caselle contengono a caso 1 wumpus, 1 oro e delle buche | **stato** |
-| **Actuators** | TurnLeft ($90°$), TurnRight ($90°$), Forward (1 passo), Grab (prende l'oro se è nella stessa casella), Shoot (spara l'unica freccia in linea retta e uccide il wumpus se lo colpisce), Climb (esce solo da $[1,1]$) | **azioni** |
-| **Sensors** | Stench (nella casella direttamente, non in diagonale, adiacente al wumpus), Breeze (adiacente a una buca), Glitter (nella casella dell'oro), Bump (urto contro un muro), Scream (percepito ovunque quando il wumpus è ucciso) | **come si modellano?** (vedi POMDP) |
+> [!hint] Il Wumpus World
+> È un **gioco-esempio classico** dell'intelligenza artificiale (dal libro di Russell e Norvig). Serve come piccolo mondo in cui far muovere un **agente** (un programma) per studiare come ragiona e agisce.
+>
+> Lo scenario è una **caverna** a griglia **4×4** di stanze, circondata da muri. L'agente parte nella casella **[1,1]**. Nelle altre caselle ci sono, a caso:
+>
+>- **1 wumpus**: un mostro che mangia l'agente se entra nella sua casella;
+>- **1 mucchio d'oro**;
+>- delle **buche** (_pit_) in cui si cade.
+>
+>**Obiettivo:** prendere l'oro e uscire dalla caverna (solo da [1,1]) senza morire.
 
 ### POMDP
 

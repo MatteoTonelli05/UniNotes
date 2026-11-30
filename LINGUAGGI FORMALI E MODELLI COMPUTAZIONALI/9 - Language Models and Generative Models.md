@@ -353,14 +353,7 @@ Il **sequence modeling** considera uno spazio di dati in cui ogni dato è una **
 ## Mixture of Bag-of-Words (BOW)
 
 > [!abstract] Idea
-
-Esempio semplice: delle **categorie** (business, weather, ...) per classificare le frasi (stringhe in $\Sigma^*$), e la generazione della frase basata su questi parametri:
-
-- una **distribuzione di probabilità sulle categorie** (finite), usata **prima** per scegliere la categoria della frase intera (per esempio *weather*);
-- un **bag-of-words** (distribuzione di probabilità sulle parole) **per ogni categoria**:
-  - ogni parola è su un foglietto dentro il sacchetto; più la parola è comune, più foglietti ha (duplicati);
-  - si usa **solo** il sacchetto della categoria scelta, per generare **tutte** le parole della frase;
-  - si pesca una parola a caso (sarà la prima della frase), si **rimette** nel sacchetto, si pesca la seconda, ecc.
+> È il modello di linguaggio **più semplice** possibile: scegli un **argomento** per l'intera frase, poi generi le parole **una alla volta, pescandole a caso** da un "sacchetto" di parole tipico di quell'argomento. Le parole non dipendono l'una dall'altra, ma solo dall'argomento.
 
 ### Confronto con le PCFG
 

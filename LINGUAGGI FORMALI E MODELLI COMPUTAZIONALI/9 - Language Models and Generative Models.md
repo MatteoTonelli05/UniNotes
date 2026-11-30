@@ -324,18 +324,20 @@ Ovviamente:
 > [!example] Per una PCFG consistente, i **parametri** del modello sono le **probabilità associate alle produzioni**.
 
 
-Inoltre, i modelli che generano le stringhe $w$ **attraverso valori di classificazione** (come le categorie sintattiche e lessicali negli alberi di una PCFG) rappresentano:
-
-- non solo una distribuzione di probabilità $P(w)$ sulle stringhe,
-- ma anche una distribuzione sulle **strutture generate** (per esempio $P_G(T)$ sugli alberi $T$).
+Inoltre, 
 ### Generative (sequence) model
 
 I language model sono un caso particolare di una classe più ampia: i **generative model**.
 
 Un **generative model** è una **rappresentazione finita**, tramite parametri, di una **distribuzione di probabilità**
+- su uno **spazio di dati** (possibilmente infinito)
+- su **valori di classificazione / etichette** collegati. (se presenti nel modello)
 
-- su uno **spazio di dati** (possibilmente infinito) e, quando presenti nel modello,
-- su **valori di classificazione / etichette** collegati.
+> [!example] Esempio
+> i modelli che generano le stringhe $w$ **attraverso valori di classificazione** (come le categorie sintattiche e lessicali negli alberi di una PCFG) rappresentano:
+>
+>- non solo una distribuzione di probabilità $P(w)$ sulle stringhe,
+>- ma anche una distribuzione sulle **strutture generate** (per esempio $P_G(T)$ sugli alberi $T$).
 
 Il **sequence modeling** considera uno spazio di dati in cui ogni dato è una **sequenza ordinata di simboli**. Se le sequenze hanno lunghezza non limitata, lo spazio dei dati è **infinito**.
 
@@ -343,13 +345,14 @@ Il **sequence modeling** considera uno spazio di dati in cui ogni dato è una **
 
 > Un **language model** è un generative model il cui spazio dei dati è $\Sigma^*$, cioè sequenze illimitate di token in $\Sigma$.
 
-Esempio: una PCFG consistente $G$ rappresenta una distribuzione $P_G(T)$ sugli alberi, che includono le stringhe di $\Sigma^*$ (spazio dei dati); i valori di classificazione sono le **categorie lessicali e sintattiche** usate per generarle.
+> [!example] Esempio 
+> Una PCFG consistente $G$ rappresenta una distribuzione $P_G(T)$ sugli alberi, che includono le stringhe di $\Sigma^*$ (spazio dei dati); i valori di classificazione sono le **categorie lessicali e sintattiche** usate per generarle.
 
 ---
 
-## 11. Mixture of Bag-of-Words (BOW)
+## Mixture of Bag-of-Words (BOW)
 
-### Idea
+> [!abstract] Idea
 
 Esempio semplice: delle **categorie** (business, weather, ...) per classificare le frasi (stringhe in $\Sigma^*$), e la generazione della frase basata su questi parametri:
 

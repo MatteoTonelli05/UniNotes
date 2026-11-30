@@ -313,15 +313,14 @@ Ovviamente:
 
 ---
 
-## 10. Language models e generative models
+## Language models e generative models
 
-### Language model (introduzione)
+### Introduzione
 
-Un **language model** probabilistico permette di **rappresentare in modo finito**, tramite **parametri del modello**, un linguaggio formale probabilistico $P$ (che in generale è infinito).
+> [!abstract] Un **language model** probabilistico permette di **rappresentare in modo finito**, tramite **parametri del modello**, un linguaggio formale probabilistico $P$ (che in generale è infinito).
 
-- Esempio: una PCFG consistente. I **parametri** del modello sono le **probabilità associate alle produzioni**.
-- Anche una PRG è quindi un language model.
-- Altri esempi: **Mixture of Bag-of-Words** (in generale modelli **n-gram**), **Hidden Markov Model**, **Recurrent Neural Network**, **LLM / Transformer**, ...
+> [!example] Per una PCFG consistente, i **parametri** del modello sono le **probabilità associate alle produzioni**.
+
 
 Inoltre, i modelli che generano le stringhe $w$ **attraverso valori di classificazione** (come le categorie sintattiche e lessicali negli alberi di una PCFG) rappresentano:
 
@@ -779,22 +778,3 @@ Dato un valore dello spazio dei dati:
 - **apprendimento supervisionato**, per modelli con valori nascosti/di classificazione (etichette): il dataset contiene valori dello spazio dei dati **annotati/etichettati**;
 - per i language model il dataset si chiama **corpus di frasi**.
 
----
-
-## Da ricordare
-
-- **Phrase structure grammar** = CFG; NP, VP sono variabili; i terminali sono i **token**.
-- **Tokenizzazione**: il testo diventa una stringa in $\Sigma^*$ con $\Sigma$ = vocabolario + punteggiatura.
-- **PCFG** $= (V, \Sigma, P, S, D)$: ogni produzione ha una probabilità e per ogni variabile le probabilità **sommano a 1**.
-- **Probabilità di derivazione / albero** = prodotto delle probabilità delle produzioni. **Probabilità di una stringa** $P_G(w)$ = **somma** sulle probabilità dei suoi alberi (esempio "I can fish": $0.00096 + 0.0002304 = 0.0011904$). L'albero più probabile risolve l'ambiguità.
-- **Linguaggio formale probabilistico** = distribuzione $P$ su $\Sigma^*$ con $\sum_w P(w) = 1$. **Linguaggio sottostante** = $\{w \mid P(w) > 0\}$.
-- **Consistenza**: $P_G = \sum_w P_G(w) = 1$. Condizione necessaria: ogni variabile raggiungibile è generante. **Non basta** ($S \to a\ [0.4] \mid SS\ [0.6]$ ha $P_G = \tfrac{2}{3}$: più di una replica media per ramo). Nelle PCFG **non si eliminano** le non generanti.
-- **PRG**: la condizione necessaria è anche **sufficiente** (al più una variabile nei corpi, niente repliche multiple). **PRL** $\subset$ **PCFL**; i loro linguaggi sottostanti sono regolari e liberi.
-- **Generative model**: rappresentazione finita (parametri) di una distribuzione su uno spazio di dati (+ etichette). **Language model**: spazio dei dati $\Sigma^*$.
-- **Mixture of BOW**: scelgo una categoria, poi genero tutte le parole indipendentemente dal suo sacchetto fino a $\langle EOS \rangle$; $P(w) = \sum_{Categ} P(Categ) \prod_i P(t_i \mid Categ)$.
-- **PFA**: automa con distribuzioni sulle destinazioni, **non generativo**, **reattivo**; con le ricompense diventa **MDP**; con osservazioni parziali **POMDP**.
-- **Catena di Markov** $(Q, \delta, \pi)$; **HMM** $= (Q, \Sigma, \delta, E, \pi)$: stati nascosti che **emettono** osservazioni. $P(Seq, w) = P(Seq) \prod_i P(o_i \mid Categ_i)$ (esempio: $0.0672 \cdot 0.2 \cdot 0.8 \cdot 0.9 \cdot 0.9 = 0.00870912$).
-- **Terminating HMM**: genera fino a $\langle EOS \rangle$. Consistente **se e solo se** da ogni stato raggiungibile si può raggiungere uno stato terminante.
-- **Equivalenza**: Mixture of BOW $\subsetneq$ terminating HMM $\equiv$ PRG $\subsetneq$ PCFG.
-- **POS tagging**: HMM con tag come stati e parole come osservazioni (Penn Treebank, 45 tag, accuratezza ~97%).
-- **Compiti**: generation (sampling), inference (likelihood, etichette), learning (massimizzazione della verosimiglianza, supervisionato o no).

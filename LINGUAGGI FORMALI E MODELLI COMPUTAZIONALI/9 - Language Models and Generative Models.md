@@ -559,21 +559,13 @@ $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
 
 > [!abstract] Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.
 
-Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$, tramite sequenze di stati $Seq$ con $|Seq| = N + 1$.
+Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$
 
-### Come language model
-
+In un Language Model HMM:
+- gli stati nascosti rappresentano tutte le **categorie lessicali**
 - L'osservazione speciale $\langle EOS \rangle$ **non è inclusa nell'alfabeto dei dati $\Sigma$**.
-- Come per le PCFG, generano una categoria (lessicale), eventualmente diversa, **per ogni token** della frase.
-- Invece di usare una CFG probabilistica per generare tali categorie, usano una **catena di Markov**:
-  - gli **stati** rappresentano tutte le possibili categorie (lessicali);
-  - una **transizione probabilistica $p$** dalla categoria $Categ$ alla categoria $Categ'$ significa: data la categoria del token corrente $Categ$, la probabilità che la categoria del token successivo sia $Categ'$ è $p$.
-- Come per le PCFG, ogni categoria è associata (funzione di emissione) a una **distribuzione di probabilità sui token**: simboli di $\Sigma$ oppure il token $\langle EOS \rangle$.
-
-### Confronto con la Mixture of BOW e con le reti neurali
-
-- Come nel Mixture of BOW: generazione **sequenziale da sinistra a destra**; nei terminating HMM **non si fissa una lunghezza massima**: si ripete finché non esce $\langle EOS \rangle$.
-- Meccanismo simile alla **generazione autoregressiva** delle reti neurali (per esempio **RNN, LLM / Transformer**). Differenza: nelle reti neurali la generazione del token successivo $P(t_{i+1} \mid t_1, \dots, t_i)$ si basa **direttamente sui token già generati** $t_1, \dots, t_i$, **non** su stati nascosti probabilistici.
+- una **transizione probabilistica $p$** dalla categoria $Categ$ alla categoria $Categ'$ indica la probabilità che la parola successiva appartenga alla categoria $Categ'$, data la categoria del token corrente $Categ$ (L'HMM usa una Catena di Markov per generare la sequenza di categorie, al posto di una PCFG)
+- La funzione di emissione definisce quale parola verrà stampata.
 
 ### Mixture of BOW come Terminating HMM
 

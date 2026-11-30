@@ -262,41 +262,45 @@ dove $Tree_G$ è l'insieme di **tutti** gli alberi sintattici di $G$.
 >
 >$$P_G = 0.4 + 0.6 \cdot P_G \cdot P_G$$
 >
->Lettura: o si usa $S \to a$ (probabilità 0.4), oppure $S \to SS$ (0.6) e **entrambe** le $S$ devono terminare (probabilità $P_G \cdot P_G$).
+>L'equazione $0.6\,P^2 - P + 0.4 = 0$ ha **due soluzioni**: $P = 1$ e $P = \tfrac{2}{3}$. 
 >
->L'equazione $0.6\,P^2 - P + 0.4 = 0$ ha **due soluzioni**: $P = 1$ e $P = \tfrac{2}{3}$. Verifica per $\tfrac{2}{3}$:
+>**Qual è quella giusta?** $P_G$ si calcola **sommando progressivamente le probabilità di tutti gli alberi**:
 >
->$$0.4 + 0.6 \cdot \left(\tfrac{2}{3}\right)^2 = \tfrac{4}{10} + \tfrac{6}{10}\cdot\tfrac{4}{9} = \tfrac{4}{10} + \tfrac{4}{15} = \tfrac{12}{30} + \tfrac{8}{30} = \tfrac{20}{30} = \tfrac{2}{3}$$
+>- alberi di profondità massima 1 (solo $S \to a$): $0.4$;
+>- alberi di profondità massima 2: $0.4 + 0.6 \cdot 0.4^2$, cioè $0.496$;
+>- e così via.
+>
+>Si ottiene una **successione crescente di approssimazioni dal basso**, che parte da 0 e ha come limite la **soluzione più piccola** (*least fixed point*) dell'equazione, cioè $\tfrac{2}{3}$. La soluzione $1$ esiste ma non è quella raggiunta. Quindi $P_G = \tfrac{2}{3} < 1$: **non consistente**.
 
-**Qual è quella giusta?** $P_G$ si calcola **sommando progressivamente le probabilità di tutti gli alberi**:
-
-- alberi di profondità massima 1 (solo $S \to a$): $0.4$;
-- alberi di profondità massima 2: $0.4 + 0.6 \cdot 0.4^2$, cioè $0.496$;
-- e così via.
-
-Si ottiene una **successione crescente di approssimazioni dal basso**, che parte da 0 e ha come limite la **soluzione più piccola** (*least fixed point*) dell'equazione, cioè $\tfrac{2}{3}$. La soluzione $1$ esiste ma non è quella raggiunta. Quindi $P_G = \tfrac{2}{3} < 1$: **non consistente**.
-
-**Perché succede.** Il problema è una variabile **ricorsiva $A$ che può generare repliche di se stessa in più di un ramo** dell'albero. Se il **numero medio di repliche generate è $> 1$**, la probabilità di terminazione scende sotto 1. Per $S$ nell'esempio la media è $1.2$: la probabilità $0.6$ moltiplicata per un albero con 2 rami, ognuno con una replica di $S$.
+> [!question] **Perché succede?** 
+> Il problema è una variabile **ricorsiva $A$ che può generare repliche di se stessa in più di un ramo** dell'albero. Se il **numero medio di repliche generate è $> 1$**, la probabilità di terminazione scende sotto 1. 
+>
+>$S \rightarrow a \text{ con probabilita' 0.4}$ 
+>$S \rightarrow S S \text{ con probabilita' 0.6}$ 
+>Il numero **medio** di nuovi $S$ lasciati è $0.4 \cdot 0 + 0.6 \cdot 2 = 1.2$
 
 ---
 
-## 9. Grammatiche regolari probabilistiche (PRG)
+## Grammatiche regolari probabilistiche (PRG)
 
-Una **PRG** (*Probabilistic Regular Grammar*) è una **PCFG le cui produzioni sono quelle di una grammatica regolare**, cioè della forma:
-
-- $A \to aB$
-- $A \to a$
-- eventualmente (per generare la stringa vuota) $S \to \epsilon$ per il simbolo iniziale $S$, purché nessuna produzione $A \to \beta$ abbia $S$ in $\beta$.
-
-(Vedi la nota *Gerarchia di Chomsky* per la definizione delle grammatiche di tipo 3.)
+> [!abstract] PRG
+> Una **PRG** (*Probabilistic Regular Grammar*) è una **PCFG le cui produzioni sono quelle di una grammatica regolare**, cioè della forma:
+>
+>- $A \to aB$
+>- $A \to a$
+>
+>Eventualmente (per generare la stringa vuota) $S \to \epsilon$ per il simbolo iniziale $S$, purché nessuna produzione $A \to \beta$ abbia $S$ in $\beta$.
+>*(Vedi la nota Gerarchia di Chomsky per la definizione delle grammatiche di tipo 3.)*
 
 ### Caratterizzazione della consistenza per le PRG
 
 Per una PRG la condizione necessaria delle PCFG, **ogni variabile raggiungibile è generante**, è anche **sufficiente**.
 
-**Perché:** nei corpi delle produzioni c'è **al più una variabile**, quindi in un albero sintattico **al più un figlio è una variabile**. Una variabile ricorsiva $A$ non può dunque generare repliche di se stessa in più di un ramo, ed è proprio il fenomeno che rendeva inconsistente $S \to SS$.
+> [!question] **Perché?** 
+> Nei corpi delle produzioni c'è **al più una variabile**, quindi in un albero sintattico **al più un figlio è una variabile**. Una variabile ricorsiva $A$ non può dunque generare repliche di se stessa in più di un ramo, ed è proprio il fenomeno che rendeva inconsistente $S \to SS$.
 
-Una condizione sufficiente **più forte**: ogni variabile della PRG è **sia raggiungibile sia generante**.
+> [!important] Una condizione sufficiente **più forte** 
+> Ogni variabile della PRG è **sia raggiungibile sia generante**.
 
 ### Classi di linguaggi probabilistici
 
@@ -304,7 +308,6 @@ Una condizione sufficiente **più forte**: ogni variabile della PRG è **sia rag
 - **PRL** (*Probabilistic Regular Languages*): i linguaggi formali probabilistici delle PRG **consistenti**.
 
 Ovviamente:
-
 - il linguaggio sottostante di un **PCFL** è un linguaggio **libero dal contesto**;
 - il linguaggio sottostante di un **PRL** è un linguaggio **regolare**.
 

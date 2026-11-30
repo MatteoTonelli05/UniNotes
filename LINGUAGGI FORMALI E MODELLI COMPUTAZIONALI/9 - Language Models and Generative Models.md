@@ -545,18 +545,19 @@ $$P(Seq, w) = 0.0672 \cdot 0.2 \cdot 0.8 \cdot 0.9 \cdot 0.9 = 0.00870912$$
 
 #### Probabilità totale
 
-Ogni stringa $w$ può essere generata da **più sequenze di stati** $Seq$ (in numero **esponenziale**). Quella sopra è, come si vedrà, **quella che dà la probabilità di generazione massima** per $w = true\ false\ true\ true$.
-
+> [!attention] Ogni stringa $w$ può essere generata da **più sequenze di stati** $Seq$ (in numero **esponenziale**). 
+> Quella sopra è, come si vedrà, **quella che dà la probabilità di generazione massima** per $w = true\ false\ true\ true$.
 $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
-
-dove $Seq(w)$ è l'insieme delle sequenze di stati che possono generare $w$, cioè tali che $|Seq| = N(w)$.
-
-- Se si fissa una lunghezza $k$ delle stringhe, $P(w)$ è una distribuzione sulle stringhe $w$ di lunghezza $k$ (per avere una distribuzione bisogna **evitare stringhe che sono prefisso di un'altra**).
-- Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.
+>
+>dove $Seq(w)$ è l'insieme delle sequenze di stati che possono generare $w$, cioè tali che 
+>$|Seq| = N(w)$.
 
 ---
+## Terminating HMM
 
-## 14. Terminating HMM
+> [!fail] Se fissiamo la lunghezza $𝑘$, $𝑃(𝑤)$ è valida su stringhe lunghe $k$. Ma per rappresentare un vero **Linguaggio Formale Probabilistico** dobbiamo poter gestire stringhe di lunghezza illimitata, evitando che una stringa sia prefisso di un'altra.
+
+> [!abstract] Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.
 
 Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$, tramite sequenze di stati $Seq$ con $|Seq| = N + 1$.
 

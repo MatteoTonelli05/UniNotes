@@ -240,18 +240,19 @@ dove $Tree_G$ è l'insieme di **tutti** gli alberi sintattici di $G$.
 > >2. Una distribuzione sugli alberi sintattici: $P_G(T)$ per $T \in Tree_G$ (anche le probabilità di tutti gli alberi sommano a 1
 #### Condizione necessaria per la consistenza
 
-> **Ogni variabile raggiungibile è generante.**
+> [!important] **Ogni variabile raggiungibile deve essere generante.**
 
-Come per le CFG, data $G = (V, \Sigma, P, S)$:
+> [!hint] Ricorda
+> Come per le CFG, data $G = (V, \Sigma, P, S)$:
+>
+>- $A$ è **raggiungibile** se $S \Rightarrow^* \alpha A \beta$ per qualche $\alpha, \beta \in (V \cup \Sigma)^*$, **con $P_G(S \Rightarrow^* \alpha A \beta) > 0$**;
+>- $A$ è **generante** se $A \Rightarrow^* w$ per qualche $w \in \Sigma^*$, **con $P_G(A \Rightarrow^* w) > 0$**.
 
-- $A$ è **raggiungibile** se $S \Rightarrow^* \alpha A \beta$ per qualche $\alpha, \beta \in (V \cup \Sigma)^*$, **con $P_G(S \Rightarrow^* \alpha A \beta) > 0$**;
-- $A$ è **generante** se $A \Rightarrow^* w$ per qualche $w \in \Sigma^*$, **con $P_G(A \Rightarrow^* w) > 0$**.
+> [!important]  Nelle PCFG **non si possono semplicemente eliminare le variabili non generanti**, come si faceva nelle CFG.
+> Eliminando $A$ resterebbe solo $S \to a\ [0.4]$, e le probabilità di $S$ non sommerebbero più a 1: non sarebbe più una PCFG. 
+> Si possono invece eliminare le variabili **non raggiungibili**.
 
-Nell'esempio, $A$ è raggiungibile (da $S \to A$) ma **non generante**, quindi si conclude subito che $G$ non è consistente.
-
-**Differenza con le CFG:** nelle PCFG **non si possono semplicemente eliminare le variabili non generanti**, come si faceva nelle CFG. Eliminando $A$ resterebbe solo $S \to a\ [0.4]$, e le probabilità di $S$ non sommerebbero più a 1: non sarebbe più una PCFG. Si possono invece eliminare le variabili **non raggiungibili**.
-
-### La condizione NON è sufficiente
+#### La condizione NON è sufficiente
 
 Esempio di PCFG non consistente dove **ogni variabile raggiungibile è generante**:
 

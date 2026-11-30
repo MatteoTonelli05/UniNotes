@@ -408,20 +408,22 @@ $$P(w) = \sum_{Categ} P(Categ, w)$$
 È questo il linguaggio formale probabilistico rappresentato.
 
 > [!question] È un modello utile?
-
-- Assumere che ogni parola sia **indipendente dalle altre** è chiaramente **irrealistico**: il modello **può generare frasi inglesi scorrette**.
-- È però **buono a classificare** una frase data: nell'esempio la generazione via Weather risulta la più probabile. È analogo a inferire la probabilità degli alberi di una frase $w$ nelle PCFG (**parsing**).
-- Per questo, storicamente, si sono considerati modelli più espressivi:
-  - **modello n-gram**: la probabilità di ogni parola dipende dalle **$n-1$ parole precedenti** (il Bag-of-Words è tecnicamente il modello **1-gram**);
-  - **Hidden Markov Model**: secondo la slide, la probabilità di ogni parola può dipendere da **tutte le parole precedenti** (attraverso lo stato nascosto).
+>
+>> [!fail] Assumere che ogni parola sia **indipendente dalle altre** è chiaramente **irrealistico**: il modello **può generare frasi inglesi scorrette**.
+>
+>>[!success] È  **buono a classificare** una frase data: nell'esempio la generazione via Weather risulta la più probabile. È analogo a inferire la probabilità degli alberi di una frase $w$ nelle PCFG (**parsing**).
+>
+>Per questo, storicamente, si sono considerati modelli più espressivi:
+  >- **modello n-gram**: la probabilità di ogni parola dipende dalle **$n-1$ parole precedenti** (il Bag-of-Words è tecnicamente il modello **1-gram**);
+  >- **Hidden Markov Model**: secondo la slide, la probabilità di ogni parola può dipendere da **tutte le parole precedenti** (attraverso lo stato nascosto).
 
 ---
 
-## 12. Automi a stati finiti probabilistici, MDP e POMDP
-
-Prima di arrivare agli HMM, le slide introducono (come contrasto) i **PFA**: un'estensione probabilistica degli automi a stati finiti che però **non è generativa**.
+## Automi a stati finiti probabilistici, MDP e POMDP
 
 ### PFA (Probabilistic Finite-state Automaton)
+
+> [!abstract] I **PFA** sono un'estensione probabilistica degli automi a stati finiti che però **non è generativa**.
 
 Un **PFA** è una **5-upla** $(Q, \Sigma, \delta, \pi, F)$, dove:
 
@@ -431,25 +433,13 @@ Un **PFA** è una **5-upla** $(Q, \Sigma, \delta, \pi, F)$, dove:
 - $\pi$ è una **distribuzione di probabilità iniziale** su $Q$;
 - $F \subseteq Q$ è l'insieme degli **stati finali**.
 
-L'idea: i PFA considerano distribuzioni di probabilità sulle **destinazioni** delle transizioni.
+**I PFA considerano distribuzioni di probabilità sulle destinazioni delle transizioni.**
+![[Pasted image 20261130123110.png|524]]
+> [!question] Perché i PFA non sono un modello generativo?
+> I PFA **non sono un modello probabilistico generativo**: per esempio **non dicono con quale probabilità si esegue una transizione $a$ o $b$ dallo stato $s_0$**. Dicono solo cosa succede **dopo** che un simbolo è stato scelto.
 
-**Esempio dalla slide:**
-
-- Distribuzione iniziale: $\pi(s_8) = 0.8$, $\pi(s_0) = 0.2$.
-- Da $s_8$ con $a$: va in $s_1$ con prob. $0.2$ o in $s_2$ con prob. $0.8$.
-- Da $s_0$ con $a$: va in $s_3$ ($0.6$), $s_4$ ($0.3$) o $s_5$ ($0.1$).
-- Da $s_0$ con $b$: va in $s_6$ ($0.5$) o $s_7$ ($0.5$).
-- Stati finali: $s_2$, $s_4$, $s_6$.
-
-### Perché i PFA non sono un modello generativo
-
-I PFA **non sono un modello probabilistico generativo**: per esempio **non dicono con quale probabilità si esegue una transizione $a$ o $b$ dallo stato $s_0$**. Dicono solo cosa succede **dopo** che un simbolo è stato scelto.
-
-Sono invece un **modello probabilistico reattivo**:
-
-- reagiscono ad **azioni scelte da un agente esterno** che interagisce con l'automa;
+Sono invece un **modello probabilistico reattivo**, poichè reagiscono ad **azioni scelte da un agente esterno** che interagisce con l'automa;
 - in *reinforcement learning* modellano il comportamento dell'**ambiente** (per esempio le regole del gioco del Wumpus world): le **reazioni probabilistiche** dell'ambiente alle azioni $a$ o $b$ scelte dall'agente;
-- sono molto importanti: sono la **base dei Markov Decision Process (MDP)**.
 
 ### MDP (Markov Decision Process)
 
@@ -457,16 +447,10 @@ Un **MDP** è una **6-upla** $(Q, \Sigma, \delta, R, \pi, F)$, dove:
 
 - $(Q, \Sigma, \delta, \pi, F)$ è un **PFA**;
 - $R$ è una **funzione di ricompensa** (*reward*) dalle transizioni del PFA $Q \times \Sigma \times Q$ ai numeri reali $\mathbb{R}$: assegna una ricompensa $r$ positiva, nulla (assente) o negativa a ogni transizione $s \xrightarrow{a} s'$.
-
-**Esempio dalla slide** (stesso grafo del PFA, con ricompense):
-
-- $s_8 \xrightarrow{a} s_1$: **+5**; $s_8 \xrightarrow{a} s_2$: **−3**;
-- $s_0 \xrightarrow{a} s_3$: **+10**;
-- $s_0 \xrightarrow{b} s_7$: **−1**.
-
+![[Pasted image 20261130123601.png|511]]
 ### Come interagisce un agente con un MDP
 
-- L'agente sceglie un'**azione** secondo una **policy** (per esempio nel Wumpus world: *TurnLeft, TurnRight, Forward, Grab, Shoot, Climb*).
+1.1 L'agente sceglie un'**azione** secondo una **policy** (per esempio nel Wumpus world: *TurnLeft, TurnRight, Forward, Grab, Shoot, Climb*).
 - L'MDP riceve in input l'azione (come i simboli di una stringa in un automa a stati finiti standard) e **reagisce** passando a un nuovo stato e dando una **ricompensa** (per esempio oro $+1000$, morte $-1000$, $-1$ per passo, $-10$ per la freccia).
 - L'agente **impara dalla ricompensa** e **aggiorna la policy**.
 

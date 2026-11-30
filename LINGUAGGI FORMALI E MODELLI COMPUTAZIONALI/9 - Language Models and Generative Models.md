@@ -317,7 +317,9 @@ Ovviamente:
 
 ### Introduzione
 
-> [!abstract] Un **language model** probabilistico permette di **rappresentare in modo finito**, tramite **parametri del modello**, un linguaggio formale probabilistico $P$ (che in generale è infinito).
+> [!abstract] Finora hai visto un linguaggio come un **insieme di stringhe**, e poi come una **distribuzione di probabilità** sulle stringhe. Il problema è che un linguaggio è quasi sempre **infinito**: non puoi scrivere una tabella con la probabilità di ogni frase.
+>
+>Invece di elencare tutte le probabilità, ne **rappresenti l'insieme con pochi numeri** (i **parametri**) e un **meccanismo** che da quei numeri ricava la probabilità di qualsiasi frase. Questo si chiama **modello**.
 
 > [!example] Per una PCFG consistente, i **parametri** del modello sono le **probabilità associate alle produzioni**.
 
@@ -326,10 +328,9 @@ Inoltre, i modelli che generano le stringhe $w$ **attraverso valori di classific
 
 - non solo una distribuzione di probabilità $P(w)$ sulle stringhe,
 - ma anche una distribuzione sulle **strutture generate** (per esempio $P_G(T)$ sugli alberi $T$).
+### Generative (sequence) model
 
 I language model sono un caso particolare di una classe più ampia: i **generative model**.
-
-### Generative (sequence) model
 
 Un **generative model** è una **rappresentazione finita**, tramite parametri, di una **distribuzione di probabilità**
 

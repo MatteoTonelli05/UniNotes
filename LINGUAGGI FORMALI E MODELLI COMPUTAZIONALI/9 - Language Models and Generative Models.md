@@ -514,7 +514,8 @@ Un **HMM** è una **5-upla** $(Q, \Sigma, \delta, E, \pi)$, dove:
 > [!question] **Perché "hidden"?** 
 > Si assume di **non poter osservare direttamente gli stati**, ma solo i loro effetti, cioè le osservazioni. È la stessa idea dei POMDP, e per questo la funzione di emissione si chiama anche **sensor model**.
 >
->_**Lettura**: chi osserva dall'interno non vede il tempo, vede solo se la gente ha l'ombrello. Se piove, quasi tutti ce l'hanno (0.9); se c'è il sole, pochi (0.2). Il tempo è lo stato nascosto, l'ombrello è l'osservazione._
+>>[!example] Esempio
+>>Dentro un edificio c'è una persona che non vede il tempo, vede solo se la gente ha l'ombrello. Se piove, quasi tutti ce l'hanno (0.9); se c'è il sole, pochi (0.2). Il tempo è lo stato nascosto, l'ombrello è l'osservazione._
 
 ### Generare sequenze di osservazioni
 

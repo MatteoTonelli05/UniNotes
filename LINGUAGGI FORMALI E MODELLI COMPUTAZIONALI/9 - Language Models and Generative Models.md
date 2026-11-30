@@ -355,7 +355,7 @@ Il **sequence modeling** considera uno spazio di dati in cui ogni dato è una **
 > [!abstract] Idea
 > È il modello di linguaggio **più semplice** possibile: scegli un **argomento** per l'intera frase, poi generi le parole **una alla volta, pescandole a caso** da un "sacchetto" di parole tipico di quell'argomento. Le parole non dipendono l'una dall'altra, ma solo dall'argomento.
 
-### Confronto con le PCFG
+### Funionamento
 
 Invece di generare un albero sintattico (con molte categorie sintattiche e lessicali diverse):
 
@@ -370,7 +370,7 @@ Quindi, al posto della generazione ad albero, una **generazione sequenziale da s
 ### Esempio numerico
 
 - Categorie: $\{Business, Weather\}$.
-- Token: $\langle EOS \rangle$ più l'alfabeto finito $\Sigma = \{[cloudy], [continued], [heavy], [pound], [rain], [stocks], [to], \dots\}$.
+- Token: $\langle EOS \rangle$ più l'alfabeto finito $$\Sigma = \{[cloudy], [continued], [heavy], [pound], [rain], [stocks], [to], \dots\}$$
 - Distribuzione sulle categorie: $P(Business) = 0.6$, $P(Weather) = 0.4$.
 - Distribuzione sui token per ogni categoria:
 
@@ -386,26 +386,13 @@ Quindi, al posto della generazione ad albero, una **generazione sequenziale da s
 | $[to]$ | 0.04 | 0.04 |
 | ... | ... | ... |
 
-**Probabilità di generare** $w = $ "Heavy rain continued to pound" (6 token: i 5 della frase più $\langle EOS \rangle$).
+**Probabilità di generare** $w =$ "Heavy rain continued to pound" (6 token: i 5 della frase più $\langle EOS \rangle$).
 
-**Via Business:**
+**Via Business:**$$P(w \mid Business) = 0.05 \cdot 0.01 \cdot 0.04 \cdot 0.04 \cdot 0.15 \cdot 0.08 = 0.0000000096$$$$P(Business) \cdot P(w \mid Business) = 0.6 \cdot 0.0000000096 = 0.00000000576$$
 
-$$P(w \mid Business) = 0.05 \cdot 0.01 \cdot 0.04 \cdot 0.04 \cdot 0.15 \cdot 0.08 = 0.0000000096$$
+**Via Weather:**$$P(w \mid Weather) = 0.06 \cdot 0.21 \cdot 0.04 \cdot 0.04 \cdot 0.01 \cdot 0.08 = 0.000000016128$$$$P(Weather) \cdot P(w \mid Weather) = 0.4 \cdot 0.000000016128 = 0.0000000064512$$
 
-$$P(Business) \cdot P(w \mid Business) = 0.6 \cdot 0.0000000096 = 0.00000000576$$
-
-**Via Weather:**
-
-$$P(w \mid Weather) = 0.06 \cdot 0.21 \cdot 0.04 \cdot 0.04 \cdot 0.01 \cdot 0.08 = 0.000000016128$$
-
-$$P(Weather) \cdot P(w \mid Weather) = 0.4 \cdot 0.000000016128 = 0.0000000064512$$
-
-**Totale:**
-
-$$P(w) = 0.00000000576 + 0.0000000064512 = 0.0000000122112$$
-
-**Analogia con l'ambiguità delle PCFG:** una frase con più alberi (valori di classificazione) corrisponde qui a una frase generabile da **più categorie**. La domanda: **è più probabile la generazione via Business o via Weather?** Qui è più probabile **Weather** ($6.45 \cdot 10^{-9} > 5.76 \cdot 10^{-9}$), il che è ragionevole per "Heavy rain...".
-
+**Totale:**$$P(w) = 0.00000000576 + 0.0000000064512 = 0.0000000122112$$
 ### Formule
 
 Probabilità di generare una stringa $w = t_{1:N}$ (sequenza di $N$ token $t_1, \dots, t_N$) più $t_{N+1} = \langle EOS \rangle$ **tramite una categoria** $Categ$:

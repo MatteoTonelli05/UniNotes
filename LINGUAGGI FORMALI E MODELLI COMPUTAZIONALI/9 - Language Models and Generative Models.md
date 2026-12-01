@@ -555,6 +555,11 @@ $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
 ---
 ## Terminating HMM
 
+> [!quote] In tre righe 
+> - Un **HMM** è una macchina con degli **stati** (che non vediamo) e a ogni passo **un stato emette una parola**, poi si passa a un altro stato.
+> - Le **probabilità** dicono quale parola esce e quale stato viene dopo.
+>- Un **Terminating HMM** è un HMM che ha anche una parola speciale, $\langle EOS \rangle$, che significa "**la frase è finita, fermati**".
+
 > [!fail] Se fissiamo la lunghezza $𝑘$, $𝑃(𝑤)$ è valida su stringhe lunghe $k$. Ma per rappresentare un vero **Linguaggio Formale Probabilistico** dobbiamo poter gestire stringhe di lunghezza illimitata, evitando che una stringa sia prefisso di un'altra.
 
 > [!abstract] Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.

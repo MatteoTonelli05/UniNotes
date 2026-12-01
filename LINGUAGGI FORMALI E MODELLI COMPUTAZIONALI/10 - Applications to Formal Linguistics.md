@@ -17,9 +17,9 @@
 
 > [!info] Definizioni Utili
 > 
-> - **Probabilità della stringa osservata** (_likelihood_): probabilità totale di generare $\mathbf{w}$ attraverso tutte le strutture nascoste. $P(\mathbf{w}) = \sum_{S} P(S, \mathbf{w})$
-> - **MAP** (_Maximum A Posteriori_): la struttura nascosta più probabile data $\mathbf{w}$. $S' = \arg\max_{S} P(S, \mathbf{w})$
-> - **Distribuzione a posteriori**: probabilità di ogni struttura data $\mathbf{w}$. $P(S \mid \mathbf{w}) = \dfrac{P(S, \mathbf{w})}{P(\mathbf{w})}$
+> 1. **Probabilità della stringa osservata** (_likelihood_): probabilità totale di generare $\mathbf{w}$ attraverso tutte le strutture nascoste. $$P(\mathbf{w}) = \sum_{S} P(S, \mathbf{w})$$
+> 2. **MAP** (_Maximum A Posteriori_): la struttura nascosta più probabile data $\mathbf{w}$. $$S' = \arg\max_{S} P(S, \mathbf{w})$$
+> 3. **Distribuzione a posteriori**: probabilità di ogni struttura data $\mathbf{w}$. $$P(S \mid \mathbf{w}) = \dfrac{P(S, \mathbf{w})}{P(\mathbf{w})}$$
 
 > [!note] Relazioni tra i task
 > 

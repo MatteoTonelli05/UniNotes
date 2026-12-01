@@ -3,7 +3,9 @@
 > [!question] Cosa sono le **Inference Tasks** (attività di inferenza)?
 > Sono i compiti concreti che un modello di AI o machine learning già addestrato svolge su dati nuovi per produrre un risultato, o, come una previsione, una risposta, una classificazione o una decisione
 
-> [!abstract] Idea di fondo In un modello generativo con strutture nascoste (alberi sintattici, categorie, sequenze di stati) l'**inferenza** consiste nel ricostruire la struttura nascosta a partire da una stringa osservata $\mathbf{w}$, considerando **tutti i modi possibili** in cui il modello può generarla.
+> [!abstract] Idea di fondo 
+> In un modello generativo con strutture nascoste (alberi sintattici, categorie, sequenze di stati) l'**inferenza** consiste nel ricostruire la struttura nascosta a partire da una stringa osservata $\mathbf{w}$, considerando **tutti i modi possibili** in cui il modello può generarla.
+> $$\text{Inferenza significa ricostruire ciò che non osseriviamo}$$
 
 > [!example] Modelli e strutture nascoste
 > 
@@ -13,7 +15,7 @@
 
 ### I tre task di inferenza
 
-> [!info] Definizioni
+> [!info] Definizioni Utili
 > 
 > - **Probabilità della stringa osservata** (_likelihood_): probabilità totale di generare $\mathbf{w}$ attraverso tutte le strutture nascoste. $P(\mathbf{w}) = \sum_{S} P(S, \mathbf{w})$
 > - **MAP** (_Maximum A Posteriori_): la struttura nascosta più probabile data $\mathbf{w}$. $S' = \arg\max_{S} P(S, \mathbf{w})$

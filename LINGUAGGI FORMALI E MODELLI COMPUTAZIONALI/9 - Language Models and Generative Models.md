@@ -584,49 +584,51 @@ Il Mixture of BOW è semplicemente un terminating HMM in cui gli stati sono le c
 > [!question] Perchè il self-loop a 1?
 > Nel Mixture of BOW la categoria si sceglie una volta sola per tutta la frase.
 
-### Non tutti i terminating HMM sono consistenti
-
-> [!hint] **Consistente** vuol dire che le probabilità di tutte le frasi sommano a 1, cioè **la macchina prima o poi si ferma, sempre**.
-
-Come per le PCFG, **non tutti** i terminating HMM rappresentano un linguaggio formale probabilistico. Esempio: un HMM con uno **stato iniziale $Categ$** (cioè con $\pi(Categ) > 0$) da cui **non è raggiungibile alcuno stato terminante**: non c'è un cammino di transizioni di probabilità non nulla che porti a uno stato $Categ'$ tale che $P(\langle EOS \rangle \mid Categ') > 0$.
-
 ### HMM consistente
 
+> [!hint] **Consistente** vuol dire che le probabilità di tutte le frasi sommano a 1, cioè **la macchina prima o poi si ferma, sempre**.
+>Come per le PCFG, **non tutti** i terminating HMM rappresentano un linguaggio formale probabilistico. 
+
 Un terminating HMM è **consistente** se la somma delle probabilità di tutte le $w \in \Sigma^*$ è 1:
-
 $$\sum_{w \in \Sigma^*} P(w) = 1$$
-
 Un terminating HMM consistente **rappresenta un linguaggio formale probabilistico**.
 
-**Caratterizzazione:** un terminating HMM è consistente **se e solo se**
-
-- da **ogni stato raggiungibile** da uno stato iniziale $Categ$ (cioè con $\pi(Categ) > 0$)
-- è possibile **raggiungere uno stato terminante** $Categ'$ (cioè con $P(\langle EOS \rangle \mid Categ') > 0$).
-
-("Raggiungibile" significa che esiste un cammino di transizioni con probabilità non nulla.)
+> [!abstract] **CARATTERIZZAZIONE** 
+> Un terminating HMM è consistente **se e solo se**
+>
+>- da **ogni stato raggiungibile** da uno stato iniziale $Categ$ (cioè con $\pi(Categ) > 0$)
+>- è possibile raggiungere uno stato terminante 𝐶𝑎𝑡𝑒𝑔′ (cioè con 𝑃(⟨𝐸𝑂𝑆⟩ ∣𝐶𝑎𝑡𝑒𝑔′) >0).
+>
+>("Raggiungibile" significa che esiste un cammino di transizioni con probabilità non nulla.)
+>
 
 È simile alla caratterizzazione della consistenza per le PRG. I terminating HMM che rappresentano un Mixture of BOW sono **consistenti**.
 
 ---
 
-## 15. Equivalenza tra modelli
+## Equivalenza tra modelli
 
 ### Equivalenza di generative model e language model
 
 Due generative model $M_1$ e $M_2$ con lo **stesso spazio dei dati $D$** sono **equivalenti** se rappresentano la **stessa distribuzione di probabilità su $D$**.
 
-- A differenza dell'equivalenza forte, qui **il processo di generazione** (comprese le classificazioni/etichette) **viene ignorato**.
-- In particolare, due language model $M_1$ e $M_2$ con lo stesso alfabeto $\Sigma$ sono equivalenti se rappresentano la stessa distribuzione su $\Sigma^*$.
+> [!quote] In parole
+> **Equivalenti** significa: danno **la stessa probabilità a ogni frase**. Non importa come funzionano dentro, né quali etichette usano (alberi, categorie, stati). 
+> Conta solo la distribuzione sulle frasi.
 
-Esempio: il terminating HMM e il Mixture of BOW del nostro esempio sono **equivalenti**.
-
-In generale, per ogni Mixture of BOW esiste un terminating HMM consistente equivalente. **Ma il viceversa non vale.**
+> [!example] Esempio
+> Il terminating HMM e il Mixture of BOW del nostro esempio sono **equivalenti**.
+>> [!abstract] In generale, per ogni Mixture of BOW esiste un terminating HMM consistente equivalente. **Ma il viceversa non vale.**
 
 ### PRG $\Leftrightarrow$ Terminating HMM
 
+> [!abstract] Teorema
 > Per ogni PRG (consistente) su $\Sigma$ esiste un terminating HMM (consistente) equivalente su $\Sigma$, e viceversa.
 
-**Dimostrazione** (le PRG generano le stringhe da sinistra a destra come gli HMM). È facile se si parte da un terminating HMM:
+##### **DIMOSTRAZIONE** 
+
+le PRG generano le stringhe da sinistra a destra come gli HMM. 
+È facile se si parte da un terminating HMM:
 
 - si prendono come **variabili della PRG gli stati dell'HMM**;
 - per ogni coppia di categorie si considera
@@ -634,7 +636,18 @@ In generale, per ogni Mixture of BOW esiste un terminating HMM consistente equiv
   - $C \to \epsilon\ [p]$, dove $p$ è la probabilità che $C$ emetta $\langle EOS \rangle$;
 - poi si applica la **normale eliminazione delle produzioni $\epsilon$**, che **preserva** il linguaggio formale probabilistico rappresentato.
 
-(Il verso opposto, da PRG a HMM, non è svolto in dettaglio nelle slide.)
+> [!example] Sul nostro esempio
+> Si trasforma ogni stato in una **variabile** e ogni passo in una **produzione**. 
+>
+$$\begin{align} Det &\to the\ Noun\ [1 \cdot 1] \\ Noun &\to dog\ Noun\ [0.6 \cdot 1] \\ Noun &\to \epsilon\ [0.4] \end{align}$$
+>
+Come leggerle:
+>
+>- $Det \to the\ Noun$: emetto $the$ **e** vado in Noun. Le due scelte sono indipendenti, quindi si **moltiplicano** le probabilità ($p \cdot p'$ della nota).
+>- $Noun \to \epsilon\ [0.4]$: emetto $\langle EOS \rangle$, cioè la frase finisce (nessun altro simbolo).
+>
+>Poi si elimina $\epsilon$ come hai già visto per le CFG. È la stessa macchina, scritta come grammatica regolare.
+>
 
 **Conseguenze:**
 
@@ -652,52 +665,50 @@ Gli HMM sono usati non solo per i linguaggi formali probabilistici (cioè con $\
 
 ---
 
-## 16. HMM per il POS tagging
+## HMM per il POS tagging
 
-### Cos'è
-
-Un'applicazione storica tipica dei terminating HMM è il **POS tagging** (*Part of Speech*, etichettatura delle parti del discorso).
+Il **POS tagging** (*Part of Speech*) è l'etichettatura delle parti del discorso.
 
 - L'obiettivo è **categorizzare le parole** secondo la loro **categoria lessicale**: sostantivo, verbo, aggettivo, ecc.
 - Di solito le categorie sono più specifiche e includono **informazioni morfologiche**: per esempio il tag **VBZ** significa "verbo, terza persona singolare, presente".
 - Cattura relazioni tra tag nella lingua, come "in inglese gli aggettivi vengono generalmente **prima** dei nomi" (in altre lingue, come francese o italiano, in genere è il contrario).
 - Rispetto alle PCFG è un modello **più semplice**: considera solo le **dipendenze tra categorie lessicali** (tag POS) e **non la struttura sintattica** delle frasi.
 
-### Il Penn Treebank
+> [!quote] In parole
+> È l'esempio dell'HMM visto "al contrario". Hai una frase, e vuoi sapere per ogni parola **se è un nome, un verbo, un aggettivo...**
 
-Il corpus del Penn Treebank usa **45 tag** e contiene **oltre tre milioni di parole** annotate con tag POS. Estratto dalla slide:
-
-```
-IN   DT  NN    ,  PRP  VBD  DT  NN      IN    JJ     NNS       TO  VB
-From the start , it   took a   person  with  great  qualities to  succeed
-```
-
-"from" è etichettato come preposizione (IN), "the" come determinante (DT), ecc.
+> [!abstract] **Penn Treebank**
+>
+Il corpus del Penn Treebank usa **45 tag** e contiene **oltre tre milioni di parole** annotate con tag POS. 
+>
+>![[Pasted image 20261201164547.png]]
+>*"from" è etichettato come preposizione (IN), "the" come determinante (DT), ecc.*
 
 ### Come funziona il modello
 
-Rispetto all'esempio dell'ombrello (osservazioni: ombrello sì/no; stati nascosti: giorno Rainy/Sunny):
+È lo stesso HMM dell'ombrello, con altri nomi:
 
-- nel POS tagging le **osservazioni sono le parole (token)** e gli **stati nascosti sono le categorie lessicali**;
-- l'HMM dice che per produrre il linguaggio si **parte da uno stato**, come IN (preposizioni), e poi si fanno **due scelte**:
-  - **quale parola emettere** (per esempio "from");
-  - **quale stato viene dopo** (per esempio DT);
-- il modello **non considera nessun contesto** oltre allo stato POS corrente.
 
-### Limiti e successo
+|                | Esempio dell'ombrello | POS tagging                        |
+| -------------- | --------------------- | ---------------------------------- |
+| Stati nascosti | giorno Sunny/Rainy    | i tag (Pron, Modal, Verb, Noun...) |
+| Osservazioni   | ombrello si/no        | le parole                          |
+A ogni passo il modello fa **due scelte**, come dice la slide:
+1. **quale parola emettere** dallo stato corrente (per esempio, dallo stato IN esce "from");
+2. **quale stato viene dopo** (per esempio, dopo IN viene DT).
 
-- Quando genera frasi, l'HMM **non ha idea della struttura della frase**. Eppure è un modello **utile**.
-- Data una frase, se si inferiscono gli **stati nascosti più probabili** che possono averla prodotta, l'etichettatura ha un'accuratezza molto alta: di solito intorno al **97%**.
-- Il POS tagging è un primo passo utile per molti altri compiti di NLP che non richiedono la struttura sintattica completa.
-- Anche in un compito semplice come la **sintesi vocale** (text-to-speech) è importante sapere che il sostantivo "record" si pronuncia in modo diverso dal verbo "record".
+
+> [!question] A cosa serve?
+> 
+>Anche in un compito semplice come la **sintesi vocale** (text-to-speech) è importante sapere che il sostantivo "record" si pronuncia in modo diverso dal verbo "record".
 
 ---
-
-## 17. I compiti dei generative model
+## I compiti dei generative model
 
 ### Generation (generazione)
 
 **Campionamento** (*sampling*) di valori dello spazio dei dati (e dei valori nascosti / di classificazione). 
+Si **estrae a caso** un dato secondo le probabilità del modello, insieme all'etichetta usata per produrlo.
 
 > [!example] Esempi:
 >- modello **PCFG**: campionare una frase (insieme all'albero sintattico usato per generarla);

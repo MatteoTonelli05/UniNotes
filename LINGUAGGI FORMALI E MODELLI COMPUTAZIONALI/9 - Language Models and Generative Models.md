@@ -560,12 +560,9 @@ $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
 > [!abstract] Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.
 
 > [!example] Esempio
-> Una macchina con due stati: **Det** (determinante) e **Noun** (nome).
+> ![[Pasted image 20261201152723.png]]
 
-| Stato                            | Cosa emette                                                | Dove va dopo                |
-| -------------------------------- | ---------------------------------------------------------- | --------------------------- |
-| **Det** (si parte sempre da qui) | $the$ (prob. 1)                                            | **Noun** (prob. 1)          |
-| **Noun**                         | $dog$ (prob. 0.6) oppure $\langle EOS \rangle$ (prob. 0.4) | resta in **Noun** (prob. 1) |
+
 
 Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$
 

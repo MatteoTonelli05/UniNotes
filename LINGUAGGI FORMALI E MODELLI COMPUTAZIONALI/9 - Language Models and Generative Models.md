@@ -555,20 +555,23 @@ $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
 ---
 ## Terminating HMM
 
-> [!quote] In tre righe 
-> - Un **HMM** è una macchina con degli **stati** (che non vediamo) e a ogni passo **un stato emette una parola**, poi si passa a un altro stato.
-> - Le **probabilità** dicono quale parola esce e quale stato viene dopo.
->- Un **Terminating HMM** è un HMM che ha anche una parola speciale, $\langle EOS \rangle$, che significa "**la frase è finita, fermati**".
-
 > [!fail] Se fissiamo la lunghezza $𝑘$, $𝑃(𝑤)$ è valida su stringhe lunghe $k$. Ma per rappresentare un vero **Linguaggio Formale Probabilistico** dobbiamo poter gestire stringhe di lunghezza illimitata, evitando che una stringa sia prefisso di un'altra.
 
 > [!abstract] Per rappresentare un **linguaggio formale probabilistico**, cioè una distribuzione su stringhe di **lunghezza illimitata**, si richiede la generazione di un **token finale speciale $\langle EOS \rangle$**.
+
+> [!example] Esempio
+> Una macchina con due stati: **Det** (determinante) e **Noun** (nome).
+
+| Stato                            | Cosa emette                                                | Dove va dopo                |
+| -------------------------------- | ---------------------------------------------------------- | --------------------------- |
+| **Det** (si parte sempre da qui) | $the$ (prob. 1)                                            | **Noun** (prob. 1)          |
+| **Noun**                         | $dog$ (prob. 0.6) oppure $\langle EOS \rangle$ (prob. 0.4) | resta in **Noun** (prob. 1) |
 
 Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$
 
 In un Language Model HMM:
 - gli stati nascosti rappresentano tutte le **categorie lessicali**
-- L'osservazione speciale $\langle EOS \rangle$ **non è inclusa nell'alfabeto dei dati $\Sigma$**.
+- L'osservazione speciale $\langle EOS \rangle$ **NON è inclusa nell'alfabeto dei dati $\Sigma$**.
 - una **transizione probabilistica $p$** dalla categoria $Categ$ alla categoria $Categ'$ indica la probabilità che la parola successiva appartenga alla categoria $Categ'$, data la categoria del token corrente $Categ$ (L'HMM usa una Catena di Markov per generare la sequenza di categorie, al posto di una PCFG)
 - La funzione di emissione definisce quale parola verrà stampata.
 

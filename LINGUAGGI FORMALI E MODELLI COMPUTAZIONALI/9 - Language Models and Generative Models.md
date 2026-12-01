@@ -567,10 +567,10 @@ $$P(w) = \sum_{Seq \in Seq(w)} P(Seq, w)$$
 Un **Terminating HMM** continua a generare token **finché non viene generato un $\langle EOS \rangle$**. Per generare la frase $w = o_{1:N}$ deve generare anche $o_{N+1} = \langle EOS \rangle$, quindi $N(w) = |w| + 1 = N + 1$
 
 In un Language Model HMM:
-- gli stati nascosti rappresentano tutte le **categorie lessicali**
+- gli stati nascosti rappresentano tutte le **categorie lessicali** *(Nell'esempio Det e Noun)*
 - L'osservazione speciale $\langle EOS \rangle$ **NON è inclusa nell'alfabeto dei dati $\Sigma$**.
 - una **transizione probabilistica $p$** dalla categoria $Categ$ alla categoria $Categ'$ indica la probabilità che la parola successiva appartenga alla categoria $Categ'$, data la categoria del token corrente $Categ$ (L'HMM usa una Catena di Markov per generare la sequenza di categorie, al posto di una PCFG)
-- La funzione di emissione definisce quale parola verrà stampata.
+- La funzione di emissione definisce quale parola verrà stampata. *(Nell'esempio Det emette $the$, Noun emette $dog$ o $\langle EOS \rangle$.)*
 
 ### Mixture of BOW come Terminating HMM
 

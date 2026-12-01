@@ -581,8 +581,12 @@ Il Mixture of BOW è semplicemente un terminating HMM in cui gli stati sono le c
 - le **emissioni** di ogni stato sono le probabilità condizionate sui token di ciascuna categoria del Mixture of BOW.
 
 ![[Pasted image 20261130153345.png|498]]
+> [!question] Perchè il self-loop a 1?
+> Nel Mixture of BOW la categoria si sceglie una volta sola per tutta la frase.
 
 ### Non tutti i terminating HMM sono consistenti
+
+> [!hint] **Consistente** vuol dire che le probabilità di tutte le frasi sommano a 1, cioè **la macchina prima o poi si ferma, sempre**.
 
 Come per le PCFG, **non tutti** i terminating HMM rappresentano un linguaggio formale probabilistico. Esempio: un HMM con uno **stato iniziale $Categ$** (cioè con $\pi(Categ) > 0$) da cui **non è raggiungibile alcuno stato terminante**: non c'è un cammino di transizioni di probabilità non nulla che porti a uno stato $Categ'$ tale che $P(\langle EOS \rangle \mid Categ') > 0$.
 

@@ -9,7 +9,7 @@
 
 > [!example] Modelli e strutture nascoste
 > 
-> - **PCFG**: albero sintattico, inferenza = parsing
+> - **PCFG** **(Probabilistic Context-Free Grammar)**: albero sintattico, inferenza = parsing
 > - **Mixture of BOW**: categoria, inferenza = classificazione del testo
 > - **HMM**: sequenza di categorie/stati, inferenza = POS tagging, filtering
 

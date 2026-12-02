@@ -178,14 +178,27 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 
 ### HMM e Terminating HMM
 
+> [!hint] Ricorda
+> Un modello HMM: $$(Q,\Sigma,\delta,O,\pi)$$
+>dove:
+>
+>- $Q$ è l'insieme degli stati nascosti;
+>- $\Sigma$ è l'insieme delle osservazioni;
+>- $\delta$ rappresenta le probabilità di transizione tra stati;
+>- $O$ rappresenta le probabilità delle osservazioni;
+>- $\pi$ rappresenta la distribuzione iniziale degli stati.
+
 > [!example] Modello Sunny/Rainy con ombrello
-> 
 > - Stati $Q=\{Sunny, Rainy\}$, osservazioni $\Sigma=\{true, false\}$ (ombrello sì/no)
 > - Iniziale $\pi$: $Sunny=.7$, $Rainy=.3$
 > - Transizioni $\delta$: $S\to S=.8$, $S\to R=.2$, $R\to R=.6$, $R\to S=.4$
-> - Emissioni $O$: $Sunny$: $true=.2$, $false=.8$; $Rainy$: $true=.9$, $false=.1$
+> - Emissioni $O$: 
+> 	- $Sunny$: $true=.2$, $false=.8$; 
+> 	- $Rainy$: $true=.9$, $false=.1$
 > 
 > Stringa $\mathbf{w}=$ `true false true true`.
+> 
+> ![[Pasted image 20261202162655.png]]
 
 > [!info] Probabilità di generazione $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Categ_i)$$ Con $Seq = Sunny\to Sunny\to Rainy\to Rainy$:
 > 

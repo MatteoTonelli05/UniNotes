@@ -100,30 +100,21 @@ Indica l'insieme di tutti gli alberi sintattici che:
 
 #### Inside (likelihood)
 
-> [!abstract] Idea Stessa struttura di PCYK, ma al posto del $\max$ si **somma**: ogni variabile $A$ di una cella è associata a $$\sum_{T \in Tree_G(t_i..t_j):\ root(T)=A} P_G(T)$$
-> 
-> - Non servono backpointer.
-> - Complessità $O(n^3)$.
-> - La cella radice con `S` dà direttamente $P(\mathbf{w})$.
+L'algoritmo **Inside** esegue il compito di inferenza relativo alla **probabilità della stringa osservata** (_observed string probability inference task_).
 
-> [!example] Risultati
-> 
-> - "fall leaves fall": $P(\mathbf{w}) = 0.00109$ (somma di due alberi: $0.00045 + 0.00064$)
-> - "I can fish and they can salt": $P(\mathbf{w}) = 0.0000000126$ ($1.26\cdot10^{-8}$), contro un MAP di $8.64\cdot10^{-9}$: la frase ha più alberi
+> [!question] Che differenza c'è dal PCYK?
+> Si tratta, anche in questo caso, di una variante probabilistica dell'algoritmo **CYK**. 
+> A differenza del PCYK, **non sono necessari i backpointer**, poiché l'obiettivo non è ricostruire l'albero sintattico più probabile, ma calcolare la probabilità complessiva della frase.
 
-> [!note] Dettaglio delle celle ("I can fish and they can salt") Diagonale: `I` {P .4}, `can` {M .3, V .01}, `fish` {N .3, V .1}, `and` {C .5}, `they` {P .3}, `can` {M .3, V .01}, `salt` {N .2, V .1}.
-> 
-> - `VP` su "can fish": PCYK $= .2\cdot.3\cdot.1 = .006$ (`Modal Verb`). Inside somma anche `Verb Noun` $= .5\cdot.01\cdot.3 = .0015$ $\to$ $.0075$
-> - `VP` su "can salt": PCYK $.006$; Inside $.006 + .5\cdot.01\cdot.2 = .007$
-> - `S` su "I can fish": PCYK $.2\cdot.4\cdot.006 = .00048$; Inside $.2\cdot.4\cdot.0075 = .0006$
-> - `S` su "they can salt": PCYK $.2\cdot.3\cdot.006 = .00036$; Inside $.2\cdot.3\cdot.007 = .00042$
-> - `CJS` su "and they can salt": PCYK $1\cdot.5\cdot.00036 = .00018$; Inside $1\cdot.5\cdot.00042 = .00021$
-> - Radice `S → S CJS`: PCYK $.1\cdot.00048\cdot.00018 = 8.64\cdot10^{-9}$; Inside $.1\cdot.0006\cdot.00021 = 1.26\cdot10^{-8}$
-> - Le celle degli span non generabili (es. "fish and", "they can") restano vuote ($\emptyset$).
-> 
-> Inside e PCYK differiscono solo per $\sum$ vs $\max$ nelle celle.
+> [!abstract] Stessa struttura di PCYK, ma al posto del $\max$ si **somma**: ogni variabile $A$ di una cella è associata a 
+> $$\sum_{T \in Tree_G(t_i..t_j):\ root(T)=A} P_G(T)$$
 
-> [!tip] Posteriore su PCFG Con Inside si ottiene $P(\mathbf{w})$, poi $P(T\mid\mathbf{w}) = P_G(T)/P_G(\mathbf{w})$ per ogni albero.
+
+> [!example]
+> ![[Pasted image 20261202131511.png]]
+
+> [!tip] Posteriore su PCFG 
+> Con Inside si ottiene $P(\mathbf{w})$, poi $P(T\mid\mathbf{w}) = P_G(T)/P_G(\mathbf{w})$ per ogni albero.
 
 ### Mixture of BOW
 

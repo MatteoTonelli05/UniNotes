@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a1d4db9b5ebc0bcb",
+        "id": "2805c0fb8b9d66b7",
         "type": "tabs",
         "children": [
           {
-            "id": "6949f51621d36270",
+            "id": "9c283b0b404b3a3c",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -201,14 +201,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "6949f51621d36270",
+  "active": "9c283b0b404b3a3c",
   "lastOpenFiles": [
+    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/10 - Applications to Formal Linguistics.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261202131511.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261202122858.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261202120232.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261202113614.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/9 - Language Models and Generative Models.md",
-    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/10 - Applications to Formal Linguistics.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261201164547.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261201152723.png",
     "SISTEMI INFORMATIVI/Innovazione nei SI.md",
@@ -217,7 +217,6 @@
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261130133121.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261130130050.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261130123601.png",
-    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261130123110.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/7 - Chomsky Normal Form.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/8 - Decidibilità, chiusura e DPDA nei linguaggi liberi.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/4 - Linguaggi Liberi.md",

@@ -149,19 +149,32 @@ Con
 
 > [!example] Nell'esempio precedente
 > $$P(Business)=0.6\qquad P(Weather)=0.4$$
+> Queste sono le probabilità iniziali delle due categorie.
+> Dopo aver osservato la frase "Heavy rain continued to pound" si ottiene invece la distribuzione a posteriori:
+>$$P(Business|w)\approx0.4717 \qquad P(Weather|w)\approx0.5283$$
+>**Quindi l'osservazione modifica la nostra convinzione iniziale.**
 
-##### Naive
+##### Naïve Bayes
 
-> [!info] Naïve Bayes Con $\mathbf{w}=t_1\dots t_{N+1}$ e $t_{N+1}=\langle EOS\rangle$: $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\mathbf{w})}$$ Su $M$ feature: $P(Hypoth\mid o_1..o_M) = \dfrac{P(Hypoth)\prod_i P(o_i\mid Hypoth)}{P(o_1..o_M)}$
-> 
-> - "Naïve" perché assume i token **indipendenti** data la categoria (assunzione spesso irrealistica).
-> - La mixture of BOW genera frasi errate, ma **classifica bene**.
+> [!abstract] Idea
+> Con $\mathbf{w}=t_1\dots t_{N+1}$ e $t_{N+1}=\langle EOS\rangle$: 
+>$P(w|Categ)$ può essere scomposta come prodotto delle singole parole:$$P(w\mid Categ)=\prod_{i=1}^{N+1} P(t_i\mid Categ)$$ dove ogni parola viene considerata indipendente dalle altre
+>> Il termine **Naïve** deriva proprio dall'ipotesi semplificativa che tutte le parole siano generate indipendentemente una dall'altra.
 
-> [!note] Generativi vs discriminativi
-> 
-> - I **discriminativi** (regressione logistica, CNN, alberi di decisione, SVM) sono specializzati nella classificazione e non possono generare dati (es. campionare parole di una categoria).
-> - Tendono a vincere con dati arbitrariamente abbondanti.
-> - Con **pochi dati** un generativo può battere un discriminativo, es. Naïve Bayes vs regressione logistica grazie all'assunzione di indipendenza.
+> [!attention] Le parole dipendono dal contesto.
+> Quindi l'assunzione spesso non è realistica, nonostante ciò funziona bene per la classificazione.
+> La Mixture of BOW infatti può generare frasi sbagliate, ma può comunque essere molto efficace nel classificare una frase in una categoria.
+
+$$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\mathbf{w})}$$ 
+> Su $M$ feature: $P(Hypoth\mid o_1..o_M) = \dfrac{P(Hypoth)\prod_i P(o_i\mid Hypoth)}{P(o_1..o_M)}$
+
+
+> [!note] Modelli Generativi vs discriminativi
+> La differenza sta nell'addestramento, in cui 
+> - il modello **generativo** impara $P(x,label)$, cioè come i dati vengono prodotti
+> - il modello **discriminativo** impara $P(label,x)$, cioè la relazione tra dato e categoria
+>
+> Per cui i modelli discriminativi come la Logistic Regression sarà più specializzato nella classificazione rispetto ad un generativo.
 
 ### HMM e Terminating HMM
 

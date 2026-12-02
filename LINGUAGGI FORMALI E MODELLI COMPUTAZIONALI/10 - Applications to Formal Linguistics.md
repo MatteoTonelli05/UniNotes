@@ -200,7 +200,14 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 > 
 > ![[Pasted image 20261202162655.png]]
 
-> [!info] Probabilità di generazione $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Categ_i)$$ Con $Seq = Sunny\to Sunny\to Rainy\to Rainy$:
+#### Probabilità di generazione
+
+La sequenza di osservazioni che andiamo a prendere è $w =$ `true false true true`, e si può prendere come possibile sequenza di stati nascosti
+$$Seq = Sunny \rightarrow Sunny \rightarrow Rainy \rightarrow Rainy $$
+
+
+> [!info] Probabilità di generazione 
+> $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Categ_i)$$ Con $Seq = Sunny\to Sunny\to Rainy\to Rainy$:
 > 
 > - $P(Seq) = 0.7\cdot0.8\cdot0.2\cdot0.6 = 0.0672$
 > - $P(Seq,\mathbf{w}) = 0.0672\cdot0.2\cdot0.8\cdot0.9\cdot0.9 = 0.00870912$
@@ -328,12 +335,4 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 > - **$P(\mathbf{w})$**: Inside ↔ Forward (entrambi con somma)
 > - **Struttura inferita**: albero sintattico ↔ sequenza di stati
 > - **Tabella DP**: sottostringhe $(i,j)$ ↔ prefissi $i$
-
-> [!success] Riepilogo
-> 
-> - **MAP** $\to$ sostituire la somma con il $\max$ e tenere i backpointer.
-> - **Likelihood** $\to$ sommare su tutte le strutture.
-> - **Posteriore** $\to$ joint $/$ likelihood (Bayes).
-> - **Filtering** $\to$ Forward normalizzato sull'ultimo stato.
-> - Per tutti gli algoritmi il trucco è la **programmazione dinamica**, che porta il costo da esponenziale a polinomiale.
 

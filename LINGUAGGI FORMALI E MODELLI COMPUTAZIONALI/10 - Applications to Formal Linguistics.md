@@ -9,7 +9,8 @@
 
 > [!example] Modelli e strutture nascoste
 > 
-> - **PCFG** **(Probabilistic Context-Free Grammar)**: albero sintattico, inferenza = parsing
+> - **PCFG** **(Probabilistic Context-Free Grammar)**: inferenza = parsing, ovvero dato una frase si identifica l'albero sintattico più probabile con cui la frase è stata generata
+> 
 > - **Mixture of BOW**: categoria, inferenza = classificazione del testo
 > - **HMM**: sequenza di categorie/stati, inferenza = POS tagging, filtering
 

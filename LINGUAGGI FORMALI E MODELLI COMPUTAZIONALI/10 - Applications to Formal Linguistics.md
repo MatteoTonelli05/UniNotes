@@ -79,11 +79,16 @@ Come accade per l'algoritmo CYK, anche le sue versioni probabilistiche, **PCYK**
 
 #### PCYK (MAP)
 
-> [!abstract] Idea Variante probabilistica di CYK. Ogni cella $(i,j)$ contiene le variabili $A$ che possono generare $t_i\dots t_j$, ciascuna con la probabilità **massima** tra gli alberi con radice $A$: $$\max_{T \in Tree_G(t_i..t_j):\ root(T)=A} P_G(T)$$
-> 
-> - Si tengono **backpointer** alla coppia di variabili (e al punto di split) che dà il massimo.
-> - Fase di _parsing_ (riempimento della tabella), poi fase di _traceback_ dalla cella radice per ricostruire il **best tree**.
-> - Complessità $O(n^3)$, $n=|\mathbf{w}|$.
+> [!abstract] L'obiettivo dell'algoritmo è individuare l'albero sintattico che genera la frase \(w\) con probabilità massima:
+>$$ T'=\arg\max_{T\in Tree_G(w)} P_G(T) $$
+>L'algoritmo **Probabilistic Cocke-Younger-Kasami (PCYK)** esegue il compito di inferenza **Maximum A Posteriori (MAP)**.
+
+Per descrivere il funzionamento dell'algoritmo viene introdotta una nuova notazione.
+
+L'insieme $Tree_G(t_i,t_{i+1},...,t_j)$
+Indica l'insieme di tutti gli alberi sintattici che:
+- hanno come radice una qualsiasi variabile $A$ (non necessariamente il simbolo iniziale $S$);
+- generano la sottostringa composta dalle parole comprese tra \(t_i\) e \(t_j\).
 
 > [!example] "fall leaves fall"
 > 

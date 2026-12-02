@@ -96,8 +96,7 @@ Indica l'insieme di tutti gli alberi sintattici che:
 >1. La probabilità viene sempre calcolata come:
 >$$P = P(\text{produzione}) \times P(\text{sottoalbero sinistro}) \times P(\text{sottoalbero destro})$$
 >
->2. Se la stessa variabile può essere ottenuta in più modi diversi, l'algoritmo conserva **solo la probabilità più alta**, perché l'obiettivo è trovare l'albero più probabile (MAP).
-
+>2. Teniamo i **keep backpointers** alla coppia di **variabili** che genera il sotto-albero con la **massima probabilità**
 
 #### Inside (likelihood)
 

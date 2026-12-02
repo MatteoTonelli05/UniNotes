@@ -11,24 +11,21 @@
 > 
 > - **PCFG** **(Probabilistic Context-Free Grammar)**: inferenza = parsing, ovvero dato una frase si identifica l'albero sintattico più probabile con cui la frase è stata generata
 > 
-> - **Mixture of BOW**: categoria, inferenza = classificazione del testo
-> - **HMM**: sequenza di categorie/stati, inferenza = POS tagging, filtering
-
-### I tre task di inferenza
-
-> [!info] Definizioni Utili
+> - **Mixture of BOW**: inferenza = classificazione del testo, determinare la categoria più probabile di un testo
 > 
-> 1. **Probabilità della stringa osservata** (_likelihood_): probabilità totale di generare $\mathbf{w}$ attraverso tutte le strutture nascoste. $$P(\mathbf{w}) = \sum_{S} P(S, \mathbf{w})$$
-> 2. **MAP** (_Maximum A Posteriori_): la struttura nascosta più probabile data $\mathbf{w}$. $$S' = \arg\max_{S} P(S, \mathbf{w})$$
-> 3. **Distribuzione a posteriori**: probabilità di ogni struttura data $\mathbf{w}$. $$P(S \mid \mathbf{w}) = \dfrac{P(S, \mathbf{w})}{P(\mathbf{w})}$$
+> - **HMM**: inferenza = POS tagging, ovvero trovare la sequenza di categorie generanti più probabile
 
-> [!note] Relazioni tra i task
+### Attività di inferenza nei modelli generativi
+
+> [!info] Tre Task Principali
 > 
-> - $P(\mathbf{w})$ è il **divisore di normalizzazione** della posteriore.
-> - Il MAP si può calcolare senza $P(\mathbf{w})$, perché è costante rispetto a $S$: $\arg\max_S P(S\mid\mathbf{w}) = \arg\max_S P(S,\mathbf{w})$.
+> 1. **PROBABILITÀ DELLA STRINGA OSSERVATA** (_likelihood_): calcolare la probabilità totale che il modello generi una certa stringa osservata $w$. $$P(\mathbf{w}) = \sum_{S} P(S, \mathbf{w})$$
+> 2. **MAP** (_Maximum A Posteriori_): trovare la struttura nascosta più probabile data $\mathbf{w}$. $$S' = \arg\max_{S} P(S, \mathbf{w})$$
+> 3. **DISTRIBUZIONE  A POSTERIORI**: ottenere la distribuzione di probabilità su **tutte le possibili strutture nascoste**, considerando come dato osservato la frase \(w\).$$P(S \mid \mathbf{w}) = \dfrac{P(S, \mathbf{w})}{P(\mathbf{w})}$$
+
+> [!note] Nota
 > - La posteriore può essere **marginalizzata** su una sola componente della struttura (es. _filtering_ sull'ultimo stato di un HMM).
 
-> [!warning] Costo computazionale Per PCFG e HMM il numero di strutture da considerare è **esponenziale** in $|\mathbf{w}|$. Si usano algoritmi di programmazione dinamica polinomiali.
 
 > [!abstract] Algoritmi associati (PCFG / HMM)
 > 
@@ -36,8 +33,7 @@
 > - **$P(\mathbf{w})$**: Inside / Forward, complessità $O(n^3)$ / $O(n)$
 > - **Posteriore**: $P(S,\mathbf{w})$ diviso $P(\mathbf{w})$, quindi si appoggia a Inside / Forward
 > - **Filtering**: solo HMM, Forward normalizzato, $O(n)$
-
-> [!tip] Per l'HMM $O(n)$ vale con numero di stati fissato.
+> > [!tip] Per l'HMM $O(n)$ vale con numero di stati fissato.
 
 ### PCFG
 

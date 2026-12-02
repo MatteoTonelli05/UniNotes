@@ -83,24 +83,15 @@ Come accade per l'algoritmo CYK, anche le sue versioni probabilistiche, **PCYK**
 >$$ T'=\arg\max_{T\in Tree_G(w)} P_G(T) $$
 >L'algoritmo **Probabilistic Cocke-Younger-Kasami (PCYK)** esegue il compito di inferenza **Maximum A Posteriori (MAP)**.
 
-Per descrivere il funzionamento dell'algoritmo viene introdotta una nuova notazione.
-
-L'insieme $Tree_G(t_i,t_{i+1},...,t_j)$
+Per descrivere il funzionamento dell'algoritmo viene introdotto l'insieme $Tree_G(t_i,t_{i+1},...,t_j)$
 Indica l'insieme di tutti gli alberi sintattici che:
 - hanno come radice una qualsiasi variabile $A$ (non necessariamente il simbolo iniziale $S$);
-- generano la sottostringa composta dalle parole comprese tra \(t_i\) e \(t_j\).
+- generano la sottostringa composta dalle parole comprese tra $t_i$ e $t_j$
 
 > [!example] "fall leaves fall"
 > 
-> - Diagonale: `{N .1, V .4}`, `{N .2, V .3}`, `{N .1, V .4}`
-> - Span "fall leaves": `NP` $= .2 \cdot .1 \cdot .2 = .004$, `VP` $= .5 \cdot .4 \cdot .2 = .04$
-> - Span "leaves fall": `NP` $= .004$, `VP` $= .5 \cdot .3 \cdot .1 = .015$
-> - Cella radice, due candidati per `S`:
->     - `Noun VP`: $.3 \cdot .1 \cdot .015 = .00045$
->     - `NP Verb`: $.4 \cdot .004 \cdot .4 = \mathbf{.00064}$ (massimo)
-> - Best tree: $P(T)=0.00064$
-
-> [!example] "I can fish and they can salt" Best tree con $P(T) = 0.00000000864$ ($8.64\cdot10^{-9}$), con `S → S CJS [.1]` alla radice, `CJS` $=.00018$, primo `S` $=.00048$, secondo `S` $=.00036$.
+>![[Pasted image 20261202122858.png]]
+>1. Per ciascuna parola vengono inserite nella diagonale della tabella tutte le categorie grammaticali che possono generarla, insieme alle rispettive probabilità.
 
 #### Inside (likelihood)
 

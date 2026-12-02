@@ -118,15 +118,19 @@ L'algoritmo **Inside** esegue il compito di inferenza relativo alla **probabilit
 
 ### Mixture of BOW
 
-> [!example] "Heavy rain continued to pound" Categorie _Business_ (prior $0.6$) e _Weather_ (prior $0.4$):
-> 
+> [!example] Consideriamo come esempio la frase: *"Heavy rain continued to pound"*
+> Il modello prevede due possibili categorie (**Business** e **Wrather**)
+> Calcoliamo quindi le probabilità congiunte
 > - $P(Business,\mathbf{w}) = 5.76\cdot10^{-9}$
 > - $P(Weather,\mathbf{w}) = 6.4512\cdot10^{-9}$
-> - $P(\mathbf{w}) = 1.22112\cdot10^{-8}$
+>
+>Calcoliamo quindi:
+> - Probabilità complessiva della frase $P(\mathbf{w}) = P(w)=P(Business,w)+P(Weather,w) = 1.22112\cdot10^{-8}$
 > - **MAP**: _Weather_
 > - **Posteriore**: $P(Business\mid\mathbf{w}) \approx 0.4717$, $P(Weather\mid\mathbf{w}) \approx 0.5283$
 
-> [!note] Nessun algoritmo speciale Il numero di categorie è **fisso**: basta calcolare $P(Categ,\mathbf{w})$ per ogni categoria e sommare/massimizzare.
+> [!note] Nessun algoritmo speciale 
+> Il numero di categorie è **fisso**, quindi basta calcolare $P(Categ,\mathbf{w})$ per ogni categoria e sommare/massimizzare.
 
 #### Teorema di Bayes e Naïve Bayes
 

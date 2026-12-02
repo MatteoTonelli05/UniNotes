@@ -61,28 +61,21 @@
 > - **Inside algorithm** per calcolare le probabilità complessive.
 #### Forma normale di Chomsky (CNF)
 
-> [!info] Requisito di PCYK e Inside Una PCFG $(V,\Sigma,P,S,D)$ è in CNF se tutte le produzioni sono del tipo:
-> 
-> - $A \to BC\ [p]$ con $A,B,C \in V$, oppure
-> - $A \to a\ [p]$ con $a \in \Sigma$.
-> 
-> Per ogni PCFG consistente con $P_G(\varepsilon)=0$ esiste una PCFG equivalente consistente in CNF.
+Come accade per l'algoritmo CYK, anche le sue versioni probabilistiche, **PCYK** e **Inside**, richiedono che la grammatica probabilistica (PCFG) sia espressa in **Forma Normale di Chomsky (CNF)**.
+
+> [!hint] Ricorda
+> Una PCFG \((V,\Sigma,P,S,D)\) è in Forma Normale di Chomsky se tutte le produzioni hanno una delle seguenti forme:
+>
+>- \(A \rightarrow BC\ [p]\), dove \(A\), \(B\) e \(C\) sono variabili non terminali;
+>- \(A \rightarrow a\ [p]\), dove \(A\) è una variabile e \(a\) è un simbolo terminale.
+>
+>Inoltre, per ogni PCFG consistente \(G\) tale che \(P_G(\varepsilon)=0\), esiste una PCFG equivalente \(G'\) in Forma Normale di Chomsky.
 
 > [!example] PCFG in CNF usata per gli esempi
 > 
-> ```
-> S -> Noun VP [0.3] | Pronoun VP [0.2] | NP Verb [0.4] | S CJS [0.1]
-> CJS -> Conj S [1]
-> NP -> Noun Noun [0.2] | ...
-> VP -> Verb Noun [0.5] | Verb Pronoun [0.3] | Modal Verb [0.2]
-> Noun -> can [0.1] | fish [0.3] | salt [0.2] | fall [0.1] | leaves [0.2] | ...
-> Pronoun -> I [0.4] | they [0.3] | ...
-> Verb -> can [0.01] | fish [0.1] | salt [0.1] | fall [0.4] | leaves [0.3] | ...
-> Modal -> can [0.3] | ...
-> Conj -> and [0.5] | ...
-> ```
+> ![[Pasted image 20261202120232.png]]
 > 
-> Genera frasi ambigue come _fall leaves fall_ e _I can fish and they can salt_.
+> > [!attention] Genera frasi ambigue come _fall leaves fall_ e _I can fish and they can salt_.
 
 #### PCYK (MAP)
 

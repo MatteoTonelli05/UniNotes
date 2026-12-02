@@ -134,11 +134,23 @@ L'algoritmo **Inside** esegue il compito di inferenza relativo alla **probabilit
 
 #### Teorema di Bayes e Naïve Bayes
 
-> [!info] Bayes Poiché $P(Categ,\mathbf{w}) = P(Categ)\,P(\mathbf{w}\mid Categ)$: $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\,P(\mathbf{w}\mid Categ)}{P(\mathbf{w})}$$ In generale: $P(Hypoth\mid obs) = \dfrac{P(Hypoth)\,P(obs\mid Hypoth)}{P(obs)}$
-> 
-> - **Prior** $P(Hypoth)$: distribuzione prima dell'osservazione, determinata direttamente dai parametri del modello.
-> - **Posterior** $P(Hypoth\mid obs)$: distribuzione dopo l'osservazione.
-> - Qui: prior $P(Business)=0.6$, $P(Weather)=0.4$ $\to$ posterior $0.4717$ / $0.5283$.
+> [!hint] Ricorda
+> $$P(A, B) = P(A)P(B|A)$$
+> > [!quote] In pratica la probabilità che capitino sia A che B equivale alla probabilità che accada A per la probabilità che accata B dato A
+
+##### Bayes
+
+Poiché $P(Categ,\mathbf{w}) = P(Categ)\,P(\mathbf{w}\mid Categ)$: $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\,P(\mathbf{w}\mid Categ)}{P(\mathbf{w})}$$ 
+In generale: $P(Hypoth\mid obs) = \dfrac{P(Hypoth)\,P(obs\mid Hypoth)}{P(obs)}$
+
+Con
+- **Prior** $P(Hypoth)$: distribuzione prima dell'osservazione, determinata direttamente dai parametri del modello.
+- **Posterior** $P(Hypoth\mid obs)$: distribuzione dopo l'osservazione.
+
+> [!example] Nell'esempio precedente
+> $$P(Business)=0.6\qquad P(Weather)=0.4$$
+
+##### Naive
 
 > [!info] Naïve Bayes Con $\mathbf{w}=t_1\dots t_{N+1}$ e $t_{N+1}=\langle EOS\rangle$: $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\mathbf{w})}$$ Su $M$ feature: $P(Hypoth\mid o_1..o_M) = \dfrac{P(Hypoth)\prod_i P(o_i\mid Hypoth)}{P(o_1..o_M)}$
 > 

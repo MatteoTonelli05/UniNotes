@@ -41,15 +41,7 @@
 
 > [!example] Grammatica
 > 
-> ```
-> S -> NP VP [1.0]
-> NP -> Noun [0.6] | Pronoun [0.4]
-> VP -> Verb NP [0.8] | Modal Verb [0.2]
-> Noun -> fish [0.3] | ...
-> Pronoun -> I [0.4] | they [0.3] | ...
-> Verb -> can [0.01] | fish [0.1] | ...
-> Modal -> can [0.3] | ...
-> ```
+>![[Pasted image 20261202113614.png]]
 > 
 > Due alberi generano $\mathbf{w}$:
 > 
@@ -62,6 +54,11 @@
 > 
 > **Posteriore**: $P(T_1\mid\mathbf{w}) = 0.00096/0.0011904 \approx 0.80645$, $P(T_2\mid\mathbf{w}) \approx 0.19355$
 
+> [!fail] Problema
+> Il numero di alberi possibili cresce in modo esponenziale con la lunghezza della frase.
+> Usiamo per questo motivo degli algoritmi per rendere tutto più efficiente
+> - **Probabilistic Cocke-Younger-Kasami (PCYK)** per trovare l'albero più probabile;
+> - **Inside algorithm** per calcolare le probabilità complessive.
 #### Forma normale di Chomsky (CNF)
 
 > [!info] Requisito di PCYK e Inside Una PCFG $(V,\Sigma,P,S,D)$ è in CNF se tutte le produzioni sono del tipo:

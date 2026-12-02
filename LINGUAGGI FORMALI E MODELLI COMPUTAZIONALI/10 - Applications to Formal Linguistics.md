@@ -106,8 +106,8 @@ L'algoritmo **Inside** esegue il compito di inferenza relativo alla **probabilit
 > Si tratta, anche in questo caso, di una variante probabilistica dell'algoritmo **CYK**. 
 > A differenza del PCYK, **non sono necessari i backpointer**, poiché l'obiettivo non è ricostruire l'albero sintattico più probabile, ma calcolare la probabilità complessiva della frase.
 
-> [!abstract] Stessa struttura di PCYK, ma al posto del $\max$ si **somma**: ogni variabile $A$ di una cella è associata a 
-> $$\sum_{T \in Tree_G(t_i..t_j):\ root(T)=A} P_G(T)$$
+> [!abstract] Stessa struttura di PCYK, ma al posto del $\max$ si **somma**
+>  ogni variabile $A$ di una cella è associata a $\sum_{T \in Tree_G(t_i..t_j):\ root(T)=A} P_G(T)$
 
 
 > [!example]

@@ -90,17 +90,14 @@ Indica l'insieme di tutti gli alberi sintattici che:
 
 > [!example] "fall leaves fall"
 > 
->![[Pasted image 20261202122858.png]]
->1. si considerano tutti i possibili punti in cui dividere la sottostringa in due parti;
->2. si recuperano le variabili presenti nelle due celle corrispondenti;
->3. si verifica se esiste una produzione della grammatica che combini tali variabili;
->4. se la produzione esiste, si calcola la probabilità del nuovo albero.
+>![[Pasted image 20261202122858.png|571]]
+>L'algoritmo è uguale al backpointing, con qualche aggiunta.
 >
->La probabilità viene sempre calcolata come:
+>1. La probabilità viene sempre calcolata come:
+>$$P = P(\text{produzione}) \times P(\text{sottoalbero sinistro}) \times P(\text{sottoalbero destro})$$
 >
-$P = P(\text{produzione}) \times P(\text{sottoalbero sinistro}) \times P(\text{sottoalbero destro})$
->
->Se la stessa variabile può essere ottenuta in più modi diversi, l'algoritmo conserva **solo la probabilità più alta**, perché l'obiettivo è trovare l'albero più probabile (MAP).
+>2. Se la stessa variabile può essere ottenuta in più modi diversi, l'algoritmo conserva **solo la probabilità più alta**, perché l'obiettivo è trovare l'albero più probabile (MAP).
+
 
 #### Inside (likelihood)
 

@@ -205,13 +205,11 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 La sequenza di osservazioni che andiamo a prendere è $w =$ `true false true true`, e si può prendere come possibile sequenza di stati nascosti
 $$Seq = Sunny \rightarrow Sunny \rightarrow Rainy \rightarrow Rainy $$
 dobbiamo quindi calcolare la probabilità che il modello abbia seguito quella sequenza di stati e abbia prodotto quelle osservazioni:
-$$P(Seq,w)=P(Seq)P(w\mid Seq)$$
-
-> [!info] Probabilità di generazione 
-> $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Categ_i)$$ Con $Seq = Sunny\to Sunny\to Rainy\to Rainy$:
-> 
-> - $P(Seq) = 0.7\cdot0.8\cdot0.2\cdot0.6 = 0.0672$
-> - $P(Seq,\mathbf{w}) = 0.0672\cdot0.2\cdot0.8\cdot0.9\cdot0.9 = 0.00870912$
+$$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Categ_i)$$
+ Con $Seq = Sunny\to Sunny\to Rainy\to Rainy$: 
+ - $P(Seq) = 0.7\cdot0.8\cdot0.2\cdot0.6 = 0.0672$
+ - $P(Seq,\mathbf{w}) = 0.0672\cdot0.2\cdot0.8\cdot0.9\cdot0.9 = 0.00870912$
+![[Pasted image 20261202165721.png]]
 
 > [!note] Lunghezza delle sequenze $Seq(\mathbf{w})$ = sequenze di stati con $|Seq| = N(\mathbf{w})$.
 > 

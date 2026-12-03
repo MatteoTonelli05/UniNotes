@@ -251,28 +251,31 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 > La sequenza finisce in:
 > - $R$ : 0.00870912 (max)
 > - $S$ : 0.00229376
+>
+>![[Pasted image 20261203134509.png]]
+
+> [!hint] L'osservazione cambia a seconda se l'HMM è Terminale o no
+> - Per gli **HMM**, dove $N(w)=N$, la probabilità di generazione di $w$ tramite $Seq'$ è $$max_{Categ\in Q}Viterbi(o_1,\dots,o_N,Categ)$$
+> - Per i **Therminating HMM**, dove $N(w)=N+1$ a causa di $o_{N+1}=<EOS>$, la probabilità di generazione di $w$ tramite $Seq'$ è $$max_{Categ\in Q}Viterbi(o_1,\dots,<EOS>,o_N,Categ)$$
+
 #### Forward (likelihood)
 
-> [!abstract] Idea 
-> Come Viterbi, ma con **somma** al posto del $\max$ (analogo di Inside, niente backpointer): $$Forward(o_1..o_i, Categ) = \sum_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i) = P(o_1..o_i, Categ)$$
-> 
-> - **Cella 1**: $\pi(Categ)\cdot O(o_1\mid Categ)$
-> - **Celle successive**: $\Big[\sum_{Categ'} Forward_{i-1}(Categ')\cdot\delta(Categ'\to Categ)\Big]\cdot O(o_i\mid Categ)$
-> - $O(n)$.
+Il **Forward Algorithm** risolve il problema di inferenza della **probabilità della sequenza osservata**.
+
+> [!abstract] Idea
+> L'obiettivo è calcolare:
+>
+$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$
+>
+>cioè la probabilità della sequenza osservata **sommando le probabilità di tutte le possibili sequenze di stati** che possono aver generato \(w\).
+>
+> > [!quote] È l'equivalente dell'**Inside Algorithm** visto per le PCFG.
+
 
 > [!example] Celle su `true false true true`
 > 
 > - **R**: .27 → .019 → .04194 → **.02799**
 > - **S**: .14 → .176 → .02968 → **.008104**
-
-> [!note] Passi della Forward (somma sui predecessori, poi emissione)
-> 
-> - **Cella 2**, R: $(.27\cdot.6 + .14\cdot.2)\cdot.1 = .19\cdot.1 = .019$
-> - **Cella 2**, S: $(.27\cdot.4 + .14\cdot.8)\cdot.8 = .22\cdot.8 = .176$
-> - **Cella 3**, R: $(.019\cdot.6 + .176\cdot.2)\cdot.9 = .0466\cdot.9 = .04194$
-> - **Cella 3**, S: $(.019\cdot.4 + .176\cdot.8)\cdot.2 = .1484\cdot.2 = .02968$
-> - **Cella 4**, R: $(.04194\cdot.6 + .02968\cdot.2)\cdot.9 = .0311\cdot.9 = .02799$
-> - **Cella 4**, S: $(.04194\cdot.4 + .02968\cdot.8)\cdot.2 = .04052\cdot.2 = .008104$
 
 > [!success] Risultato
 > 

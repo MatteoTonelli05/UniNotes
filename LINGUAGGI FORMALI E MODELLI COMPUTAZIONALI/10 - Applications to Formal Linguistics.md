@@ -210,23 +210,6 @@ $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Ca
  - $P(Seq) = 0.7\cdot0.8\cdot0.2\cdot0.6 = 0.0672$
  - $P(Seq,\mathbf{w}) = 0.0672\cdot0.2\cdot0.8\cdot0.9\cdot0.9 = 0.00870912$
 ![[Pasted image 20261202165721.png]]
-
-> [!note] Lunghezza delle sequenze $Seq(\mathbf{w})$ = sequenze di stati con $|Seq| = N(\mathbf{w})$.
-> 
-> - **HMM**: $N(\mathbf{w}) = |\mathbf{w}|$
-> - **Terminating HMM**: $N(\mathbf{w}) = |\mathbf{w}| + 1$, per il token finale $o_{N+1} = \langle EOS\rangle$
-> 
-> Nell'esempio $|Seq(\mathbf{w})| = 2^4 = 16$ sequenze possibili.
-
-> [!question] Task sull'esempio
-> 
-> - **MAP**: $Seq' = \arg\max_{Seq} P(Seq,\mathbf{w}) = Sunny\to Sunny\to Rainy\to Rainy$ (Viterbi)
-> - **Likelihood**: $P(\mathbf{w}) = 0.036094$ (Forward)
-> - **Posteriore** di $Seq'$: $0.00870912/0.036094 \approx 0.24129$. Il prior era $0.0672$: l'osservazione lo alza.
-> - **Filtering**: $P(Sunny\mid\mathbf{w}) \approx 0.224525$, $P(Rainy\mid\mathbf{w}) \approx 0.775475$
-
-> [!tip] Prefissi $Seq(o_1..o_i)$ = sequenze di lunghezza $i$ che generano il prefisso $o_1..o_i$. Probabilità incrementale dell'esempio: $0.14 \to 0.0896 \to 0.016128 \to 0.00870912$.
-
 #### Viterbi (MAP)
 
 > [!abstract] Idea Una cella per osservazione; in ogni cella ogni stato $Categ$ ha $$Viterbi(o_1..o_i, Categ) = \max_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i)$$ cioè la probabilità della **miglior sequenza che termina in $Categ$**.

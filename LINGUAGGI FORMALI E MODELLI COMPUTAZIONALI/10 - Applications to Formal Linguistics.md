@@ -223,7 +223,6 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 >
 >$$Seq'=\arg\max_{Seq\in Seq(w)}P(Seq,w)$$
 >
->La complessità computazionale dell'algoritmo è $O(n)$ dove $n=|w|$.
 
 > [!abstract] Idea alla base
 > Si usa una **cella** per ciascuna **osservazione** (`true false true true` ), in ogni cella inseriamo tutti gli stati dell'HMM, ognuno associato alla propria probabilità

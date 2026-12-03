@@ -218,36 +218,10 @@ La probabilità totale delle osservazioni è:
 $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 #### Viterbi (MAP)
 
-> [!abstract] Idea Una cella per osservazione; in ogni cella ogni stato $Categ$ ha $$Viterbi(o_1..o_i, Categ) = \max_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i)$$ cioè la probabilità della **miglior sequenza che termina in $Categ$**.
-> 
-> - **Cella 1**: $\pi(Categ)\cdot O(o_1\mid Categ)$
-> - **Celle successive**: $\max_{Categ'}\big[Viterbi_{i-1}(Categ')\cdot\delta(Categ'\to Categ)\big]\cdot O(o_i\mid Categ)$
-> - **Backpointer** allo stato predecessore che dà il massimo.
-> - Alla fine: massimo sull'ultima cella, poi **traceback**.
-> - Analogo di PCYK, $O(n)$.
+> [!abstract] Idea alla base
+> Si usa una **cella** per ciascuna **osservazione** (`true false true true` ), in ogni cella inseriamo tutti gli stati dell'HMM, ognuno associato alla propria probabilità
 
-> [!example] Celle su `true false true true`
-> 
-> - **R**: .27 → .0162 → .016128 → **.00870912**
-> - **S**: .14 → .0896 → .014336 → .00229376
 
-> [!note] Passi di Viterbi (max sui predecessori, poi emissione)
-> 
-> - **Cella 2**, R: $\max(.27\cdot.6=.162,\ .14\cdot.2=.028)\cdot.1 = .0162$ (backpointer a R)
-> - **Cella 2**, S: $\max(.27\cdot.4=.108,\ .14\cdot.8=.112)\cdot.8 = .0896$ (backpointer a S)
-> - **Cella 3**, R: $\max(.0162\cdot.6=.00972,\ .0896\cdot.2=.01792)\cdot.9 = .016128$ (backpointer a S)
-> - **Cella 3**, S: $\max(.0162\cdot.4=.00648,\ .0896\cdot.8=.07168)\cdot.2 = .014336$ (backpointer a S)
-> - **Cella 4**, R: $\max(.016128\cdot.6=.0096768,\ .014336\cdot.2=.0028672)\cdot.9 = .00870912$ (backpointer a R)
-> - **Cella 4**, S: $\max(.016128\cdot.4=.0064512,\ .014336\cdot.8=.0114688)\cdot.2 = .00229376$ (backpointer a S)
-> 
-> **Traceback**: si parte dallo stato con probabilità massima nell'ultima cella (R, $.00870912$) e si seguono i backpointer: $R_4 \leftarrow R_3 \leftarrow S_2 \leftarrow S_1$, cioè $Sunny\to Sunny\to Rainy\to Rainy$.
-
-> [!success] Risultato $Seq' = Sunny\to Sunny\to Rainy\to Rainy$ con $P(Seq',\mathbf{w}) = 0.00870912$.
-> 
-> - HMM: $P(Seq',\mathbf{w}) = \max_{Categ} Viterbi(o_1..o_N, Categ)$
-> - Terminating HMM: $\max_{Categ} Viterbi(o_1..o_N, \langle EOS\rangle, Categ)$
-> 
-> Interpretazione: con un prior alto su Sunny (.7), osservazione `false` e transizioni rare, un solo `true` non basta a passare a Rainy; ne servono **due consecutivi**.
 
 #### Forward (likelihood)
 

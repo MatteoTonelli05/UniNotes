@@ -253,7 +253,8 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 > - $S$ : 0.00229376
 #### Forward (likelihood)
 
-> [!abstract] Idea Come Viterbi, ma con **somma** al posto del $\max$ (analogo di Inside, niente backpointer): $$Forward(o_1..o_i, Categ) = \sum_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i) = P(o_1..o_i, Categ)$$
+> [!abstract] Idea 
+> Come Viterbi, ma con **somma** al posto del $\max$ (analogo di Inside, niente backpointer): $$Forward(o_1..o_i, Categ) = \sum_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i) = P(o_1..o_i, Categ)$$
 > 
 > - **Cella 1**: $\pi(Categ)\cdot O(o_1\mid Categ)$
 > - **Celle successive**: $\Big[\sum_{Categ'} Forward_{i-1}(Categ')\cdot\delta(Categ'\to Categ)\Big]\cdot O(o_i\mid Categ)$

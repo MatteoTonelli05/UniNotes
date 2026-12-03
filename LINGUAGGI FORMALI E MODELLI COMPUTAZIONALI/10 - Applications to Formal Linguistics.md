@@ -271,9 +271,15 @@ $P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$
 >
 > > [!quote] È l'equivalente dell'**Inside Algorithm** visto per le PCFG.
 
+> Praticamente identico al Viterbi ma sommando le soluzioni anzichè selezionando il maggiore.
 
-> [!example] Celle su `true false true true`
-> 
+![[Pasted image 20261203140440.png]]
+
+> [!important] Soluzione 
+> Celle su `true false true true`
+>
+>![[Pasted image 20261203140556.png]]
+>
 > - **R**: .27 → .019 → .04194 → **.02799**
 > - **S**: .14 → .176 → .02968 → **.008104**
 

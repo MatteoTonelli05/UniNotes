@@ -237,7 +237,8 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
  > ![[Pasted image 20261202162655.png|325]]
 
 ![[Pasted image 20261203111132.png|411]]![[Pasted image 20261203111513.png|700]]
-Dovendo cercare la probabilità **massima** si mantiene la probabilità massima tra i due percorsi
+> Dovendo cercare la probabilità **massima** si mantiene la probabilità massima tra i due percorsi
+
 ![[Pasted image 20261203111557.png]]
 #### Forward (likelihood)
 

@@ -234,9 +234,13 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 >$$max_{Seq\in Seq(o_1,\ldots,o_i):last(Seq)=Categ} P(Seq,o_1,\ldots,o_i)$$
 > cioè **la probabilità massima di generare il prefisso di lunghezza $i$ della sequenza di osservazioni mediante una sequenza di stati il cui ultimo stato è $Categ$**.
 
+ > [!hint] Ricorda i valori
  > ![[Pasted image 20261202162655.png|325]]
 
-![[Pasted image 20261203111132.png|411]]![[Pasted image 20261203111513.png|700]]
+![[Pasted image 20261203111132.png|411]]
+> Calcoliamo le diverse combinazioni
+
+![[Pasted image 20261203111513.png|700]]
 > Dovendo cercare la probabilità **massima** si mantiene la probabilità massima tra i due percorsi
 
 ![[Pasted image 20261203111557.png]]

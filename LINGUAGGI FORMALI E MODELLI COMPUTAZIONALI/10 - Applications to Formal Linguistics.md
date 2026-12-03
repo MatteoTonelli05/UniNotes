@@ -176,7 +176,7 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 >
 > Per cui i modelli discriminativi come la Logistic Regression sarà più specializzato nella classificazione rispetto ad un generativo.
 
-### HMM e Terminating HMM
+### HMM inference algorithm
 
 > [!hint] Ricorda
 > Un modello HMM: $$(Q,\Sigma,\delta,O,\pi)$$
@@ -200,7 +200,7 @@ $$P(Categ\mid\mathbf{w}) = \frac{P(Categ)\prod_{i=1}^{N+1} P(t_i\mid Categ)}{P(\
 > 
 > ![[Pasted image 20261202162655.png]]
 
-#### Probabilità di generazione
+#### Probabilità di generazione data una sequenza
 
 La sequenza di osservazioni che andiamo a prendere è $w =$ `true false true true`, e si può prendere come possibile sequenza di stati nascosti
 $$Seq = Sunny \rightarrow Sunny \rightarrow Rainy \rightarrow Rainy $$
@@ -210,6 +210,12 @@ $$P(Seq,\mathbf{w}) = P(Seq)\,P(\mathbf{w}\mid Seq) = P(Seq)\prod_i P(o_i\mid Ca
  - $P(Seq) = 0.7\cdot0.8\cdot0.2\cdot0.6 = 0.0672$
  - $P(Seq,\mathbf{w}) = 0.0672\cdot0.2\cdot0.8\cdot0.9\cdot0.9 = 0.00870912$
 ![[Pasted image 20261202165721.png]]
+#### Distribuzione di probabilità a posteriori
+
+L'obiettivo è calcolare, per ogni possibile sequenza di stati $Seq$, la probabilità a posteriori dopo aver osservato $w$:
+$$P(Seq|w) = \frac{P(Seq,w)}{P(w)} = \frac{P(Seq)\,P(w|Seq)} {P(w)}$$
+La probabilità totale delle osservazioni è:
+$$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 #### Viterbi (MAP)
 
 > [!abstract] Idea Una cella per osservazione; in ogni cella ogni stato $Categ$ ha $$Viterbi(o_1..o_i, Categ) = \max_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i)$$ cioè la probabilità della **miglior sequenza che termina in $Categ$**.

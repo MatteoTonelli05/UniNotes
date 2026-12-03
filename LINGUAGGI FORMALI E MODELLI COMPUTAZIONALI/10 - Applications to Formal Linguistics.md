@@ -218,11 +218,26 @@ La probabilità totale delle osservazioni è:
 $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 #### Viterbi (MAP)
 
+> [!Nota] 
+> Viterbi determina in modo efficiente la sequenza di stati $Seq'$ tale che la probabilità di generare la sequenza osservata $w$ tramite $Seq'$ sia massima:
+>
+>$$Seq'=\arg\max_{Seq\in Seq(w)}P(Seq,w)$$
+>
+>La complessità computazionale dell'algoritmo è $O(n)$ dove $n=|w|$.
+
 > [!abstract] Idea alla base
 > Si usa una **cella** per ciascuna **osservazione** (`true false true true` ), in ogni cella inseriamo tutti gli stati dell'HMM, ognuno associato alla propria probabilità
+> 
+> ![[Pasted image 20261203105905.png]]
+>
+> Nella cella \(i\)-esima, uno stato **Categ** è associato alla quantità:
+>$$max_{Seq\in Seq(o_1,\ldots,o_i):last(Seq)=Categ} P(Seq,o_1,\ldots,o_i)$$
+> cioè **la probabilità massima di generare il prefisso di lunghezza $i$ della sequenza di osservazioni mediante una sequenza di stati il cui ultimo stato è $Categ$**.
 
+ > ![[Pasted image 20261202162655.png|325]]
 
-
+![[Pasted image 20261203111132.png]]
+![[Pasted image 20261203111513.png|700]]![[Pasted image 20261203111557.png]]
 #### Forward (likelihood)
 
 > [!abstract] Idea Come Viterbi, ma con **somma** al posto del $\max$ (analogo di Inside, niente backpointer): $$Forward(o_1..o_i, Categ) = \sum_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i) = P(o_1..o_i, Categ)$$

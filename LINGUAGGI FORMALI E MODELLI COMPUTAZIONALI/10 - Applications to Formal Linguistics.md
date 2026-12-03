@@ -240,7 +240,13 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 > Dovendo cercare la probabilità **massima** si mantiene la probabilità massima tra i due percorsi
 
 ![[Pasted image 20261203111557.png]]
-![[pg128.pdf]]
+> [!important] Soluzione
+> Quando l'algoritmo finisce, abbiamo costruito la miglior sequenza per ciascun stato, le sequenze sono ottenute da **BACKPOINTERS** successivi.
+> 
+![[Pasted image 20261203123216.png|534]]
+> La sequenza finisce in:
+> - $R$ : 0.00870912 (max)
+> - $S$ : 0.00229376
 #### Forward (likelihood)
 
 > [!abstract] Idea Come Viterbi, ma con **somma** al posto del $\max$ (analogo di Inside, niente backpointer): $$Forward(o_1..o_i, Categ) = \sum_{Seq \in Seq(o_1..o_i):\ last(Seq)=Categ} P(Seq, o_1..o_i) = P(o_1..o_i, Categ)$$

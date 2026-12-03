@@ -203,6 +203,7 @@
   },
   "active": "9c283b0b404b3a3c",
   "lastOpenFiles": [
+    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203123216.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/pg128.pdf",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203111557.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203111513.png",
@@ -247,7 +248,6 @@
     "visione/Intro-Python",
     "visione/Numpy",
     "visione/Riconoscimento",
-    "visione/Calibrazione Camera",
-    "visione/Filtri"
+    "visione/Calibrazione Camera"
   ]
 }

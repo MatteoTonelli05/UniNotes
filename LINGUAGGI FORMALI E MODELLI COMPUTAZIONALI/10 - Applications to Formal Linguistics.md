@@ -302,6 +302,17 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > 
 > Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere $P(Categ_i|w)$ cioè la probabilità degli stati nascosti dopo aver visto la sequenza osservata.
 
+> [!important] Il Filtering può essere calcolato anche dopo ogni osservazione
+> $$P(Categ\mid o_1,\dots,o_i)$$
+> cioè qual'è la probabilità dello stato corrente dopo aver visto solo le prime $i$ osservazioni
+
+> [!example] Filtering
+> Consideriamo la sequenza di osservazioni: `true false true true`
+> 
+> ![[Pasted image 20261204172321.png]]
+>
+> $$P(w,Rainy)=0.02799 \qquad P(w,Sunny)=0.008104$$
+
 ##### **Forward normalizzato**
 
 > [!abstract] Idea Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1..o_i) = \frac{Forward(o_1..o_i, Categ)}{P(o_1..o_i)}$$
@@ -316,16 +327,7 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > - $P(\mathbf{w})$ si ricostruisce moltiplicando i divisori di normalizzazione di tutte le celle.
 > - **Predizione**: prima di considerare $o_{i+1}$, la somma $\sum_{Categ'} P(Categ'\mid o_1..o_i)\,\delta(Categ'\to Categ)$ dà la probabilità dello stato al passo $i+1$ (es. se domani sarà Sunny o Rainy).
 
-> [!example] Esempio completo di Forward normalizzato Sull'esempio `true false true true` (probabilità normalizzate, valori arrotondati):
-> 
-> - **Cella 1**: non normalizzato R $.27$, S $.14$, divisore $.41$ $\to$ R $\approx .6585$, S $\approx .3415$
-> - **Cella 2**: R $.019$, S $.176$, divisore $.195$ $\to$ R $\approx .0974$, S $\approx .9026$
-> - **Cella 3**: R $.04194$, S $.02968$, divisore $.07162$ $\to$ R $\approx .5856$, S $\approx .4144$
-> - **Cella 4**: R $.02799$, S $.008104$, divisore $.036094$ $\to$ R $\approx .7755$, S $\approx .2245$
-> 
-> I divisori sono $P(o_i\mid o_1..o_{i-1})$ e il loro prodotto **telescopa** in $P(\mathbf{w})$: $.41 \cdot \frac{.195}{.41} \cdot \frac{.07162}{.195} \cdot \frac{.036094}{.07162} = .036094$.
-> 
-> **Predizione** (applicando le transizioni alla cella 4 prima di vedere $o_5$): $P(Sunny_5) = .2245\cdot.8 + .7755\cdot.4 \approx .4898$, $P(Rainy_5) \approx .5102$.
+
 
 ### Corrispondenze PCFG ↔ HMM
 

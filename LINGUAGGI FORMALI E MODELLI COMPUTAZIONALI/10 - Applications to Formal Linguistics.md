@@ -328,9 +328,12 @@ $$P(\mathrm{Rainy}\mid w)=\frac{P(w,\mathrm{Rainy})}{P(w)}=\frac{0.02799}{0.0360
 > [!abstract] Idea 
 > Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ)}{P(o_1,\dots,o_i)}$$
 > 
-> - Il divisore usato nella cella $i$ (somma delle probabilità degli stati) è $P(o_i\mid o_1,\dots,o_{i-1})$.
-> - Normalizzare con questo divisore le probabilità ottenute dalla cella $i-1$ già normalizzata restituisce proprio la posteriore della cella $i$.
 > > [!quote] Il nome _filtering_ indica che si conserva solo l'informazione probabilistica essenziale del passato.
+
+> [!attention] Dimostrazione
+> 
+> $$P(Categ'\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ')}{P(o_1,\dots,o_{i-1}}$$
+> $$P(Categ\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ)}{P(o_1,\dots,o_i)}$$
 
 > [!tip] Proprietà utili
 > 

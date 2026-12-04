@@ -287,12 +287,13 @@ $P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$
 > - HMM: $P(\mathbf{w}) = \sum_{Categ} Forward(o_1..o_N, Categ) = 0.02799 + 0.008104 = \mathbf{0.036094}$
 > - Terminating HMM: $\sum_{Categ} Forward(o_1..o_N, \langle EOS\rangle, Categ)$
 
-#### Filtering
+##### **Filtering**
 
 Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la probabilità dello **stato corrente** dopo aver osservato una sequenza di osservazioni.
 
 > [!abstract] Idea
-$$P(Categ_i|o_1,\ldots,o_i)$$
+> In alcune task, la distribuzione di probabilità a posteriori
+> $$P(Seq\mid w) = \frac{P(Seq,w)}{P(w)}$$
 > cioè la probabilità di trovarsi nello stato nascosto corrente $Categ_i$, dopo aver osservato tutte le osservazioni fino al tempo $i$.
 
 > [!question] Che differenza c'è rispetto al **Forward**?
@@ -300,7 +301,7 @@ $$P(Categ_i|o_1,\ldots,o_i)$$
 > 
 > Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere $P(Categ_i|w)$ cioè la probabilità degli stati nascosti dopo aver visto la sequenza osservata.
 
-#### Forward normalizzato
+##### **Forward normalizzato**
 
 > [!abstract] Idea Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1..o_i) = \frac{Forward(o_1..o_i, Categ)}{P(o_1..o_i)}$$
 > 

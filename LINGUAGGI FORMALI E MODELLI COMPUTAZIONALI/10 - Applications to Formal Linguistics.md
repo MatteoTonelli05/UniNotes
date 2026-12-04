@@ -311,7 +311,7 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > 
 > ![[Pasted image 20261204172321.png]]
 >
-> $$P(w,Rainy)=0.02799 \qquad P(w,Sunny)=0.008104$$
+> $$P(Rainy\mid w)=0.02799 \qquad P(Sunny \mid w)=0.008104$$
 
 ##### **Forward normalizzato**
 

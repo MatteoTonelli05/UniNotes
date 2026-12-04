@@ -289,18 +289,245 @@ $P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$
 
 #### Filtering
 
-> [!abstract] Definizione Posteriore **marginalizzata sull'ultimo stato**: la credenza sullo stato attuale dati osservazioni **presenti e passate**. $$P(Categ\mid o_1..o_i) = \frac{Forward(o_1..o_i, Categ)}{\sum_{Categ'} Forward(o_1..o_i, Categ')}$$
-> 
-> - Si calcola con i risultati di Forward, normalizzando per $P(o_1..o_i)$.
-> - Definita su **qualsiasi prefisso** di lunghezza $i$.
+Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la probabilità dello **stato corrente** dopo aver osservato una sequenza di osservazioni.
 
-> [!example] Sull'esempio ($P(\mathbf{w})=0.036094$)
-> 
-> - $P(Rainy\mid\mathbf{w}) = 0.02799/0.036094 \approx 0.775475$
-> - $P(Sunny\mid\mathbf{w}) = 0.008104/0.036094 \approx 0.224525$
+> [!abstract] Idea
+$$P(Categ_i|o_1,\ldots,o_i)$$
+> cioè la probabilità di trovarsi nello stato nascosto corrente $Categ_i$, dopo aver osservato tutte le osservazioni fino al tempo $i$.
 
-> [!note] Smoothing Il filtering **non usa** le osservazioni future $o_{i+1}..o_{N}$. Il **smoothing** usa passato, presente e futuro: ad esempio, su osservazioni rumorose di posizione produce una traiettoria stimata più liscia.
+> [!question] Che differenza c'è rispetto al **Forward**?
+> Il **Forward Algorithm** calcola $P(w)$
 
+cioè:
+
+> la probabilità totale della sequenza osservata.
+
+Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere:
+
+\[
+P(Categ_i|w)
+\]
+
+cioè:
+
+> la probabilità degli stati nascosti dopo aver visto la sequenza osservata.
+
+In pratica:
+
+- Forward → "Quanto è probabile che io abbia osservato questa sequenza?"
+- Filtering → "Ora che ho visto questa sequenza, quale stato è più probabile?"
+
+---
+
+# Collegamento con il Forward Algorithm
+
+Il Forward Algorithm calcola:
+
+\[
+Forward(o_1,\ldots,o_i,Categ)
+\]
+
+che rappresenta:
+
+\[
+P(o_1,\ldots,o_i,Categ)
+\]
+
+cioè:
+
+> la probabilità di aver osservato il prefisso fino al tempo \(i\) e di trovarsi nello stato \(Categ\).
+
+Per ottenere la probabilità a posteriori dello stato bisogna normalizzare:
+
+\[
+P(Categ|o_1,\ldots,o_i)
+=
+\frac{Forward(o_1,\ldots,o_i,Categ)}
+{P(o_1,\ldots,o_i)}
+\]
+
+---
+
+# Calcolo del denominatore
+
+La probabilità delle osservazioni è:
+
+\[
+P(o_1,\ldots,o_i)
+=
+\sum_{Categ}
+Forward(o_1,\ldots,o_i,Categ)
+\]
+
+cioè:
+
+> sommo le probabilità di tutti gli stati possibili.
+
+---
+
+# Esempio Sunny/Rainy
+
+Osservazioni:
+
+```
+true false true true
+```
+
+Dopo aver elaborato tutta la sequenza, il Forward Algorithm produce:
+
+| Stato finale | Forward |
+|---|---:|
+| Sunny | 0.008104 |
+| Rainy | 0.02799 |
+
+La probabilità totale delle osservazioni è:
+
+\[
+P(w)=0.008104+0.02799
+\]
+
+\[
+P(w)=0.036094
+\]
+
+---
+
+# Probabilità dello stato finale Sunny
+
+Vogliamo calcolare:
+
+\[
+P(Sunny|w)
+\]
+
+Utilizziamo Bayes:
+
+\[
+P(Sunny|w)
+=
+\frac{P(Sunny,w)}
+{P(w)}
+\]
+
+Sostituendo:
+
+\[
+P(Sunny|w)
+=
+\frac{0.008104}{0.036094}
+\]
+
+quindi:
+
+\[
+P(Sunny|w)\approx0.224525
+\]
+
+---
+
+# Probabilità dello stato finale Rainy
+
+Allo stesso modo:
+
+\[
+P(Rainy|w)
+=
+\frac{0.02799}{0.036094}
+\]
+
+quindi:
+
+\[
+P(Rainy|w)\approx0.775475
+\]
+
+---
+
+# Risultato finale
+
+Dopo aver osservato:
+
+```
+true false true true
+```
+
+il modello assegna:
+
+| Stato | Probabilità |
+|---|---:|
+| Sunny | 22.45% |
+| Rainy | 77.55% |
+
+Quindi il modello ritiene più probabile che l'ultimo stato sia:
+
+\[
+\boxed{Rainy}
+\]
+
+---
+
+# Filtering vs Viterbi
+
+La differenza fondamentale è:
+
+## Viterbi
+
+Domanda:
+
+> Qual è la sequenza completa di stati più probabile?
+
+Calcola:
+
+\[
+\arg\max_{Seq}P(Seq,w)
+\]
+
+Risultato:
+
+```
+Sunny → Sunny → Rainy → Rainy
+```
+
+---
+
+## Filtering
+
+Domanda:
+
+> Qual è la probabilità dello stato corrente?
+
+Calcola:
+
+\[
+P(Categ_i|w)
+\]
+
+Risultato:
+
+```
+Sunny  = 22.45%
+Rainy  = 77.55%
+```
+
+---
+
+# Riassunto
+
+| Algoritmo | Cosa calcola | Operazione |
+|-|-|-|
+| Viterbi | Sequenza migliore | massimo |
+| Forward | Probabilità osservazioni | somma |
+| Filtering | Probabilità stato corrente | normalizzazione del Forward |
+
+Il Filtering quindi è una conseguenza diretta del Forward:
+
+\[
+\boxed{
+Filtering =
+\frac{Forward}{somma\ dei\ Forward}
+}
+\]
+````
 #### Forward normalizzato
 
 > [!abstract] Idea Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1..o_i) = \frac{Forward(o_1..o_i, Categ)}{P(o_1..o_i)}$$

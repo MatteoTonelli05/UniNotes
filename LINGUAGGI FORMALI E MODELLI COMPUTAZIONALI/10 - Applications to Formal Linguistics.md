@@ -299,8 +299,10 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 
 > [!question] Che differenza c'è rispetto al **Forward**?
 > Il **Forward Algorithm** calcola $P(w)$ cioè la probabilità totale della sequenza osservata.
+> > [!quote] **Quanto è probabile osservare la sequenza che ho visto e finire in questo stato?**
 > 
 > Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere $P(Categ_i|w)$ cioè la probabilità degli stati nascosti dopo aver visto la sequenza osservata.
+> > [!quote] **Adesso che ho visto la sequenza, quanto è probabile essere in Rainy?**
 
 > [!important] Il Filtering può essere calcolato anche dopo ogni osservazione
 > $$P(Categ\mid o_1,\dots,o_i)$$

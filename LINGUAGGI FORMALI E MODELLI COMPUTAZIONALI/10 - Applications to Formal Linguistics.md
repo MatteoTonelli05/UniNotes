@@ -314,7 +314,10 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > ![[Pasted image 20261204172321.png]]
 >
 > $$P(Rainy\mid w)=0.02799 \qquad P(Sunny \mid w)=0.008104$$
-> La loro somma $P(w)=0.02799+0.008104=00.036094$ è il divisore normalizzante.
+> La loro somma $P(w)=0.02799+0.008104=00.036094$ è il **DIVISORE NORMALIZZANTE**
+> > [!quote] La probabilità che si generi quella stringa $w$
+> 
+> Avendo trovato $P(w)$
 
 ##### **Forward normalizzato**
 

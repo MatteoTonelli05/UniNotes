@@ -293,8 +293,9 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 
 > [!abstract] Idea
 > In alcune task, la distribuzione di probabilità a posteriori
-> $$P(Seq\mid w) = \frac{P(Seq,w)}{P(w)}$$
-> cioè la probabilità di trovarsi nello stato nascosto corrente $Categ_i$, dopo aver osservato tutte le osservazioni fino al tempo $i$.
+> $$P(Categ\mid w) = \frac{P(w,Categ)}{P(w)}$$
+> cioè la probabilità di trovarsi nello stato finale $Categ$
+> - $P(w,\text{Categ})$ si ottiene sommando le probabilità di tutte le sequenze di stati che terminano in **Categ** e generano $w$.
 
 > [!question] Che differenza c'è rispetto al **Forward**?
 > Il **Forward Algorithm** calcola $P(w)$ cioè la probabilità totale della sequenza osservata.

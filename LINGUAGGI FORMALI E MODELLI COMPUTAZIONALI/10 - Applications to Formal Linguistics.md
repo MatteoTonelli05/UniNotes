@@ -296,11 +296,7 @@ $$P(Categ_i|o_1,\ldots,o_i)$$
 > cioè la probabilità di trovarsi nello stato nascosto corrente $Categ_i$, dopo aver osservato tutte le osservazioni fino al tempo $i$.
 
 > [!question] Che differenza c'è rispetto al **Forward**?
-> Il **Forward Algorithm** calcola $P(w)$
-
-cioè:
-
-> la probabilità totale della sequenza osservata.
+> Il **Forward Algorithm** calcola $P(w)$ cioè la probabilità totale della sequenza osservata.
 
 Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere:
 

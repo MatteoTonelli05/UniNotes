@@ -304,10 +304,6 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > Il **Filtering Algorithm** utilizza i risultati del Forward per ottenere $P(Categ_i|w)$ cioè la probabilità degli stati nascosti dopo aver visto la sequenza osservata.
 > > [!quote] **Adesso che ho visto la sequenza, quanto è probabile essere in Rainy?**
 
-> [!important] Il Filtering può essere calcolato anche dopo ogni osservazione
-> $$P(Categ\mid o_1,\dots,o_i)$$
-> cioè qual'è la probabilità dello stato corrente dopo aver visto solo le prime $i$ osservazioni
-
 > [!example] Filtering
 > Consideriamo la sequenza di osservazioni: `true false true true`
 > 
@@ -317,23 +313,30 @@ Il **Filtering Algorithm** è un problema di inferenza negli HMM che calcola la 
 > La loro somma $P(w)=0.02799+0.008104=00.036094$ è il **DIVISORE NORMALIZZANTE**
 > > [!quote] La probabilità che si generi quella stringa $w$
 > 
-> Avendo trovato $P(w)$
+> Avendo trovato $P(w)$ possiamo produrre la probabilità a posteriori normalizzata dell'ultimo stato:
+>
+$$P(\mathrm{Rainy}\mid w)=\frac{P(w,\mathrm{Rainy})}{P(w)}=\frac{0.02799}{0.036094}\approx 0.775475$$
+> $$P(\mathrm{Sunny}\mid w)=\frac{P(w,\mathrm{Sunny})}{P(w)}=\frac{0.008104}{0.036094}\approx 0.224525$$
 
+
+> [!important] Il Filtering può essere calcolato anche dopo ogni osservazione
+> $$P(Categ\mid o_1,\dots,o_i)$$
+> cioè qual'è la probabilità dello stato corrente dopo aver visto solo le prime $i$ osservazioni
+> $$P(Categ\mid o_1,\dots,o_i)=\frac{Forward(o_1,\dots,o_i,Categ)}{P(o_1,\dots,o_i)=\sum_{Categ'\in Q}Forward(o_1,\dots,o_i,Categ)}$$
 ##### **Forward normalizzato**
 
-> [!abstract] Idea Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1..o_i) = \frac{Forward(o_1..o_i, Categ)}{P(o_1..o_i)}$$
+> [!abstract] Idea 
+> Variante di Forward che calcola il filtering **in modo incrementale**: in ogni cella $i$, dopo il calcolo, si **normalizzano** le probabilità degli stati: $$P(Categ\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ)}{P(o_1,\dots,o_i)}$$
 > 
-> - Il divisore usato nella cella $i$ (somma delle probabilità degli stati) è $P(o_i\mid o_1..o_{i-1})$.
-> - Idea della dimostrazione: normalizzare con questo divisore le probabilità ottenute dalla cella $i-1$ già normalizzata restituisce proprio la posteriore della cella $i$.
-> - Il nome _filtering_ indica che si conserva solo l'informazione probabilistica essenziale del passato.
+> - Il divisore usato nella cella $i$ (somma delle probabilità degli stati) è $P(o_i\mid o_1,\dots,o_{i-1})$.
+> - Normalizzare con questo divisore le probabilità ottenute dalla cella $i-1$ già normalizzata restituisce proprio la posteriore della cella $i$.
+> > [!quote] Il nome _filtering_ indica che si conserva solo l'informazione probabilistica essenziale del passato.
 
 > [!tip] Proprietà utili
 > 
 > - **Stabilità numerica**: evita l'underflow delle probabilità che si moltiplicano.
 > - $P(\mathbf{w})$ si ricostruisce moltiplicando i divisori di normalizzazione di tutte le celle.
-> - **Predizione**: prima di considerare $o_{i+1}$, la somma $\sum_{Categ'} P(Categ'\mid o_1..o_i)\,\delta(Categ'\to Categ)$ dà la probabilità dello stato al passo $i+1$ (es. se domani sarà Sunny o Rainy).
-
-
+> - **Predizione**: prima di considerare $o_{i+1}$, la somma $$\sum_{Categ'} P(Categ'\mid o_1\dots o_i)\,\delta(Categ'\to Categ)$$ dà la probabilità dello stato al passo $i+1$ (es. se domani sarà Sunny o Rainy).
 
 ### Corrispondenze PCFG ↔ HMM
 

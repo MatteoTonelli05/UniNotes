@@ -1,0 +1,633 @@
+## Cos'è la logica e perché usarla
+
+**È una teoria fondazionale**
+
+- è costruita sopra la teoria degli insiemi
+- può a sua volta essere usata per definire la teoria degli insiemi
+
+**A cosa serve**
+
+- una logica esprime *proposizioni* e *relazioni* tra di esse
+- (ha una relazione profonda con la filosofia)
+
+**In Informatica**
+
+- fornisce un linguaggio per esprimere proprietà di interesse di un sistema
+- fornisce un modo per far valere (*enacting*) queste proprietà nel sistema
+
+## Elementi di base di una logica
+
+### Sintassi
+
+Un insieme di **formule** ammissibili $\mathcal{F} = \{\phi_0, \phi_1, \dots\}$
+
+- tipicamente definito tramite una **grammatica context-free**
+
+### Semantica
+
+Definita da due elementi $\langle \mathcal{M}, \models \rangle$:
+
+- $\mathcal{M}$ è un insieme di **modelli** ($M \in \mathcal{M}$)
+- $\models \subset \mathcal{M} \times \mathcal{F}$ è la relazione di **soddisfacimento**
+
+### Terminologia e notazione
+
+- $M \models \phi$ significa: il modello $M$ soddisfa la formula $\phi$
+- (oppure: la formula $\phi$ è soddisfatta nell'interpretazione/valutazione $M$)
+- si scrive anche $M \models \phi, \phi', \dots$ per: $M \models \phi$ e $M \models \phi'$ e …
+
+---
+
+# Logica proposizionale
+
+È la logica più basilare tra quelle introdotte.
+
+## Sintassi di una formula $\phi$
+
+Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, una formula può essere:
+
+- $\top$ (costante *vero*)
+- $\bot$ (costante *falso*)
+- un simbolo proposizionale $p \in P$
+- del tipo $\neg\phi$ (significato informale: *non* $\phi$)
+- del tipo $\phi \lor \phi'$ (significato informale: $\phi$ *oppure* $\phi'$)
+- del tipo $\phi \land \phi'$ (significato informale: $\phi$ *e* $\phi'$)
+- del tipo $\phi \to \phi'$ (significato informale: $\phi$ *implica* $\phi'$)
+
+Nient'altro può essere una formula.
+
+## Sintassi formale (grammatica context-free)
+
+$$\phi ::= p \mid \top \mid \bot \mid \neg\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi$$
+
+- $p$ è un simbolo di proposizione ($p \in P = \{p, q, r, \dots\}$)
+- Esempio: $p \land (q \lor r) \to \neg p$
+
+## Modello / Interpretazione / Valutazione
+
+- un modello $M$ è una funzione $M : P \mapsto \{F, T\}$
+- associa un valore booleano a ciascuna proposizione
+
+## Semantica
+
+### Tavole di verità dei connettivi logici
+
+| $\phi$ | $\psi$ | $\phi \land \psi$ | $\phi \lor \psi$ | $\phi \to \psi$ |
+|:--:|:--:|:--:|:--:|:--:|
+| T | T | T | T | T |
+| T | F | F | T | F |
+| F | T | F | T | T |
+| F | F | F | F | T |
+
+| $\phi$ | $\neg\phi$ |
+|:--:|:--:|
+| T | F |
+| F | T |
+
+### Definizione della relazione di soddisfacimento $M \models \phi$
+
+- $M \models p \iff M(p) = T$
+- $M \models \top$
+- $M \models \bot$ **non** vale (si scrive $M \not\models \bot$)
+- $M \models \neg\phi \iff$ *non* $M \models \phi$ (cioè $M \not\models \phi$)
+- $M \models \phi \land \phi' \iff M \models \phi$ *e* $M \models \phi'$
+- $M \models \phi \lor \phi' \iff M \models \phi$ *o* $M \models \phi'$
+- $M \models \phi \to \phi' \iff M \models \phi$ *implica* $M \models \phi'$
+
+Cioè: applicazione delle **tavole di verità** per "not", "and", "or", "implies".
+
+> [!example] Esempio
+> $\{p \mapsto F, q \mapsto T\} \models \top,\ \neg\bot,\ q,\ \neg p,\ q \lor p,\ q \land \neg p,\ p \to q$
+
+## Sulla logica proposizionale
+
+**Ambito**
+
+- è la logica di base su cui tutte le altre sono costruite
+- è il quadro in cui i concetti standard sono definiti formalmente (`true`, `false`, `or`, `and`, …)
+
+---
+
+# Concetti generali sulle logiche
+
+## Conseguenza logica
+
+- **Definizione**: la formula $\phi$ è **conseguenza logica** di $\phi_1, \dots, \phi_n$ se, per ogni $M$, quando $M \models \phi_1, \dots, \phi_n$ allora anche $M \models \phi$
+- Notazione: $\phi_1, \dots, \phi_n \models \phi$
+- Esempi in logica proposizionale:
+  - $p, q \models p \land q,\ p \lor q$
+  - $p \land q \models p \lor q$
+
+## Tautologia / Validità
+
+- **Definizione**: una formula $\phi$ che è conseguenza logica di nessuna formula (cioè è sempre vera in qualsiasi modello) è detta **tautologia**
+- Notazione: $\models \phi$ (si dice anche che $\phi$ è **valida**)
+- Esempi in logica proposizionale: $\models \top,\ \neg\bot,\ p \to p,\ p \lor \neg p$
+
+## Esempi più complessi di conseguenza logica
+
+- $\alpha \models \beta \to \alpha$
+- $\alpha \to (\beta \to \gamma) \models (\alpha \to \beta) \to (\alpha \to \gamma)$
+- $\neg\alpha \to \neg\beta \models \beta \to \alpha$
+
+## Dimostrazione per assurdo
+
+Se $\phi_1, \dots, \phi_n, \neg\phi \models \bot$ allora $\phi_1, \dots, \phi_n \models \phi$
+
+## Esercizio: conseguenza logica di premesse contraddittorie
+
+Qual è la conseguenza logica di premesse contraddittorie?
+
+- $\phi, \neg\phi \models \alpha$, quale $\alpha$?
+- cioè, per ogni $M$ deve valere: se $M \models \phi, \neg\phi$ allora anche $M \models \alpha$
+
+> [!success] Soluzione
+> Non esiste alcun modello $M$ che soddisfi sia $\phi$ sia $\neg\phi$, quindi la condizione "per ogni $M$ che soddisfa le premesse…" è vacuamente vera: **qualunque** $\alpha$ è conseguenza logica. Da una contraddizione segue tutto (*ex falso quodlibet*).
+
+## Equivalenza logica
+
+- **Definizione**: le formule $\phi$ e $\phi'$ sono **logicamente equivalenti** (si scrive $\phi \equiv \phi'$) se $\phi \models \phi'$ e $\phi' \models \phi$
+
+**Esempi in logica proposizionale**
+
+- Legge di De Morgan: $\neg(p \lor q) \equiv (\neg p) \land (\neg q)$
+- $p \to q \equiv (\neg p) \lor q \equiv (\neg q) \to (\neg p)$
+
+## Soddisfacibilità
+
+- **Definizione**: la formula $\phi$ è **soddisfacibile** se $M \models \phi$ per qualche $M$
+- Esempi in logica proposizionale:
+  - $\top$, $p$, $p \lor q$ sono soddisfacibili
+  - $\neg\top$, $\bot$, $p \land \neg p$ **non** sono soddisfacibili
+
+**Relazione tra soddisfacibilità e validità**
+
+> $\phi$ è valida se e solo se $\neg\phi$ non è soddisfacibile
+
+## Conseguenza ed equivalenza in termini di $\to$
+
+**Conseguenza logica**
+
+$$\phi_1, \dots, \phi_n \models \phi \iff\ \models (\phi_1 \land \dots \land \phi_n) \to \phi$$
+
+**Equivalenza logica (LE)**
+
+$$\phi \equiv \phi' \iff\ \models (\phi \to \phi') \land (\phi' \to \phi)$$
+
+- l'operatore $\leftrightarrow$ è talvolta aggiunto per indicare la LE ($\dots \models \phi \leftrightarrow \phi'$)
+
+> [!note] Nota
+> Questi fatti non valgono in generale, perché non tutte le logiche hanno l'operatore $\to$; valgono però in tutte le logiche che estendono la logica proposizionale, cioè in tutte le logiche standard.
+
+## Una versione semplificata della logica proposizionale
+
+**Equivalenze**: tutti gli operatori si possono definire usando solo $\neg$ e $\to$:
+
+$$\begin{aligned}
+\top &\equiv p \to p \\
+\bot &\equiv \neg(p \to p) \\
+\phi \lor \phi' &\equiv (\neg\phi) \to \phi' \\
+\phi \land \phi' &\equiv \neg(\phi \to \neg\phi')
+\end{aligned}$$
+
+**Sintassi**
+
+$$\phi ::= p \mid \neg\phi \mid \phi \to \phi$$
+
+(la semantica è la versione semplificata di quella vista prima)
+
+(Un'altra sintassi semplificata è $\phi ::= p \mid \bot \mid \phi \to \phi$)
+
+## Calcolo di equivalenza logica e verifica di tautologia
+
+Come sapere se $\phi \models \phi'$?
+
+- deve valere per ogni modello $M$, che sono infiniti
+- fortunatamente, in logica proposizionale, i modelli significativi sono solo quelli che usano le variabili presenti in $\phi$ e $\phi'$ (che sono in numero finito)
+- in pratica si tratta di costruire la **tavola di verità** di $\phi$ e $\phi'$
+
+Un argomento analogo vale per verificare se $\models \phi$.
+
+**L'importanza della "conseguenza logica"**
+
+- se riusciamo a mostrare che $\phi_1 \dots \phi_n \models \phi$…
+- …significa che sappiamo in un colpo solo che $\phi$ vale per un grande insieme di modelli (quelli in cui valgono $\phi_1 \dots \phi_n$)
+
+## Un problema con la validità
+
+**Motivazione**
+
+Data una logica $\langle \mathcal{F}, \models \rangle$:
+
+- supponiamo di voler verificare se $\phi \in \mathcal{F}$ è valida, cioè $\models \phi$
+- supponiamo che la definizione della relazione $\models$ non suggerisca un modo effettivo di calcolarla (per la logica proposizionale non abbiamo questo problema, per altre logiche sì)
+- potremmo aver bisogno di una procedura per verificare la validità, ad esempio un meccanismo simile alla semplificazione di espressioni matematiche (un **calcolo**) o alla dimostrazione di teoremi in matematica
+
+## Un esempio in logica proposizionale
+
+Anche nella logica proposizionale si può fare un esempio.
+
+- Supponiamo di voler verificare
+
+$$\models \neg((a \land b \land c \land d \land e) \to c) \to (f \lor g \lor h \lor i)$$
+
+- equivale a costruire una tabella di $2^9 = 512$ righe (potrebbe andare peggio)
+
+**Ricorso alla CNF**
+
+Una tecnica più efficiente è trasformare la formula in **CNF** (*Conjunctive Normal Form*, forma normale congiuntiva):
+
+- una congiunzione ($\land$) di **clausole**
+- una clausola è una disgiunzione ($\lor$) di **letterali**
+- un letterale è $a$ (letterale positivo) o $\neg a$ (letterale negativo) per qualche $a$
+
+Basta verificare che ogni clausola contenga una coppia di letterali opposti.
+
+---
+
+# Sistemi deduttivi
+
+## Deduzione di validità
+
+La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:
+
+- $(a \land b \land c \land d \land e) \to c$ è vera, poiché a sinistra c'è una congiunzione che include la formula implicata
+- $\neg((a \land b \land c \land d \land e) \to c)$ è falsa
+- una formula falsa implica qualsiasi formula
+
+Sono stati usati degli **assiomi**: $\phi \land \phi' \to \phi$, $\neg\neg\top$, $\bot \to \phi$
+
+## La nozione di deduzione logica
+
+Si introduce una relazione di **deduzione** $\vdash$:
+
+- $\phi_1, \dots, \phi_n \vdash \phi$ significa che $\phi$ può essere dedotta da $\phi_1, \dots, \phi_n$
+- in particolare $\vdash \phi$ significa che $\phi$ può essere dedotta da nessuna formula
+- ($\models$ si chiama **implicazione semantica**, $\vdash$ **implicazione sintattica**)
+
+## Assiomi e regole
+
+### Definire un sistema deduttivo
+
+Mentre la relazione $\models$ può essere definita in qualsiasi modo matematico, la relazione $\vdash$ è sempre definita **costruttivamente**, tramite **assiomi** e **regole**:
+
+- forma degli assiomi: $\vdash \phi$
+- forma delle regole:
+
+$$\frac{\vdash \phi_1 \quad \dots \quad \vdash \phi_n}{\vdash \phi}$$
+
+(significa: $\phi$ vale se tutte le precondizioni $\phi_1, \dots, \phi_n$ valgono)
+
+dove $\phi, \phi_1, \dots$ sono formule o **schemi di formula** (formule con variabili, che possono essere sostituite da qualsiasi formula).
+
+## Sistema deduttivo di Hilbert (logica proposizionale)
+
+**Sintassi minimale**: $\phi ::= p \mid \neg\phi \mid \phi \to \phi$
+
+**Assiomi**
+
+- **A1**: $\vdash \alpha \to (\beta \to \alpha)$
+- **A2**: $\vdash (\alpha \to (\beta \to \gamma)) \to ((\alpha \to \beta) \to (\alpha \to \gamma))$
+- **A3**: $\vdash (\neg\alpha \to \neg\beta) \to (\beta \to \alpha)$
+
+**Regola**
+
+- **MP** (*Modus Ponens*):
+
+$$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
+
+> [!note] Nota
+> Le parentesi non fanno parte del linguaggio: sono solo un modo per raggruppare le sotto-espressioni.
+
+## Derivazione di una deduzione
+
+Dimostrare $\phi_1 \dots \phi_n \vdash \phi$ significa dimostrare
+
+$$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
+
+cioè **derivare** $\vdash \phi$ sotto le assunzioni $\vdash \phi_1 \dots \vdash \phi_n$.
+
+### Esempio: dimostriamo $\alpha \to \gamma,\ \gamma \to \beta \vdash \alpha \to \beta$
+
+Cioè:
+
+$$\frac{\vdash \alpha \to \gamma \quad \vdash \gamma \to \beta}{\vdash \alpha \to \beta}$$
+
+Derivazione, passo per passo:
+
+- da **A1** (con $\alpha := \gamma \to \beta$, $\beta := \alpha$): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
+- per **MP** con l'assunzione $\vdash \gamma \to \beta$: $\vdash \alpha \to (\gamma \to \beta)$
+- da **A2** (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
+- per **MP** con il risultato precedente: $\vdash (\alpha \to \gamma) \to (\alpha \to \beta)$
+- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
+
+(è la *transitività dell'implicazione*)
+
+## Correttezza e completezza del sistema di Hilbert
+
+**Correttezza** (*soundness*) di $\vdash$ rispetto a $\models$
+
+Se $\phi_1, \dots, \phi_n \vdash \phi$ allora $\phi_1, \dots, \phi_n \models \phi$
+
+Cioè: le deduzioni derivate sono davvero conseguenze logiche!
+
+**Completezza** (*completeness*) di $\vdash$ rispetto a $\models$
+
+Se $\phi_1, \dots, \phi_n \models \phi$ allora $\phi_1, \dots, \phi_n \vdash \phi$
+
+Tutte le deduzioni che sono conseguenze logiche possono essere derivate!
+
+## Decidibilità del sistema di Hilbert
+
+Esiste un algoritmo che stabilisce se esiste una derivazione per $\phi_1 \dots \phi_n \vdash \phi$, cioè per
+
+$$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
+
+(usando assiomi e regole e istanziandone le variabili), e che calcola tale derivazione.
+
+## I sistemi deduttivi sono pura sintassi
+
+La "filosofia" dei sistemi deduttivi:
+
+- danno un modo "tipografico" di verificare la validità di una formula
+- non serve conoscere il significato di $\neg, \to, \dots$
+- sono quegli assiomi e quelle regole a dirti qual è tale significato
+
+---
+
+# Logica dei predicati (del primo ordine)
+
+## Dalla logica proposizionale ai predicati
+
+**Logica proposizionale**
+
+Si possono modellare frasi come:
+
+- "Se piove, allora è vero che piove o nevica!"
+- $p$ = piove, $q$ = nevica
+- $\models p \to p \lor q$
+
+**Logica dei predicati (del primo ordine)**
+
+I predicati devono essere più strutturati e poter parlare di proprietà **individuali** e **globali**:
+
+- "Tutti gli uomini sono mortali, Socrate è un uomo, quindi Socrate è mortale"
+- …
+
+## Esempi
+
+**Esempio 1**
+
+- Tutti gli uomini sono mortali, Socrate è un uomo. Quindi Socrate è mortale
+- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
+
+**Esempio 2**
+
+- Ogni studente è più giovane di qualche docente
+- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
+
+## Ingredienti rispetto alla logica proposizionale
+
+- quantificazione **universale** ($\forall$) ed **esistenziale** ($\exists$)
+- le formule atomiche non sono più solo simboli proposizionali $p, q, \dots$
+- ma sono **predicati applicati a termini** (`man/1`, `younger/2`, …)
+- i termini possono essere **variabili** ($X$) o **costanti** ($socrat$)
+
+## Interpretazione
+
+Riprendendo i due esempi:
+
+- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
+- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
+
+**Come si interpreta la logica del primo ordine**
+
+- il primo esempio è una tautologia **indipendentemente** dal significato di `man/1`, `mort/1` e della costante `socrat`, cioè indipendentemente dal modello $M$
+- il secondo esempio è vero solo se $M$ è introdotto in modo opportuno, definendo come funzionano `stud/1`, `instr/1` e `younger/2`
+- $M$ deve fornire un'interpretazione per predicati e termini!
+
+## Sintassi
+
+### Termini
+
+Un termine $t$ su $(C, F)$ ha sintassi:
+
+$$t ::= x \mid c \mid f(t_1, \dots, t_n)$$
+
+- una **variabile** ($x, y, z, \dots$)
+- una **costante** ($c, d, e, \dots \in C$)
+- un **termine composto**: una funzione $n$-aria ($f \in F$) con $t_i$ termini come argomenti
+
+Un termine produce un **individuo** nel dominio del discorso!
+
+### Formule
+
+Una formula $\phi$ su $(C, F, P)$ ha sintassi:
+
+$$\phi ::= p(t_1, \dots, t_n) \mid \top \mid \bot \mid \neg\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi \mid \forall x\,\phi \mid \exists x\,\phi$$
+
+- una **formula atomica**: un predicato $n$-ario ($p \in P$) con $t_i$ termini su $(C, F)$ come argomenti ($n$ può essere 0)
+- una formula $\top, \bot, \neg\phi, \phi \land \phi, \phi \lor \phi, \phi \to \phi$ (come per le proposizioni)
+- una **quantificazione universale** di $x$ in $\phi$
+- una **quantificazione esistenziale** di $x$ in $\phi$
+
+## Interpretazione: struttura di un modello
+
+Un modello $M$ per formule su $(C, F, P)$ è del tipo $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$:
+
+- $A$ è un universo **non vuoto** di valori concreti (gli *individui*)
+- $\mathcal{C} : C \mapsto A$ associa a ogni costante un valore concreto
+- $\mathcal{F} : F \mapsto (A^n \mapsto A)$ associa a ogni nome di funzione una funzione concreta
+- $\mathcal{P} : P \mapsto (A^n \mapsto \{F, T\})$ associa a ogni nome di predicato un predicato concreto
+
+**Comprensione**
+
+Un modello specifico $M$ associa:
+
+- un termine $t$ (una volta sostituite le sue variabili con valori concreti) a un **valore concreto**
+- una formula atomica $p(t_1, \dots, t_n)$ a un **valore booleano**
+
+## Esempio di modello: studenti e docenti
+
+Formula: $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
+
+Segnatura: $C = \{\}$, $F = \{\}$, $P = \{stud/1,\ instr/1,\ younger/2\}$
+
+**Modello $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$**
+
+- $A = \{bravetti, rossi, omicini, bianchi, natali\}$
+- $\mathcal{C} = \{\}$, $\mathcal{F} = \{\}$
+- $\mathcal{P} = \{$
+  - `stud(bravetti)=F`, `stud(rossi)=T`, `stud(omicini)=F`, `stud(bianchi)=T`, `stud(natali)=F`
+  - `instr(bravetti)=T`, `instr(rossi)=F`, `instr(omicini)=T`, `instr(bianchi)=F`, `instr(natali)=T`
+  - `younger(rossi,natali)=T`, `younger(natali,omicini)=F`, `younger(bianchi,bravetti)=T`, …
+  - $\}$
+
+## Esempio di modello: $M_P$, aritmetica di Peano
+
+**Formule**
+
+- costante $z$
+- funzioni $s/1$, $+/2$, $*/2$ (in notazione infissa)
+- predicati $>/2$, $=/2$ (in notazione infissa)
+
+**Il modello $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$**
+
+- $A$: l'insieme $\mathbb{N} = \{0, 1, 2, \dots\}$ dei numeri naturali
+- $\mathcal{C}$ associa la costante $z$ a $0$
+- $\mathcal{F}$ associa il nome di funzione $s/1$ alla funzione che calcola il successore, $+/2$ alla somma matematica (ad es. $s(z) + s(z)$ è associato a $2$), …
+- $\mathcal{P}$ associa il nome di predicato $>/2$ al predicato "maggiore di" tra numeri
+
+## Esempi di formule
+
+**Queste relazioni di soddisfacimento valgono?**
+
+I naturali non sono chiusi rispetto alla radice quadrata:
+
+- $M_P \models \exists y\,\neg\exists x\,(x * x = y)$
+
+Esistenza di un valore maggiore:
+
+- $M_P \models \forall x\,\exists y\,(y > x)$
+
+Di cosa parla la seguente?
+
+- $M_P \models \forall q\,\exists p\,(p > q \land \forall x\,\forall y\,((x > s(z) \land y > s(z)) \to \neg(x * y = p)))$
+
+> [!success] Commento
+> - La prima vale (es. $y = 2$ non è un quadrato).
+> - La seconda vale (basta prendere $y = x + 1$).
+> - La terza dice che per ogni $q$ esiste un $p > q$ che non è prodotto di due numeri entrambi maggiori di 1, cioè **esistono numeri primi arbitrariamente grandi** (infinità dei numeri primi).
+
+## Formule chiuse
+
+### Variabili libere e legate
+
+- l'occorrenza di una variabile $x$ in una formula $\phi$ è detta **legata** se si trova all'interno di un *binder* del tipo $\forall x$ o $\exists x$
+- l'occorrenza di una variabile $x$ in una formula $\phi$ è detta **libera** se non è legata
+- Esempio: in $p(x) \land \forall x(p(x) \lor c)$ l'occorrenza più a sinistra di $x$ è **libera**, quella più a destra è **legata**
+
+### Formule chiuse
+
+$\phi$ è una **formula chiusa** se non include occorrenze libere di variabili.
+
+Si considerano solo formule chiuse, salvo diversa indicazione.
+
+## Semantica della logica dei predicati
+
+### Semantica (per formule chiuse)
+
+Definizione della relazione di soddisfacimento $M \models \phi$:
+
+- $M \models p(t_1, \dots, t_n) \iff M(p(t_1, \dots, t_n)) = T$
+- $M \models \top$, $M \not\models \bot$
+- $M \models \neg\phi \iff M \not\models \phi$
+- $M \models \phi \land \phi' \iff M \models \phi$ *e* $M \models \phi'$
+- $M \models \phi \lor \phi' \iff M \models \phi$ *o* $M \models \phi'$
+- $M \models \phi \to \phi' \iff M \models \phi$ *implica* $M \models \phi'$
+- $M \models \forall x\,\phi \iff$ *per ogni* $v \in A$ si ha $M \models \phi[v/x]$
+- $M \models \exists x\,\phi \iff$ *esiste* $v \in A$ tale che $M \models \phi[v/x]$
+
+dove $\phi[v/x]$ significa sostituire le **occorrenze libere** di $x$ in $\phi$ con $v$.
+
+> [!note] Nota
+> La definizione di $M \models \phi$ si basa sul verificare $M \models \phi'$ per (sotto)formule $\phi'$ che includono valori $v$ al posto delle variabili libere $x$.
+
+### Definizione formale di $M(p(t_1, \dots, t_n))$
+
+Ricorda: modello $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$
+
+**$M()$ sulle formule atomiche**
+
+- $M(p(t_1, \dots, t_n)) = \mathcal{P}(p)(M(t_1), \dots, M(t_n))$
+
+**$M()$ sui termini $t$** (con le variabili $x$ sostituite da valori $v$)
+
+- $M(v) = v$
+- $M(c) = \mathcal{C}(c)$
+- $M(f(t_1, \dots, t_n)) = \mathcal{F}(f)(M(t_1), \dots, M(t_n))$
+
+## Conseguenza / Equivalenza, Validità / Soddisfacibilità
+
+Stesse definizioni della logica proposizionale.
+
+**Esempio di equivalenza logica**
+
+- $\exists x\,\phi \equiv \neg\forall x\,\neg\phi$
+
+**Una versione semplificata della logica dei predicati**
+
+$$\phi ::= p(t_1, \dots, t_n) \mid \neg\phi \mid \phi \to \phi \mid \forall x\,\phi$$
+
+(la semantica è la versione semplificata di quella vista prima)
+
+## La validità in logica dei predicati è indecidibile!
+
+### Indecidibilità del problema della validità
+
+**Turing** e **Church** hanno dimostrato indipendentemente che:
+
+- il problema $\models \phi$ è in generale **indecidibile** (su formule $\phi$ che usano l'uguaglianza e un altro predicato di arità almeno 2)
+
+### Semi-decidibilità del problema della validità
+
+Esiste una procedura che implementa $\models \phi$, per una $\phi$ generale, tale che:
+
+- se $\models \phi$, viene fornita una risposta positiva in un tempo finito
+- se $\not\models \phi$, la procedura **non termina**
+
+La procedura consiste nel provare derivazioni in un sistema deduttivo (corretto e completo) in ordine di lunghezza crescente.
+
+## Sistema deduttivo di Hilbert (logica dei predicati)
+
+**Sintassi minimale**: $\phi ::= p(t_1, \dots, t_n) \mid \neg\phi \mid \phi \to \phi \mid \forall x\,\phi$
+
+**Assiomi**
+
+- quelli della logica proposizionale, e inoltre:
+- $\vdash (\forall x\,\alpha) \to \alpha[t/x]$, con la condizione che nessuna variabile libera in $t$ diventi legata
+- $\vdash \forall x(\alpha \to \beta) \to (\alpha \to \forall x\,\beta)$, con $x$ non libera in $\alpha$
+
+**Regole**
+
+- **Modus Ponens**:
+
+$$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
+
+- **Generalizzazione universale**:
+
+$$\frac{\vdash \phi}{\vdash \forall x\,\phi}$$
+
+dove $\phi[t/x]$ significa sostituire le occorrenze libere di $x$ in $\phi$ con $t$.
+
+Ad esempio, l'ultima regola può essere usata per derivare $\forall x\; p(x) \to (q(x) \to p(x))$ (nei passi *intermedi* delle derivazioni si lavora con formule aperte).
+
+## Correttezza, completezza e indecidibilità
+
+**Correttezza e completezza**
+
+Si può dimostrare che $\vdash$ è ancora corretto e completo (**Gödel**):
+
+> una formula è valida se e solo se ha una dimostrazione, cioè una derivazione
+
+**Indecidibilità**
+
+$\vdash$ è indecidibile (conseguenza dell'indecidibilità di $\models$).
+
+---
+
+# Riepilogo veloce
+
+| Concetto | Logica proposizionale | Logica dei predicati |
+|---|---|---|
+| Atomi | simboli $p, q, r, \dots$ | predicati applicati a termini $p(t_1, \dots, t_n)$ |
+| Quantificatori | no | $\forall$, $\exists$ |
+| Modello | $M : P \mapsto \{F, T\}$ | $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$ |
+| Validità $\models \phi$ | decidibile (tavole di verità, CNF) | indecidibile (Turing, Church), solo semi-decidibile |
+| Sistema di Hilbert | corretto, completo, decidibile | corretto, completo (Gödel), indecidibile |
+
+> [!abstract] Idee chiave
+> - $\models$ (semantico) parla di **modelli**; $\vdash$ (sintattico) parla di **derivazioni** da assiomi e regole.
+> - Correttezza: $\vdash \Rightarrow \models$. Completezza: $\models \Rightarrow \vdash$.
+> - $\phi$ valida $\iff$ $\neg\phi$ non soddisfacibile.
+> - $\phi_1, \dots, \phi_n \models \phi \iff\ \models (\phi_1 \land \dots \land \phi_n) \to \phi$.

@@ -262,9 +262,7 @@ $$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 Il **Forward Algorithm** risolve il problema di inferenza della **probabilità della sequenza osservata**.
 
 > [!abstract] Idea
-> L'obiettivo è calcolare:
->
-$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$
+> L'obiettivo è calcolare:$$P(w)=\sum_{Seq\in Seq(w)}P(Seq,w)$$
 >
 >cioè la probabilità della sequenza osservata **sommando le probabilità di tutte le possibili sequenze di stati** che possono aver generato \(w\).
 >
@@ -330,10 +328,6 @@ $$P(\mathrm{Rainy}\mid w)=\frac{P(w,\mathrm{Rainy})}{P(w)}=\frac{0.02799}{0.0360
 > 
 > > [!quote] Il nome _filtering_ indica che si conserva solo l'informazione probabilistica essenziale del passato.
 
-> [!attention] Dimostrazione
-> 
-> $$P(Categ'\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ')}{P(o_1,\dots,o_{i-1}}$$
-> $$P(Categ\mid o_1,\dots,o_i) = \frac{Forward(o_1,\dots,o_i, Categ)}{P(o_1,\dots,o_i)}$$
 
 > [!tip] Proprietà utili
 > 

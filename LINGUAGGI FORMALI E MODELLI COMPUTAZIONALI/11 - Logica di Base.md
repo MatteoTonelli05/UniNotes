@@ -1,19 +1,14 @@
 ## Cos'è la logica e perché usarla
 
-**È una teoria fondazionale**
+> [!abstract] Definizione
+> **È una teoria fondazionale** costruita sopra la teoria degli insiemi che può a sua volta essere usata per definire la teoria degli insiemi
 
-- è costruita sopra la teoria degli insiemi
-- può a sua volta essere usata per definire la teoria degli insiemi
-
-**A cosa serve**
-
-- una logica esprime *proposizioni* e *relazioni* tra di esse
-- (ha una relazione profonda con la filosofia)
-
-**In Informatica**
-
-- fornisce un linguaggio per esprimere proprietà di interesse di un sistema
-- fornisce un modo per far valere (*enacting*) queste proprietà nel sistema
+> [!question] **A cosa serve?**
+> In generale una logica esprime *proposizioni* e *relazioni* tra di esse
+> 
+> **In Informatica**
+> - fornisce un linguaggio per esprimere proprietà di interesse di un sistema
+> - fornisce un modo per far valere (*enacting*) queste proprietà nel sistema
 
 ## Elementi di base di una logica
 

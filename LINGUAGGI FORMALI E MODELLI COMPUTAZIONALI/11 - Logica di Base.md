@@ -15,9 +15,9 @@
 
 ### 1. Sintassi
 
-Un insieme di **formule** ammissibili $\mathcal{F} = \{\phi_0, \phi_1, \dots\}$
+Un insieme di **formule** ($\phi$) ammissibili $\mathcal{F} = \{\phi_0, \phi_1, \dots\}$
 
-- tipicamente definito tramite una **grammatica context-free**
+> [!hint] tipicamente definito tramite una **grammatica context-free**
 
 ### 2. Semantica
 
@@ -26,11 +26,13 @@ Definita da due elementi $\langle \mathcal{M}, \models \rangle$:
 - $\mathcal{M}$ è un insieme di **modelli** ($M \in \mathcal{M}$)
 - $\models \subset \mathcal{M} \times \mathcal{F}$ è la relazione di **soddisfacimento**
 
-### 3. Terminologia e notazione
 
-- $M \models \phi$ significa: il modello $M$ soddisfa la formula $\phi$
-- (oppure: la formula $\phi$ è soddisfatta nell'interpretazione/valutazione $M$)
-- si scrive anche $M \models \phi, \phi', \dots$ per: $M \models \phi$ e $M \models \phi'$ e …
+> [!hint] Terminologia e notazione
+>- $M \models \phi$ significa: il modello $M$ soddisfa la formula $\phi$
+>- (oppure: la formula $\phi$ è soddisfatta nell'interpretazione/valutazione $M$)
+>- si scrive anche $M \models \phi, \phi', \dots$ per: $M \models \phi$ e $M \models \phi'$ e …
+>
+>Ricorda: Le parentesi angolari $\langle \ \rangle$ indicano una **coppia ordinata** (due elementi in quest'ordine).
 
 ---
 

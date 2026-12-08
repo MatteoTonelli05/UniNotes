@@ -12,20 +12,20 @@
 
 ## Elementi di base di una logica
 
-### Sintassi
+### 1. Sintassi
 
 Un insieme di **formule** ammissibili $\mathcal{F} = \{\phi_0, \phi_1, \dots\}$
 
 - tipicamente definito tramite una **grammatica context-free**
 
-### Semantica
+### 2. Semantica
 
 Definita da due elementi $\langle \mathcal{M}, \models \rangle$:
 
 - $\mathcal{M}$ è un insieme di **modelli** ($M \in \mathcal{M}$)
 - $\models \subset \mathcal{M} \times \mathcal{F}$ è la relazione di **soddisfacimento**
 
-### Terminologia e notazione
+### 3. Terminologia e notazione
 
 - $M \models \phi$ significa: il modello $M$ soddisfa la formula $\phi$
 - (oppure: la formula $\phi$ è soddisfatta nell'interpretazione/valutazione $M$)

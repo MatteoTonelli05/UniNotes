@@ -10,6 +10,7 @@
 > - fornisce un linguaggio per esprimere proprietà di interesse di un sistema
 > - fornisce un modo per far valere (*enacting*) queste proprietà nel sistema
 
+> [!quote] Una logica è un **linguaggio formale** insieme a una **definizione precisa di cosa significa "vero"** per le frasi di quel linguaggio.
 ## Elementi di base di una logica
 
 ### 1. Sintassi

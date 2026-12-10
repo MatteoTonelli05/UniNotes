@@ -55,34 +55,10 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 
 > [!attention] **Nient'altro può essere una formula.**
 
-## Sintassi formale (grammatica context-free)
-
-$$\phi ::= p \mid \top \mid \bot \mid \neg\,\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi$$
-
-- $p$ è un simbolo di proposizione ($p \in P = \{p, q, r, \dots\}$)
-- Esempio: $p \land (q \lor r) \to \neg p$
-
-## Modello / Interpretazione / Valutazione
-
-- un modello $M$ è una funzione $M : P \mapsto \{F, T\}$
-- associa un valore booleano a ciascuna proposizione
-
 ## Semantica
 
 ### Tavole di verità dei connettivi logici
-
-| $\phi$ | $\psi$ | $\phi \land \psi$ | $\phi \lor \psi$ | $\phi \to \psi$ |
-|:--:|:--:|:--:|:--:|:--:|
-| T | T | T | T | T |
-| T | F | F | T | F |
-| F | T | F | T | T |
-| F | F | F | F | T |
-
-| $\phi$ | $\neg\phi$ |
-|:--:|:--:|
-| T | F |
-| F | T |
-
+![[Pasted image 20261210134206.png|418]]
 ### Definizione della relazione di soddisfacimento $M \models \phi$
 
 - $M \models p \iff M(p) = T$

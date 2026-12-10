@@ -24,7 +24,7 @@ Un insieme di **formule** ($\phi$) ammissibili $\mathcal{F} = \{\phi_0, \phi_1, 
 Definita da due elementi $\langle \mathcal{M}, \models \rangle$:
 
 - $\mathcal{M}$ è un insieme di **modelli** ($M \in \mathcal{M}$)
-- $\models \subset \mathcal{M} \times \mathcal{F}$ è la relazione di **soddisfacimento**
+- $\models\, \subset \mathcal{M} \times \mathcal{F}$ è la relazione di **soddisfacimento**
 
 
 > [!hint] Terminologia e notazione

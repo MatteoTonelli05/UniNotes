@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "MACHINE LEARNING/03 - Classificatore di Bayes.md",
+                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "03 - Classificatore di Bayes"
+              "title": "11 - Logica di Base"
             }
           }
         ]
@@ -94,7 +94,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 413.5
+    "width": 413.5,
+    "collapsed": true
   },
   "right": {
     "id": "994e93d0a7538110",
@@ -202,11 +203,11 @@
   },
   "active": "9c283b0b404b3a3c",
   "lastOpenFiles": [
+    "MACHINE LEARNING/03 - Classificatore di Bayes.md",
     "MACHINE LEARNING/02 - Training e Valutazione Prestazioni.md",
     "MACHINE LEARNING/02 - Problemi di Learning.md",
     "MACHINE LEARNING/02 - In pratica.md",
     "MACHINE LEARNING/02 - Dati e Pattern.md",
-    "MACHINE LEARNING/03 - Classificatore di Bayes.md",
     "MACHINE LEARNING/06 - Clustering.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI.md",

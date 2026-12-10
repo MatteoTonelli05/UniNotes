@@ -84,16 +84,26 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 ---
 # Concetti generali sulle logiche
 
-## Conseguenza logica
+Da qui in avanti smettiamo di parlare di _una_ formula in _un_ modello e iniziamo a parlare di **relazioni tra formule**, valide in tutti i modelli.
+#### Conseguenza logica
 
-- **Definizione**: la formula $\phi$ è **conseguenza logica** di $\phi_1, \dots, \phi_n$ se, per ogni $M$, quando $M \models \phi_1, \dots, \phi_n$ allora anche $M \models \phi$
-- Notazione: $\phi_1, \dots, \phi_n \models \phi$
-- Esempi in logica proposizionale:
-  - $p, q \models p \land q,\ p \lor q$
-  - $p \land q \models p \lor q$
+> [!abstract] Definizione di **conseguenza logica**
+> $$\phi_1, \dots, \phi_n \models \phi$$
+> la formula $\phi$ è **conseguenza logica** di $\phi_1, \dots, \phi_n$ se, per ogni $M$, quando $M \models \phi_1, \dots, \phi_n$ allora anche $M \models \phi$
 
-## Tautologia / Validità
+Se esiste anche un solo modello in cui le premesse sono vere e $\phi$ è falsa, la conseguenza non vale (quel modello si chiama **CONTROESEMPIO**).
 
+> [!example] Esempio
+>  - $p, q \models p \land q,\ p \lor q$
+>  - $p \land q \models p \lor q$
+
+> [!attention] Uso di $\models$
+> Il simbolo $\models$ può essere usato per indicare:
+> - un **modello** $M\models\phi$, esplicitando che $\phi$ è vera in quel modello
+> - delle **formule** $\phi_1,\dots,\phi_n\models\phi$, indicando le conseguenze logiche
+#### Tautologia / Validità
+
+> 
 - **Definizione**: una formula $\phi$ che è conseguenza logica di nessuna formula (cioè è sempre vera in qualsiasi modello) è detta **tautologia**
 - Notazione: $\models \phi$ (si dice anche che $\phi$ è **valida**)
 - Esempi in logica proposizionale: $\models \top,\ \neg\bot,\ p \to p,\ p \lor \neg p$

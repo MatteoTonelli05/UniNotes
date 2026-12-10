@@ -199,7 +199,7 @@ Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non pu�
 > Un argomento analogo vale per verificare se $\models \phi$.
 > Se riusciamo a mostrare che $\phi_1 \dots \phi_n \models \phi$ significa che sappiamo in un colpo solo che $\phi$ vale per un grande insieme di modelli (quelli in cui valgono $\phi_1 \dots \phi_n$)
 
-### CNF
+### CNF (Conjunctive Normal Form)
 
 > [!fail] Problemi
 > La tavola funziona per la logica proposizionale perché i casi sono finiti. Ma ci sono due limiti:
@@ -231,8 +231,19 @@ Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e co
 ##### Come si ottiene
 
 1. **Elimina $\to$**: $\phi \to \psi \equiv \neg\phi \lor \psi$
-2. **Porta le $\neg$ sulle lettere** (De Morgan): $\neg(\phi \land \psi) \equiv \neg\phi \lor \neg\psi$, $\neg(\phi \lor \psi) \equiv \neg\phi \land \neg\psi$, $\neg\neg\phi \equiv \phi$
+2. **Porta le $\neg$ sulle lettere** (De Morgan): $\neg\,(\phi \land \psi) \equiv \neg\,\phi \lor \neg\psi$, $\neg(\phi \lor \psi) \equiv \neg\phi \land \neg\psi$, $\neg\,\neg\,\phi \equiv \phi$
 3. **Distribuisci $\lor$ su $\land$**: $\phi \lor (\psi \land \chi) \equiv (\phi \lor \psi) \land (\phi \lor \chi)$
+
+
+> [!example] Esempio
+>
+>$(p \land q) \to p$
+>
+>- Passo 1: $\neg(p \land q) \lor p$
+>- Passo 2: $\neg p \lor \neg q \lor p$
+>
+>Una sola clausola con $p$ e $\neg p$, quindi la formula è **valida**.
+>>[!attention] La trasformazione può far crescere la formula in modo esponenziale, quindi non è sempre una scorciatoia.
 
 ---
 
@@ -241,7 +252,7 @@ Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e co
 ## Deduzione di validità
 
 La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:
-
+k
 - $(a \land b \land c \land d \land e) \to c$ è vera, poiché a sinistra c'è una congiunzione che include la formula implicata
 - $\neg((a \land b \land c \land d \land e) \to c)$ è falsa
 - una formula falsa implica qualsiasi formula

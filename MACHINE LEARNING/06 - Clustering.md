@@ -115,9 +115,10 @@ dove $f_s(\mathbf{x},C_i)$ misura la distanza tra $\mathbf{x}$ e il suo cluster.
 
 > [!abstract] Idea
 > Ripeti due passi:
-> 1. **assegna** ogni punto al centroide più vicino,
+> 1. **assegna** TUTTI i punti al centroide più vicino,
 > 2. **ricalcola** ogni centroide come media dei suoi punti. 
 > 
+> L'algoritmo si ferma quando il centroide smette di spostarsi 
 ### Caratteristiche
 
 - Minimizza **implicitamente** $J_e$ (distanze dai centroidi).

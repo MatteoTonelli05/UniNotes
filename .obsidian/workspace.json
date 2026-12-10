@@ -80,7 +80,7 @@
             }
           },
           {
-            "id": "898264081d2bc457",
+            "id": "6907242c8f017cd4",
             "type": "leaf",
             "state": {
               "type": "mk-path-view",
@@ -173,7 +173,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/10 - Applications to Formal Linguistics.md",
+                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -182,12 +182,12 @@
               "title": "Struttura"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 285.5,
-    "collapsed": true
+    "width": 285.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -201,7 +201,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "9c283b0b404b3a3c",
+  "active": "2d4450aabbcbad67",
   "lastOpenFiles": [
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261210134206.png",
     "MACHINE LEARNING/09 - Deep Learning.md",

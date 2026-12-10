@@ -128,47 +128,39 @@ Supponiamo il contrario, ovvero che$$\text{se } \phi_1, \dots, \phi_n, \neg\phi 
 
 Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non può soddisfare anche $\neg\phi$, altrimenti sarebbe un modello di tutte le formule insieme, e non ne esistono. Quindi non soddisfa $\neg\phi$, cioè soddisfa $\phi$. Questa è esattamente la definizione di $\phi_1, \dots, \phi_n \models \phi$.
 
-## Esercizio: conseguenza logica di premesse contraddittorie
+> [!success] Conseguenza logica di premesse contraddittorie
+> Nessun modello soddisfa insieme $\phi$ e $\neg\phi$, quindi la condizione "in ogni modello che soddisfa le premesse vale $\alpha$" è vera **per qualsiasi** $\alpha$. Questo è l'_ex falso quodlibet_: da una contraddizione segue tutto. È un caso di verità vacua, come per le implicazioni a premessa falsa.
+#### Equivalenza logica
 
-Qual è la conseguenza logica di premesse contraddittorie?
+> [!abstract] Definizione
+> Le formule $\phi$ e $\phi'$ sono **logicamente equivalenti** (si scrive $\phi \equiv \phi'$) se $\phi \models \phi'$ e $\phi' \models \phi$
+>
+>Due formule sono equivalenti se ciascuna è conseguenza dell'altra, cioè se **hanno gli stessi modelli** (sono vere esattamente negli stessi casi)
 
-- $\phi, \neg\phi \models \alpha$, quale $\alpha$?
-- cioè, per ogni $M$ deve valere: se $M \models \phi, \neg\phi$ allora anche $M \models \alpha$
+> [!example] Esempi in logica proposizionale
+>- Legge di De Morgan: $\neg(p \lor q) \equiv (\neg p) \land (\neg q)$
+>- $p \to q \equiv (\neg p) \lor q \equiv (\neg q) \to (\neg p)$
 
-> [!success] Soluzione
-> Non esiste alcun modello $M$ che soddisfi sia $\phi$ sia $\neg\phi$, quindi la condizione "per ogni $M$ che soddisfa le premesse…" è vacuamente vera: **qualunque** $\alpha$ è conseguenza logica. Da una contraddizione segue tutto (*ex falso quodlibet*).
+#### Soddisfacibilità
 
-## Equivalenza logica
+> [!abstract] Definizione
+> La formula $\phi$ è **soddisfacibile** se $M \models \phi$ per qualche $M$
 
-- **Definizione**: le formule $\phi$ e $\phi'$ sono **logicamente equivalenti** (si scrive $\phi \equiv \phi'$) se $\phi \models \phi'$ e $\phi' \models \phi$
+> [!example] Esempi in logica proposizionale:
+  >- $\top$, $p$, $p \lor q$ sono soddisfacibili
+  >- $\neg\top$, $\bot$, $p \land \neg p$ **non** sono soddisfacibili
 
-**Esempi in logica proposizionale**
-
-- Legge di De Morgan: $\neg(p \lor q) \equiv (\neg p) \land (\neg q)$
-- $p \to q \equiv (\neg p) \lor q \equiv (\neg q) \to (\neg p)$
-
-## Soddisfacibilità
-
-- **Definizione**: la formula $\phi$ è **soddisfacibile** se $M \models \phi$ per qualche $M$
-- Esempi in logica proposizionale:
-  - $\top$, $p$, $p \lor q$ sono soddisfacibili
-  - $\neg\top$, $\bot$, $p \land \neg p$ **non** sono soddisfacibili
-
-**Relazione tra soddisfacibilità e validità**
-
+> [!question] Che differenza c'è tra soddisfacibilità e validità?
 > $\phi$ è valida se e solo se $\neg\phi$ non è soddisfacibile
 
-## Conseguenza ed equivalenza in termini di $\to$
-
-**Conseguenza logica**
-
-$$\phi_1, \dots, \phi_n \models \phi \iff\ \models (\phi_1 \land \dots \land \phi_n) \to \phi$$
-
-**Equivalenza logica (LE)**
-
-$$\phi \equiv \phi' \iff\ \models (\phi \to \phi') \land (\phi' \to \phi)$$
-
-- l'operatore $\leftrightarrow$ è talvolta aggiunto per indicare la LE ($\dots \models \phi \leftrightarrow \phi'$)
+> [!hint] Possiamo esprimere conseguenza ed equivalenza in termini di $\to$
+>
+>**Conseguenza logica**
+>$$\phi_1, \dots, \phi_n \models \phi \iff\ \models (\phi_1 \land \dots \land \phi_n) \to \phi$$
+>
+>**Equivalenza logica (LE)**
+>$$\phi \equiv \phi' \iff\ \models (\phi \to \phi') \land (\phi' \to \phi)$$
+>> l'operatore $\leftrightarrow$ è talvolta aggiunto per indicare la LE ($\dots \models \phi \leftrightarrow \phi'$)
 
 > [!note] Nota
 > Questi fatti non valgono in generale, perché non tutte le logiche hanno l'operatore $\to$; valgono però in tutte le logiche che estendono la logica proposizionale, cioè in tutte le logiche standard.

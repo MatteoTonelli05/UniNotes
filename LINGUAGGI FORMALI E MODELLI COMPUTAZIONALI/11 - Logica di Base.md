@@ -57,7 +57,7 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 
 ## Sintassi formale (grammatica context-free)
 
-$$\phi ::= p \mid \top \mid \bot \mid \neg\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi$$
+$$\phi ::= p \mid \top \mid \bot \mid \neg\,\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi$$
 
 - $p$ è un simbolo di proposizione ($p \in P = \{p, q, r, \dots\}$)
 - Esempio: $p \land (q \lor r) \to \neg p$

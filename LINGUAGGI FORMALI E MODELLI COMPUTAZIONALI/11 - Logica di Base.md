@@ -59,6 +59,10 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 
 ### Tavole di verità dei connettivi logici
 ![[Pasted image 20261210134206.png|418]]
+> [!question] Come funziona l'implicazione?
+> $\phi \to \psi$ dice una cosa sola: **non si verifica il caso in cui $\phi$ è vera e $\psi$ è falsa**. 
+> Si può leggere come una promessa: "se si verifica $\phi$, garantisco $\psi$". L'implicazione è falsa **se e solo se la promessa viene infranta**.
+
 ### Definizione della relazione di soddisfacimento $M \models \phi$
 
 > [!hint] Cosa significa $\models$

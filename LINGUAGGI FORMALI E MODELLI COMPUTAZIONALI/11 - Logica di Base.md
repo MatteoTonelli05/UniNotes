@@ -35,24 +35,25 @@ Definita da due elementi $\langle \mathcal{M}, \models \rangle$:
 >Ricorda: Le parentesi angolari $\langle \ \rangle$ indicano una **coppia ordinata** (due elementi in quest'ordine).
 
 ---
-
 # Logica proposizionale
 
-È la logica più basilare tra quelle introdotte.
-
+> [!question] Cos'è una proposizione?
+> Sono frasi o enunciati che possono essere veri o falsi.
 ## Sintassi di una formula $\phi$
 
 Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, una formula può essere:
 
 - $\top$ (costante *vero*)
 - $\bot$ (costante *falso*)
-- un simbolo proposizionale $p \in P$
-- del tipo $\neg\phi$ (significato informale: *non* $\phi$)
+
+ oppure un simbolo proposizionale $p \in P$ :
+ 
+- del tipo $\neg\,\phi$ (significato informale: *non* $\phi$)
 - del tipo $\phi \lor \phi'$ (significato informale: $\phi$ *oppure* $\phi'$)
 - del tipo $\phi \land \phi'$ (significato informale: $\phi$ *e* $\phi'$)
 - del tipo $\phi \to \phi'$ (significato informale: $\phi$ *implica* $\phi'$)
 
-Nient'altro può essere una formula.
+> [!attention] **Nient'altro può essere una formula.**
 
 ## Sintassi formale (grammatica context-free)
 

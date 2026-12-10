@@ -61,28 +61,23 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 ![[Pasted image 20261210134206.png|418]]
 ### Definizione della relazione di soddisfacimento $M \models \phi$
 
-- $M \models p \iff M(p) = T$
-- $M \models \top$
-- $M \models \bot$ **non** vale (si scrive $M \not\models \bot$)
-- $M \models \neg\phi \iff$ *non* $M \models \phi$ (cioè $M \not\models \phi$)
+> [!hint] Cosa significa $\models$
+> $$M \models p \iff M(p) = T$$
+> In pratica una lettera $p$ è soddisfatta se il modello le assegna T
+
+- $M \models \top$ per definizione, $\top$ è **sempre** soddisfatta da qualsiasi modello
+- $M \not\models \bot$ invece **non** è mai soddisfatta
+
+- $M \models \neg\,\phi \iff$ in pratica $M \not\models \phi$
 - $M \models \phi \land \phi' \iff M \models \phi$ *e* $M \models \phi'$
 - $M \models \phi \lor \phi' \iff M \models \phi$ *o* $M \models \phi'$
 - $M \models \phi \to \phi' \iff M \models \phi$ *implica* $M \models \phi'$
 
-Cioè: applicazione delle **tavole di verità** per "not", "and", "or", "implies".
 
 > [!example] Esempio
-> $\{p \mapsto F, q \mapsto T\} \models \top,\ \neg\bot,\ q,\ \neg p,\ q \lor p,\ q \land \neg p,\ p \to q$
-
-## Sulla logica proposizionale
-
-**Ambito**
-
-- è la logica di base su cui tutte le altre sono costruite
-- è il quadro in cui i concetti standard sono definiti formalmente (`true`, `false`, `or`, `and`, …)
+> $\{p \mapsto F, q \mapsto T\} \models \top,\ \neg\,\bot,\ q,\ \neg\, p,\ q \lor p,\ q \land \neg\, p,\ p \to q$
 
 ---
-
 # Concetti generali sulle logiche
 
 ## Conseguenza logica

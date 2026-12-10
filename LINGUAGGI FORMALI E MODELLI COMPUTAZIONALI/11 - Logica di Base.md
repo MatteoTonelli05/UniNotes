@@ -93,9 +93,14 @@ Da qui in avanti smettiamo di parlare di _una_ formula in _un_ modello e iniziam
 
 Se esiste anche un solo modello in cui le premesse sono vere e $\phi$ è falsa, la conseguenza non vale (quel modello si chiama **CONTROESEMPIO**).
 
-> [!example] Esempio
+> [!example] Esempi
 >  - $p, q \models p \land q,\ p \lor q$
 >  - $p \land q \models p \lor q$
+>$\,$
+>- $\alpha \models \beta \to \alpha$
+>- $\alpha \to (\beta \to \gamma) \models (\alpha \to \beta) \to (\alpha \to \gamma)$
+>- $\neg\alpha \to \neg\beta \models \beta \to \alpha$
+
 
 > [!attention] Uso di $\models$
 > Il simbolo $\models$ può essere usato per indicare:
@@ -107,17 +112,21 @@ Se esiste anche un solo modello in cui le premesse sono vere e $\phi$ è falsa, 
 > Una formula $\phi$ che è conseguenza logica di nessuna formula (cioè è sempre vera in qualsiasi modello) è detta **tautologia**, e si scrive $$\models \phi \quad \text{si dice anche che 𝜙 è valida}$$ 
 
  > [!example] Esempi in logica proposizionale
- >  $\models \top,\ \neg\bot,\ p \to p,\ p \lor \neg p$
+ >  $\models \top,\ \neg\,\bot,\ p \to p,\ p \lor \neg p$
 
-## Esempi più complessi di conseguenza logica
+#### Dimostrazione per assurdo
 
-- $\alpha \models \beta \to \alpha$
-- $\alpha \to (\beta \to \gamma) \models (\alpha \to \beta) \to (\alpha \to \gamma)$
-- $\neg\alpha \to \neg\beta \models \beta \to \alpha$
+> [!question] La dimostrazione per assurdo: di cosa?
+> Noi qui parliamo di una tecnica per dimostrare una conseguenza logica tramite 3 punti:
+> 1. **Supponi il contrario** della conclusione
+>2. Mostra che così si arriva a una **contraddizione**
+>3. Concludi che il contrario era impossibile
 
-## Dimostrazione per assurdo
+Vogliamo mostrare che$$\phi_1, \dots, \phi_n \models \phi$$ossia che la conclusione $\phi$ segue dalle premesse $\phi_1, \dots, \phi_n$.
 
-Se $\phi_1, \dots, \phi_n, \neg\phi \models \bot$ allora $\phi_1, \dots, \phi_n \models \phi$
+Supponiamo il contrario, ovvero che$$\text{se } \phi_1, \dots, \phi_n, \neg\phi \models \bot \quad\text{allora}\quad \phi_1, \dots, \phi_n \models \phi$$$\bot$ non è soddisfatta da nessun modello. Dire che $\phi_1, \dots, \phi_n, \neg\phi \models \bot$ equivale quindi a dire che **non esiste alcun modello** che soddisfi tutte queste formule insieme.
+
+Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non può soddisfare anche $\neg\phi$, altrimenti sarebbe un modello di tutte le formule insieme, e non ne esistono. Quindi non soddisfa $\neg\phi$, cioè soddisfa $\phi$. Questa è esattamente la definizione di $\phi_1, \dots, \phi_n \models \phi$.
 
 ## Esercizio: conseguenza logica di premesse contraddittorie
 

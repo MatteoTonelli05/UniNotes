@@ -252,10 +252,9 @@ Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e co
 ## Deduzione di validità
 
 La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:
-k
+
 - $(a \land b \land c \land d \land e) \to c$ è vera, poiché a sinistra c'è una congiunzione che include la formula implicata
-- $\neg((a \land b \land c \land d \land e) \to c)$ è falsa
-- una formula falsa implica qualsiasi formula
+- $\neg\,((a \land b \land c \land d \land e) \to c)$ è falsa, **ed una formula falsa IMPLICA qualsiasi formula**
 
 Sono stati usati degli **assiomi**: $\phi \land \phi' \to \phi$, $\neg\neg\top$, $\bot \to \phi$
 

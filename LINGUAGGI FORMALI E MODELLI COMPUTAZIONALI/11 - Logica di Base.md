@@ -55,6 +55,17 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 
 > [!attention] **Nient'altro può essere una formula.**
 
+> [!hint] Tutti gli operatori si possono definire usando solo $\neg$ e $\to$:
+>
+>$$\begin{aligned}
+\top &\equiv p \to p \\
+\bot &\equiv \neg(p \to p) \\
+\phi \lor \phi' &\equiv (\neg\phi) \to \phi' \\
+\phi \land \phi' &\equiv \neg(\phi \to \neg\phi')
+\end{aligned}$$
+> **Sintassi:** $\phi ::= p \mid \neg\phi \mid \phi \to \phi$
+> (Un'altra sintassi semplificata è $\phi ::= p \mid \bot \mid \phi \to \phi$)
+
 ## Semantica
 
 ### Tavole di verità dei connettivi logici
@@ -82,7 +93,7 @@ Dato un insieme finito di **simboli proposizionali** $P = \{p, q, r, \dots\}$, u
 > $\{p \mapsto F, q \mapsto T\} \models \top,\ \neg\,\bot,\ q,\ \neg\, p,\ q \lor p,\ q \land \neg\, p,\ p \to q$
 
 ---
-# Concetti generali sulle logiche
+## Concetti generali sulle logiche
 
 Da qui in avanti smettiamo di parlare di _una_ formula in _un_ modello e iniziamo a parlare di **relazioni tra formule**, valide in tutti i modelli.
 #### Conseguenza logica
@@ -164,25 +175,6 @@ Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non pu�
 
 > [!note] Nota
 > Questi fatti non valgono in generale, perché non tutte le logiche hanno l'operatore $\to$; valgono però in tutte le logiche che estendono la logica proposizionale, cioè in tutte le logiche standard.
-
-## Una versione semplificata della logica proposizionale
-
-**Equivalenze**: tutti gli operatori si possono definire usando solo $\neg$ e $\to$:
-
-$$\begin{aligned}
-\top &\equiv p \to p \\
-\bot &\equiv \neg(p \to p) \\
-\phi \lor \phi' &\equiv (\neg\phi) \to \phi' \\
-\phi \land \phi' &\equiv \neg(\phi \to \neg\phi')
-\end{aligned}$$
-
-**Sintassi**
-
-$$\phi ::= p \mid \neg\phi \mid \phi \to \phi$$
-
-(la semantica è la versione semplificata di quella vista prima)
-
-(Un'altra sintassi semplificata è $\phi ::= p \mid \bot \mid \phi \to \phi$)
 
 ## Calcolo di equivalenza logica e verifica di tautologia
 

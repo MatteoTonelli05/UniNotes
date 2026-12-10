@@ -178,9 +178,10 @@ Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non pu�
 
 ## Calcolo di equivalenza logica e verifica di tautologia
 
+> [!fail] Per sapere se $\phi \models \phi'$ dovresti controllare **tutti i modelli**. Un modello è un'assegnazione di T/F alle lettere, e i modelli possibili sembrano troppi, quindi non potresti mai finire.
+
 Come sapere se $\phi \models \phi'$?
 
-- deve valere per ogni modello $M$, che sono infiniti
 - fortunatamente, in logica proposizionale, i modelli significativi sono solo quelli che usano le variabili presenti in $\phi$ e $\phi'$ (che sono in numero finito)
 - in pratica si tratta di costruire la **tavola di verità** di $\phi$ e $\phi'$
 

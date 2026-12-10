@@ -178,39 +178,35 @@ Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non pu�
 
 ## Calcolo di equivalenza logica e verifica di tautologia
 
-> [!fail] Per sapere se $\phi \models \phi'$ dovresti controllare **tutti i modelli**. Un modello è un'assegnazione di T/F alle lettere, e i modelli possibili sembrano troppi, quindi non potresti mai finire.
+> [!fail] Per sapere se $\phi \models \phi'$ dovresti controllare **tutti i modelli**. 
+> Un modello è un'assegnazione di T/F alle lettere, e i modelli possibili sembrano troppi, quindi non potresti mai finire.
 
-Come sapere se $\phi \models \phi'$?
+> [!hint] Idea chiave
+> Il valore della formula dipende solo dalle lettere che contiene.
+> Quindi, se $\phi$ e $\phi'$ usano insieme $n$ lettere, di un modello ti interessa solo cosa assegna a quelle $n$ lettere. I casi _davvero diversi_ sono $2^n$, un numero finito. È questo il senso di "i modelli significativi sono quelli che usano le variabili presenti in $\phi$ e $\phi'$".
 
-- fortunatamente, in logica proposizionale, i modelli significativi sono solo quelli che usano le variabili presenti in $\phi$ e $\phi'$ (che sono in numero finito)
-- in pratica si tratta di costruire la **tavola di verità** di $\phi$ e $\phi'$
+> Come sapere se $\phi \models \phi'$? In pratica si tratta di costruire la **tavola di verità** di $\phi$ e $\phi'$
 
-Un argomento analogo vale per verificare se $\models \phi$.
+> [!example] Esempio
+> **$p \to q \equiv \neg p \lor q$** 
+> Ricorda che l'equivalenza richiede che le due formule abbiano gli stessi valori in ogni modello.
+> 
+> ![[Pasted image 20261210161900.png]]
+>
+>Le colonne di $p \to q$ e di $\neg p \lor q$ sono identiche in tutte e 4 le righe, quindi sono **equivalenti**.
 
-**L'importanza della "conseguenza logica"**
+> [!tip] **L'importanza della "conseguenza logica"**
+> Un argomento analogo vale per verificare se $\models \phi$.
+> Se riusciamo a mostrare che $\phi_1 \dots \phi_n \models \phi$ significa che sappiamo in un colpo solo che $\phi$ vale per un grande insieme di modelli (quelli in cui valgono $\phi_1 \dots \phi_n$)
 
-- se riusciamo a mostrare che $\phi_1 \dots \phi_n \models \phi$…
-- …significa che sappiamo in un colpo solo che $\phi$ vale per un grande insieme di modelli (quelli in cui valgono $\phi_1 \dots \phi_n$)
+### CNF
 
-## Un problema con la validità
+> [!fail] Problemi
+> La tavola funziona per la logica proposizionale perché i casi sono finiti. Ma ci sono due limiti:
+>
+>1. **Altre logiche** (come quella dei predicati) hanno modelli con universi infiniti, e la tavola non si può costruire. Serve un altro metodo: un **calcolo**, cioè regole per manipolare le formule passo passo, come quando semplifichi un'espressione algebrica. I sistemi deduttivi (slide 20 e seguenti) vanno in questa direzione.
+>2. **Anche nella proposizionale** la tavola può diventare enorme.
 
-**Motivazione**
-
-Data una logica $\langle \mathcal{F}, \models \rangle$:
-
-- supponiamo di voler verificare se $\phi \in \mathcal{F}$ è valida, cioè $\models \phi$
-- supponiamo che la definizione della relazione $\models$ non suggerisca un modo effettivo di calcolarla (per la logica proposizionale non abbiamo questo problema, per altre logiche sì)
-- potremmo aver bisogno di una procedura per verificare la validità, ad esempio un meccanismo simile alla semplificazione di espressioni matematiche (un **calcolo**) o alla dimostrazione di teoremi in matematica
-
-## Un esempio in logica proposizionale
-
-Anche nella logica proposizionale si può fare un esempio.
-
-- Supponiamo di voler verificare
-
-$$\models \neg((a \land b \land c \land d \land e) \to c) \to (f \lor g \lor h \lor i)$$
-
-- equivale a costruire una tabella di $2^9 = 512$ righe (potrebbe andare peggio)
 
 **Ricorso alla CNF**
 

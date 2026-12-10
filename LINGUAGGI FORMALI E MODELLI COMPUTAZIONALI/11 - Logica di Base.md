@@ -210,13 +210,29 @@ Allora prendi un modello qualsiasi che soddisfa $\phi_1, \dots, \phi_n$. Non pu�
 
 **Ricorso alla CNF**
 
-Una tecnica più efficiente è trasformare la formula in **CNF** (*Conjunctive Normal Form*, forma normale congiuntiva):
+> [!quote] Una formula è in CNF quando è un **"E" di tanti "O"**
 
-- una congiunzione ($\land$) di **clausole**
-- una clausola è una disgiunzione ($\lor$) di **letterali**
-- un letterale è $a$ (letterale positivo) o $\neg a$ (letterale negativo) per qualche $a$
+$$(p \lor \neg\, q) \land (r) \land (\neg\, p \lor q \lor s)$$
+Le principali di un componente
+- **Letterale**: una lettera ($p$) o la sua negazione ($\neg \,p$).
+- **Clausola**: letterali collegati solo da $\lor$.
+- **CNF**: clausole collegate solo da $\land$.
 
-Basta verificare che ogni clausola contenga una coppia di letterali opposti.
+> [!question] A cosa serve?
+> 
+> Una CNF è valida se e solo se **ogni clausola è valida**, e una clausola è valida se e solo se contiene **una lettera e la sua negazione** ($a$ e $\neg\, a$), perché così non può mai essere tutta falsa.
+>
+>- $(p \lor \neg\, p \lor q)$ è valida.
+>- $(p \lor q)$ non lo è (falsa con $p=F$, $q=F$).
+>
+Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e controlli le clausole.
+
+
+##### Come si ottiene
+
+1. **Elimina $\to$**: $\phi \to \psi \equiv \neg\phi \lor \psi$
+2. **Porta le $\neg$ sulle lettere** (De Morgan): $\neg(\phi \land \psi) \equiv \neg\phi \lor \neg\psi$, $\neg(\phi \lor \psi) \equiv \neg\phi \land \neg\psi$, $\neg\neg\phi \equiv \phi$
+3. **Distribuisci $\lor$ su $\land$**: $\phi \lor (\psi \land \chi) \equiv (\phi \lor \psi) \land (\phi \lor \chi)$
 
 ---
 

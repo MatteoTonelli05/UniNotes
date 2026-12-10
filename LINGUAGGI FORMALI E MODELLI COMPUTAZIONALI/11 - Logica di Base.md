@@ -103,10 +103,11 @@ Se esiste anche un solo modello in cui le premesse sono vere e $\phi$ è falsa, 
 > - delle **formule** $\phi_1,\dots,\phi_n\models\phi$, indicando le conseguenze logiche
 #### Tautologia / Validità
 
-> 
-- **Definizione**: una formula $\phi$ che è conseguenza logica di nessuna formula (cioè è sempre vera in qualsiasi modello) è detta **tautologia**
-- Notazione: $\models \phi$ (si dice anche che $\phi$ è **valida**)
-- Esempi in logica proposizionale: $\models \top,\ \neg\bot,\ p \to p,\ p \lor \neg p$
+> [!abstract] Definizione di tautologia 
+> Una formula $\phi$ che è conseguenza logica di nessuna formula (cioè è sempre vera in qualsiasi modello) è detta **tautologia**, e si scrive $$\models \phi \quad \text{si dice anche che 𝜙 è valida}$$ 
+
+ > [!example] Esempi in logica proposizionale
+ >  $\models \top,\ \neg\bot,\ p \to p,\ p \lor \neg p$
 
 ## Esempi più complessi di conseguenza logica
 

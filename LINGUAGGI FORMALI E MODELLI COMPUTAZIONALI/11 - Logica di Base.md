@@ -324,13 +324,18 @@ $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 >
 >Derivazione, passo per passo:
 >
->- da **A1** (con $\alpha := \gamma \to \beta$, $\beta := \alpha$): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
->$$\frac{\vdash \alpha \to \gamma \quad \vdash \alpha \to  (\gamma \to \beta)}{\vdash \alpha \to \beta}$$
->- da **A2** (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
->$$\frac{\vdash \alpha \to \gamma \quad \vdash (\alpha \to \gamma) \to (\alpha \to \beta)}{\vdash \alpha \to \beta}$$
->- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
+>- A1 (istanza): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
+>- MP:
+$$\frac{\vdash \gamma \to \beta \qquad \vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))}{\vdash \alpha \to (\gamma \to \beta)}$$
 >
->(è la *transitività dell'implicazione*)
+>- A2 (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
+>- MP:
+$$\frac{\vdash \alpha \to (\gamma \to \beta) \qquad \vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))}{\vdash (\alpha \to \gamma) \to (\alpha \to \beta)}$$
+>
+>- MP:
+>$$\frac{\vdash \alpha \to \gamma \qquad \vdash (\alpha \to \gamma) \to (\alpha \to \beta)}{\vdash \alpha \to \beta}$$
+
+
 ## Caratteristiche del sistema di Hilbert
 
 **CORRETTEZZA** (*soundness*) di $\vdash$ rispetto a $\models$

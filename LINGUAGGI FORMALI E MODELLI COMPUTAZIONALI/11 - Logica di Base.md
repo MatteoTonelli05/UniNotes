@@ -475,7 +475,7 @@ Le regole per $\neg, \land, \lor, \to, \top, \bot$ sono identiche a quelle propo
 > È la formula $\phi$ in cui ogni occorrenza **libera** di $x$ è stata sostituita con il valore concreto $v$. Quindi per controllare $\forall x\,\phi$ provi **tutti** gli individui dell'universo uno alla volta al posto di $x$.
 
 > [!note] Nota
-> La definizione di $M \models \phi$ si basa sul verificare $M \models \phi'$ per (sotto)formule $\phi'$ che includono valori $v$ al posto delle variabili libere $x$.
+> La definizione di $M \models \phi$ si basa sul verificare $M \models \phi'$ per (sotto)-formule $\phi'$ che includono valori $v$ al posto delle variabili libere $x$.
 
 ### Definizione formale di $M(p(t_1, \dots, t_n))$
 

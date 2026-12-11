@@ -249,6 +249,9 @@ Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e co
 
 # Sistemi deduttivi
 
+> [!abstract] Idea
+> Finora la validità si controllava con i **modelli** (tavole di verità). Qui si introduce un'alternativa: **ragionare per passi**, come in una dimostrazione.
+
 ## Deduzione di validità
 
 La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:

@@ -332,26 +332,24 @@ $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 >- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
 >
 >(è la *transitività dell'implicazione*)
-## Correttezza e completezza del sistema di Hilbert
+## Caratteristiche del sistema di Hilbert
 
-**Correttezza** (*soundness*) di $\vdash$ rispetto a $\models$
+**CORRETTEZZA** (*soundness*) di $\vdash$ rispetto a $\models$
 
 Se $\phi_1, \dots, \phi_n \vdash \phi$ allora $\phi_1, \dots, \phi_n \models \phi$
 
 Cioè: le deduzioni derivate sono davvero conseguenze logiche!
 
-**Completezza** (*completeness*) di $\vdash$ rispetto a $\models$
+**COMPLETEZZA** (*completeness*) di $\vdash$ rispetto a $\models$
 
 Se $\phi_1, \dots, \phi_n \models \phi$ allora $\phi_1, \dots, \phi_n \vdash \phi$
 
 Tutte le deduzioni che sono conseguenze logiche possono essere derivate!
 
-## Decidibilità del sistema di Hilbert
+**DECIDIBILITÀ**
 
 Esiste un algoritmo che stabilisce se esiste una derivazione per $\phi_1 \dots \phi_n \vdash \phi$, cioè per
-
 $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
-
 (usando assiomi e regole e istanziandone le variabili), e che calcola tale derivazione.
 
 ---

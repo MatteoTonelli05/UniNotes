@@ -464,6 +464,12 @@ Un quantificatore ($\forall x$ o $\exists x$) **lega** la variabile $x$ nella pa
 
 ## Semantica della logica dei predicati
 
+> [!example] Per gli esempi usiamo
+> Modello $M$:
+> - universo $A = \{1, 2, 3\}$
+>- $p(x)$ = "$x$ è dispari": $p(1) = T$, $p(2) = F$, $p(3) = T$
+>- $q(x,y)$ = "$x < y$"
+
 ### Semantica (per formule chiuse)
 
 Le regole per $\neg, \land, \lor, \to, \top, \bot$ sono identiche a quelle proposizionali. Le novità sono due:

@@ -289,13 +289,19 @@ $$\frac{\vdash \phi_1 \quad \dots \quad \vdash \phi_n}{\vdash \phi}$$
 
 ## Sistema deduttivo di Hilbert (logica proposizionale)
 
-**Sintassi minimale**: $\phi ::= p \mid \neg\phi \mid \phi \to \phi$
+> [!abstract] Cos'è
+> È un **gioco con regole** per dimostrare formule della logica proposizionale, senza usare tavole di verità. Ha solo:
+>
+>- tre **assiomi** (formule che puoi scrivere quando vuoi)
+>- una **regola** (una mossa per ottenere nuove formule)
+
+**Sintassi minimale**: $\phi ::= p \mid \neg\,\phi \mid \phi \to \phi$
 
 **Assiomi**
 
-- **A1**: $\vdash \alpha \to (\beta \to \alpha)$
-- **A2**: $\vdash (\alpha \to (\beta \to \gamma)) \to ((\alpha \to \beta) \to (\alpha \to \gamma))$
-- **A3**: $\vdash (\neg\alpha \to \neg\beta) \to (\beta \to \alpha)$
+- **A1**: $\vdash \alpha \to (\beta \to \alpha)\qquad$ 	se $\alpha$ è vera, resta vera anche aggiungendo un'altra ipotesi $\beta$
+- **A2**: $\vdash (\alpha \to (\beta \to \gamma)) \to ((\alpha \to \beta) \to (\alpha \to \gamma))\qquad$se da $\alpha$ segue ($\beta$ implica $\gamma$), e da $\alpha$ segue $\beta$, allora da $\alpha$ segue $\gamma$
+- **A3**: $\vdash (\neg\alpha \to \neg\beta) \to (\beta \to \alpha)\qquad$se negare $\alpha$ porta a negare $\beta$, allora $\beta$ porta ad $\alpha$
 
 **Regola**
 
@@ -305,6 +311,8 @@ $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 
 > [!attention] Attenzione
 > Le parentesi non fanno parte del linguaggio: sono solo un modo per raggruppare le sotto-espressioni.
+
+> [!example] Esempio di dimostrazione
 
 ## Derivazione di una deduzione
 

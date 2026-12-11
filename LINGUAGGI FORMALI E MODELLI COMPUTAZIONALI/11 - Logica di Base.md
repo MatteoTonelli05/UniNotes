@@ -462,23 +462,17 @@ Un quantificatore ($\forall x$ o $\exists x$) **lega** la variabile $x$ nella pa
 >
 >Una formula con variabili libere, come $p(x)$, non è né vera né falsa finché non dici chi è $x$.
 
-
 ## Semantica della logica dei predicati
 
 ### Semantica (per formule chiuse)
 
-Definizione della relazione di soddisfacimento $M \models \phi$:
+Le regole per $\neg, \land, \lor, \to, \top, \bot$ sono identiche a quelle proposizionali. Le novità sono due:
 
-- $M \models p(t_1, \dots, t_n) \iff M(p(t_1, \dots, t_n)) = T$
-- $M \models \top$, $M \not\models \bot$
-- $M \models \neg\phi \iff M \not\models \phi$
-- $M \models \phi \land \phi' \iff M \models \phi$ *e* $M \models \phi'$
-- $M \models \phi \lor \phi' \iff M \models \phi$ *o* $M \models \phi'$
-- $M \models \phi \to \phi' \iff M \models \phi$ *implica* $M \models \phi'$
-- $M \models \forall x\,\phi \iff$ *per ogni* $v \in A$ si ha $M \models \phi[v/x]$
-- $M \models \exists x\,\phi \iff$ *esiste* $v \in A$ tale che $M \models \phi[v/x]$
+- $M \models \forall x\,\phi \iff$ **per ogni** $v \in A$ si ha $M \models \phi[v/x]$
+- $M \models \exists x\,\phi \iff$ **esiste** un $v \in A$ tale che $M \models \phi[v/x]$
 
-dove $\phi[v/x]$ significa sostituire le **occorrenze libere** di $x$ in $\phi$ con $v$.
+> [!question] Cos'è $\phi[v/x]$?
+> È la formula $\phi$ in cui ogni occorrenza **libera** di $x$ è stata sostituita con il valore concreto $v$. Quindi per controllare $\forall x\,\phi$ provi **tutti** gli individui dell'universo uno alla volta al posto di $x$.
 
 > [!note] Nota
 > La definizione di $M \models \phi$ si basa sul verificare $M \models \phi'$ per (sotto)formule $\phi'$ che includono valori $v$ al posto delle variabili libere $x$.
@@ -541,11 +535,9 @@ La procedura consiste nel provare derivazioni in un sistema deduttivo (corretto 
 **Regole**
 
 - **Modus Ponens**:
-
 $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 
 - **Generalizzazione universale**:
-
 $$\frac{\vdash \phi}{\vdash \forall x\,\phi}$$
 
 dove $\phi[t/x]$ significa sostituire le occorrenze libere di $x$ in $\phi$ con $t$.

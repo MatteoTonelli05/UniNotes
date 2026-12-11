@@ -312,32 +312,26 @@ $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 > [!attention] Attenzione
 > Le parentesi non fanno parte del linguaggio: sono solo un modo per raggruppare le sotto-espressioni.
 
+> [!important] Definizione di dimostrazione
+> Dimostrare $\phi_1 \dots \phi_n \vdash \phi$ significa dimostrare
+> $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
+> cioè **derivare** $\vdash \phi$ sotto le assunzioni $\vdash \phi_1 \dots \vdash \phi_n$.
+
 > [!example] Esempio di dimostrazione
-
-## Derivazione di una deduzione
-
-Dimostrare $\phi_1 \dots \phi_n \vdash \phi$ significa dimostrare
-
-$$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
-
-cioè **derivare** $\vdash \phi$ sotto le assunzioni $\vdash \phi_1 \dots \vdash \phi_n$.
-
-### Esempio: dimostriamo $\alpha \to \gamma,\ \gamma \to \beta \vdash \alpha \to \beta$
-
-Cioè:
-
-$$\frac{\vdash \alpha \to \gamma \quad \vdash \gamma \to \beta}{\vdash \alpha \to \beta}$$
-
-Derivazione, passo per passo:
-
-- da **A1** (con $\alpha := \gamma \to \beta$, $\beta := \alpha$): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
-- per **MP** con l'assunzione $\vdash \gamma \to \beta$: $\vdash \alpha \to (\gamma \to \beta)$
-- da **A2** (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
-- per **MP** con il risultato precedente: $\vdash (\alpha \to \gamma) \to (\alpha \to \beta)$
-- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
-
-(è la *transitività dell'implicazione*)
-
+> Dimostrare $\alpha \to \gamma,\ \gamma \to \beta \vdash \alpha \to \beta$.
+> Cioè:
+>
+>$$\frac{\vdash \alpha \to \gamma \quad \vdash \gamma \to \beta}{\vdash \alpha \to \beta}$$
+>
+>Derivazione, passo per passo:
+>
+>- da **A1** (con $\alpha := \gamma \to \beta$, $\beta := \alpha$): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
+>- per **MP** con l'assunzione $\vdash \gamma \to \beta$: $\vdash \alpha \to (\gamma \to \beta)$
+>- da **A2** (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
+>- per **MP** con il risultato precedente: $\vdash (\alpha \to \gamma) \to (\alpha \to \beta)$
+>- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
+>
+>(è la *transitività dell'implicazione*)
 ## Correttezza e completezza del sistema di Hilbert
 
 **Correttezza** (*soundness*) di $\vdash$ rispetto a $\models$
@@ -359,14 +353,6 @@ Esiste un algoritmo che stabilisce se esiste una derivazione per $\phi_1 \dots \
 $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
 
 (usando assiomi e regole e istanziandone le variabili), e che calcola tale derivazione.
-
-## I sistemi deduttivi sono pura sintassi
-
-La "filosofia" dei sistemi deduttivi:
-
-- danno un modo "tipografico" di verificare la validità di una formula
-- non serve conoscere il significato di $\neg, \to, \dots$
-- sono quegli assiomi e quelle regole a dirti qual è tale significato
 
 ---
 

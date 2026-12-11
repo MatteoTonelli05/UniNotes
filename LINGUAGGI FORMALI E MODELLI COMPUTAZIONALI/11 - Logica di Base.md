@@ -367,12 +367,12 @@ $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
 > [!example] **Esempio 1**
 >
 >- Tutti gli uomini sono mortali, Socrate è un uomo. Quindi Socrate è mortale
->- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
+> $$\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$$
 
 > [!example] **Esempio 2**
 >
 >- Ogni studente è più giovane di qualche docente
->- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
+>$$M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$$
 
 > [!abstract] Ingredienti rispetto alla logica proposizionale
 >
@@ -384,36 +384,32 @@ $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
 ## Interpretazione
 
 Riprendendo i due esempi:
-
-- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
-- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
-
+![[Pasted image 20261211113500.png]]
 **Come si interpreta la logica del primo ordine**
 
 - il primo esempio è una tautologia **indipendentemente** dal significato di `man/1`, `mort/1` e della costante `socrat`, cioè indipendentemente dal modello $M$
 - il secondo esempio è vero solo se $M$ è introdotto in modo opportuno, definendo come funzionano `stud/1`, `instr/1` e `younger/2`
-- $M$ deve fornire un'interpretazione per predicati e termini!
 
+> [!hint] Ricorda
+> Una **tautologia** è una formula logica sempre vera per struttura (qualunque sia il valore delle parti che la compongono), mentre un **assioma** è un punto di partenza assunto per vero all'interno di una teoria per ricavarne altri risultati
 ## Sintassi
 
 ### Termini
 
 Un termine $t$ su $(C, F)$ ha sintassi:
-
 $$t ::= x \mid c \mid f(t_1, \dots, t_n)$$
-
 - una **variabile** ($x, y, z, \dots$)
 - una **costante** ($c, d, e, \dots \in C$)
 - un **termine composto**: una funzione $n$-aria ($f \in F$) con $t_i$ termini come argomenti
 
-Un termine produce un **individuo** nel dominio del discorso!
+Un termine produce un **individuo** nel dominio del discorso
+
+> [!quote] Un termine indica un nome di individuo: una variabile ($X$) o una costante ($socrat$)
 
 ### Formule
 
 Una formula $\phi$ su $(C, F, P)$ ha sintassi:
-
 $$\phi ::= p(t_1, \dots, t_n) \mid \top \mid \bot \mid \neg\phi \mid \phi \land \phi \mid \phi \lor \phi \mid \phi \to \phi \mid \forall x\,\phi \mid \exists x\,\phi$$
-
 - una **formula atomica**: un predicato $n$-ario ($p \in P$) con $t_i$ termini su $(C, F)$ come argomenti ($n$ può essere 0)
 - una formula $\top, \bot, \neg\phi, \phi \land \phi, \phi \lor \phi, \phi \to \phi$ (come per le proposizioni)
 - una **quantificazione universale** di $x$ in $\phi$

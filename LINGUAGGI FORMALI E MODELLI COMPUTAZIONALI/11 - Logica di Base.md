@@ -306,7 +306,6 @@ $$\frac{\vdash \phi_1 \quad \dots \quad \vdash \phi_n}{\vdash \phi}$$
 **Regola**
 
 - **MP** (*Modus Ponens*):
-
 $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 
 > [!attention] Attenzione
@@ -326,9 +325,9 @@ $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 >Derivazione, passo per passo:
 >
 >- da **A1** (con $\alpha := \gamma \to \beta$, $\beta := \alpha$): $\vdash (\gamma \to \beta) \to (\alpha \to (\gamma \to \beta))$
->- per **MP** con l'assunzione $\vdash \gamma \to \beta$: $\vdash \alpha \to (\gamma \to \beta)$
+>$$\frac{\vdash \alpha \to \gamma \quad \vdash \alpha \to  (\gamma \to \beta)}{\vdash \alpha \to \beta}$$
 >- da **A2** (istanza): $\vdash (\alpha \to (\gamma \to \beta)) \to ((\alpha \to \gamma) \to (\alpha \to \beta))$
->- per **MP** con il risultato precedente: $\vdash (\alpha \to \gamma) \to (\alpha \to \beta)$
+>$$\frac{\vdash \alpha \to \gamma \quad \vdash (\alpha \to \gamma) \to (\alpha \to \beta)}{\vdash \alpha \to \beta}$$
 >- per **MP** con l'assunzione $\vdash \alpha \to \gamma$: $\vdash \alpha \to \beta$
 >
 >(è la *transitività dell'implicazione*)

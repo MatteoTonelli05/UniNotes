@@ -295,18 +295,19 @@ $$\frac{\vdash \phi_1 \quad \dots \quad \vdash \phi_n}{\vdash \phi}$$
 >- tre **assiomi** (formule che puoi scrivere quando vuoi)
 >- una **regola** (una mossa per ottenere nuove formule)
 
-**Sintassi minimale**: $\phi ::= p \mid \neg\,\phi \mid \phi \to \phi$
+**SINTASSI MINIMALE**: $\phi ::= p \mid \neg\,\phi \mid \phi \to \phi$
 
-**Assiomi**
+**ASSIOMI**
 
 - **A1**: $\vdash \alpha \to (\beta \to \alpha)\qquad$ 	se $\alpha$ è vera, resta vera anche aggiungendo un'altra ipotesi $\beta$
 - **A2**: $\vdash (\alpha \to (\beta \to \gamma)) \to ((\alpha \to \beta) \to (\alpha \to \gamma))\qquad$se da $\alpha$ segue ($\beta$ implica $\gamma$), e da $\alpha$ segue $\beta$, allora da $\alpha$ segue $\gamma$
 - **A3**: $\vdash (\neg\alpha \to \neg\beta) \to (\beta \to \alpha)\qquad$se negare $\alpha$ porta a negare $\beta$, allora $\beta$ porta ad $\alpha$
 
-**Regola**
+**REGOLA**
 
 - **MP** (*Modus Ponens*):
 $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
+> [!quote] MP dice che se hai scritto $X$ e hai scritto $X \to Y$, puoi scrivere $Y$.
 
 > [!attention] Attenzione
 > Le parentesi non fanno parte del linguaggio: sono solo un modo per raggruppare le sotto-espressioni.
@@ -338,19 +339,17 @@ $$\frac{\vdash \alpha \to (\gamma \to \beta) \qquad \vdash (\alpha \to (\gamma \
 
 ## Caratteristiche del sistema di Hilbert
 
-**CORRETTEZZA** (*soundness*) di $\vdash$ rispetto a $\models$
+##### **CORRETTEZZA** (*soundness*) di $\vdash$ rispetto a $\models$
 
 Se $\phi_1, \dots, \phi_n \vdash \phi$ allora $\phi_1, \dots, \phi_n \models \phi$
-
 Cioè: le deduzioni derivate sono davvero conseguenze logiche!
 
-**COMPLETEZZA** (*completeness*) di $\vdash$ rispetto a $\models$
+##### **COMPLETEZZA** (*completeness*) di $\vdash$ rispetto a $\models$
 
 Se $\phi_1, \dots, \phi_n \models \phi$ allora $\phi_1, \dots, \phi_n \vdash \phi$
-
 Tutte le deduzioni che sono conseguenze logiche possono essere derivate!
 
-**DECIDIBILITÀ**
+##### **DECIDIBILITÀ**
 
 Esiste un algoritmo che stabilisce se esiste una derivazione per $\phi_1 \dots \phi_n \vdash \phi$, cioè per
 $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$

@@ -250,39 +250,42 @@ Quindi, invece di scrivere la tavola di verità, riscrivi la formula in CNF e co
 # Sistemi deduttivi
 
 > [!abstract] Idea
-> Finora la validità si controllava con i **modelli** (tavole di verità). Qui si introduce un'alternativa: **ragionare per passi**, come in una dimostrazione.
+> Finora, per sapere se una formula è vera in ogni caso, si usava la tavola di verità. Funziona, ma solo se i casi sono pochi e finiti. Serve un altro metodo, che funzioni sempre: **dimostrare la formula**, come in matematica.
 
-## Deduzione di validità
-
-La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:
-
-- $(a \land b \land c \land d \land e) \to c$ è vera, poiché a sinistra c'è una congiunzione che include la formula implicata
-- $\neg\,((a \land b \land c \land d \land e) \to c)$ è falsa, **ed una formula falsa IMPLICA qualsiasi formula**
-
-Sono stati usati degli **assiomi**: $\phi \land \phi' \to \phi$, $\neg\neg\top$, $\bot \to \phi$
+> [!example] Esempio
+>
+>La validità può essere "dedotta" con un ragionamento simile a una dimostrazione:
+>
+>- $(a \land b \land c \land d \land e) \to c$ è vera, poiché a sinistra c'è una congiunzione che include la formula implicata
+>- $\neg\,((a \land b \land c \land d \land e) \to c)$ è falsa
+>- **ed una formula falsa IMPLICA qualsiasi formula**, quindi la formula intera è vera
+>
+>Sono stati usati degli **assiomi**: $\phi \land \phi' \to \phi$, $\neg\neg\top$, $\bot \to \phi$
 
 ## La nozione di deduzione logica
 
-Si introduce una relazione di **deduzione** $\vdash$:
+Si introduce una relazione di **deduzione** $\vdash$ (**turnstile**):
 
 - $\phi_1, \dots, \phi_n \vdash \phi$ significa che $\phi$ può essere dedotta da $\phi_1, \dots, \phi_n$
 - in particolare $\vdash \phi$ significa che $\phi$ può essere dedotta da nessuna formula
-- ($\models$ si chiama **implicazione semantica**, $\vdash$ **implicazione sintattica**)
 
-## Assiomi e regole
-
+> [!question] Che differenza c'è tra implicazione semantica($\models$) e quella sintattica ($\vdash$)?
+> - Quando si usa $\models$ , $\phi$ è **vera** quando le premesse lo sono
+> - Quando si usa $\vdash$ , $\phi$ è **dimostrabile** dalle premesse
 ### Definire un sistema deduttivo
 
-Mentre la relazione $\models$ può essere definita in qualsiasi modo matematico, la relazione $\vdash$ è sempre definita **costruttivamente**, tramite **assiomi** e **regole**:
+La relazione $\models$ si può definire in qualunque modo matematico. La relazione $\vdash$ invece si definisce sempre **costruttivamente**, cioè dicendo come costruire le cose dimostrabili, con due ingredienti:
 
-- forma degli assiomi: $\vdash \phi$
-- forma delle regole:
+1. **Assioma**: una formula dimostrabile per definizione, senza premesse. Forma: $\vdash \phi$.
 
+2. **Regola**: un meccanismo per produrre nuove formule dimostrabili da altre già ottenute.
 $$\frac{\vdash \phi_1 \quad \dots \quad \vdash \phi_n}{\vdash \phi}$$
+> *(significa: $\phi$ vale se tutte le precondizioni $\phi_1, \dots, \phi_n$ valgono)*
 
-(significa: $\phi$ vale se tutte le precondizioni $\phi_1, \dots, \phi_n$ valgono)
-
-dove $\phi, \phi_1, \dots$ sono formule o **schemi di formula** (formule con variabili, che possono essere sostituite da qualsiasi formula).
+> [!note] Nota
+> Le formule negli assiomi e nelle regole sono spesso **schemi di formula**: contengono variabili come $\alpha, \beta, \gamma$ che possono essere sostituite da **qualunque formula**. Un solo schema rappresenta quindi infiniti assiomi concreti. 
+> 
+> Per esempio $\alpha \to (\beta \to \alpha)$ diventa, con $\alpha := p$, $\beta := q \land r$, la formula $p \to ((q \land r) \to p)$.
 
 ## Sistema deduttivo di Hilbert (logica proposizionale)
 
@@ -300,7 +303,7 @@ dove $\phi, \phi_1, \dots$ sono formule o **schemi di formula** (formule con var
 
 $$\frac{\vdash \alpha \quad \vdash \alpha \to \beta}{\vdash \beta}$$
 
-> [!note] Nota
+> [!attention] Attenzione
 > Le parentesi non fanno parte del linguaggio: sono solo un modo per raggruppare le sotto-espressioni.
 
 ## Derivazione di una deduzione
@@ -618,20 +621,3 @@ Si può dimostrare che $\vdash$ è ancora corretto e completo (**Gödel**):
 
 $\vdash$ è indecidibile (conseguenza dell'indecidibilità di $\models$).
 
----
-
-# Riepilogo veloce
-
-| Concetto | Logica proposizionale | Logica dei predicati |
-|---|---|---|
-| Atomi | simboli $p, q, r, \dots$ | predicati applicati a termini $p(t_1, \dots, t_n)$ |
-| Quantificatori | no | $\forall$, $\exists$ |
-| Modello | $M : P \mapsto \{F, T\}$ | $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$ |
-| Validità $\models \phi$ | decidibile (tavole di verità, CNF) | indecidibile (Turing, Church), solo semi-decidibile |
-| Sistema di Hilbert | corretto, completo, decidibile | corretto, completo (Gödel), indecidibile |
-
-> [!abstract] Idee chiave
-> - $\models$ (semantico) parla di **modelli**; $\vdash$ (sintattico) parla di **derivazioni** da assiomi e regole.
-> - Correttezza: $\vdash \Rightarrow \models$. Completezza: $\models \Rightarrow \vdash$.
-> - $\phi$ valida $\iff$ $\neg\phi$ non soddisfacibile.
-> - $\phi_1, \dots, \phi_n \models \phi \iff\ \models (\phi_1 \land \dots \land \phi_n) \to \phi$.

@@ -415,74 +415,33 @@ $$\phi ::= p(t_1, \dots, t_n) \mid \top \mid \bot \mid \neg\phi \mid \phi \land 
 - una **quantificazione universale** di $x$ in $\phi$
 - una **quantificazione esistenziale** di $x$ in $\phi$
 
-## Interpretazione: struttura di un modello
+### Modello
 
-Un modello $M$ per formule su $(C, F, P)$ è del tipo $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$:
+> [!important] In pratica
+>
+>Un modello $M$ per formule su $(C, F, P)$ è del tipo $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$:
+>
+>- $A$ è un universo **non vuoto** di valori concreti (gli *individui*)
+>- $\mathcal{C} : C \mapsto A$ associa a ogni costante un valore concreto
+>- $\mathcal{F} : F \mapsto (A^n \mapsto A)$ associa a ogni nome di funzione una funzione concreta
+>- $\mathcal{P} : P \mapsto (A^n \mapsto \{F, T\})$ associa a ogni nome di predicato un predicato concreto
+>
+>Un modello specifico $M$ associa:
+>
+>- un termine $t$ (una volta sostituite le sue variabili con valori concreti) a un **valore concreto**
+>- una formula atomica $p(t_1, \dots, t_n)$ a un **valore booleano**
 
-- $A$ è un universo **non vuoto** di valori concreti (gli *individui*)
-- $\mathcal{C} : C \mapsto A$ associa a ogni costante un valore concreto
-- $\mathcal{F} : F \mapsto (A^n \mapsto A)$ associa a ogni nome di funzione una funzione concreta
-- $\mathcal{P} : P \mapsto (A^n \mapsto \{F, T\})$ associa a ogni nome di predicato un predicato concreto
-
-**Comprensione**
-
-Un modello specifico $M$ associa:
-
-- un termine $t$ (una volta sostituite le sue variabili con valori concreti) a un **valore concreto**
-- una formula atomica $p(t_1, \dots, t_n)$ a un **valore booleano**
-
-## Esempio di modello: studenti e docenti
-
-Formula: $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
-
-Segnatura: $C = \{\}$, $F = \{\}$, $P = \{stud/1,\ instr/1,\ younger/2\}$
-
-**Modello $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$**
-
-- $A = \{bravetti, rossi, omicini, bianchi, natali\}$
-- $\mathcal{C} = \{\}$, $\mathcal{F} = \{\}$
-- $\mathcal{P} = \{$
-  - `stud(bravetti)=F`, `stud(rossi)=T`, `stud(omicini)=F`, `stud(bianchi)=T`, `stud(natali)=F`
-  - `instr(bravetti)=T`, `instr(rossi)=F`, `instr(omicini)=T`, `instr(bianchi)=F`, `instr(natali)=T`
-  - `younger(rossi,natali)=T`, `younger(natali,omicini)=F`, `younger(bianchi,bravetti)=T`, …
-  - $\}$
-
-## Esempio di modello: $M_P$, aritmetica di Peano
-
-**Formule**
-
-- costante $z$
-- funzioni $s/1$, $+/2$, $*/2$ (in notazione infissa)
-- predicati $>/2$, $=/2$ (in notazione infissa)
-
-**Il modello $\langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$**
-
-- $A$: l'insieme $\mathbb{N} = \{0, 1, 2, \dots\}$ dei numeri naturali
-- $\mathcal{C}$ associa la costante $z$ a $0$
-- $\mathcal{F}$ associa il nome di funzione $s/1$ alla funzione che calcola il successore, $+/2$ alla somma matematica (ad es. $s(z) + s(z)$ è associato a $2$), …
-- $\mathcal{P}$ associa il nome di predicato $>/2$ al predicato "maggiore di" tra numeri
-
-## Esempi di formule
-
-**Queste relazioni di soddisfacimento valgono?**
-
-I naturali non sono chiusi rispetto alla radice quadrata:
-
-- $M_P \models \exists y\,\neg\exists x\,(x * x = y)$
-
-Esistenza di un valore maggiore:
-
-- $M_P \models \forall x\,\exists y\,(y > x)$
-
-Di cosa parla la seguente?
-
-- $M_P \models \forall q\,\exists p\,(p > q \land \forall x\,\forall y\,((x > s(z) \land y > s(z)) \to \neg(x * y = p)))$
-
-> [!success] Commento
-> - La prima vale (es. $y = 2$ non è un quadrato).
-> - La seconda vale (basta prendere $y = x + 1$).
-> - La terza dice che per ogni $q$ esiste un $p > q$ che non è prodotto di due numeri entrambi maggiori di 1, cioè **esistono numeri primi arbitrariamente grandi** (infinità dei numeri primi).
-
+> [!example] **Esempio di modello: studenti e docenti**
+>
+>Formula: $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
+>
+>Segnatura: $C = \{\}$, $F = \{\}$, $P = \{stud/1,\ instr/1,\ younger/2\}$
+>
+>**Modello $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$**
+>
+>- $A = \{bravetti, rossi, omicini, bianchi, natali\}$
+>- $\mathcal{C} = \{\}$, $\mathcal{F} = \{\}$
+>- $\mathcal{P} = \{$`stud(bravetti)=F`, `stud(rossi)=T`, `stud(omicini)=F`, `stud(bianchi)=T`, `stud(natali)=F`,`instr(bravetti)=T`, `instr(rossi)=F`, `instr(omicini)=T`, `instr(bianchi)=F`, `instr(natali)=T` ,`younger(rossi,natali)=T`, `younger(natali,omicini)=F`, `younger(bianchi,bravetti)=T`, $\dots\, \}$
 ## Formule chiuse
 
 ### Variabili libere e legate

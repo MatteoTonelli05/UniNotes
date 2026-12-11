@@ -1,12 +1,7 @@
----
-tags: [model-checking, LTL, logiche-temporali, process-algebra, FSP, LTSA, reti-di-petri, TINA]
-aliases: [Model Checking, Verifica formale]
----
-
 # Model Checking
 
 > [!abstract] Definizione
-> Il **model checking** è la verifica automatica che un modello di un sistema (un automa, un processo, una rete di Petri) soddisfi una proprietà scritta in una logica formale. In queste note si parte dalle **logiche temporali** (in particolare **LTL**) per esprimere le proprietà, si passa agli **LTS** (Labeled Transition Systems) come modelli su cui verificarle, poi alle **process algebra** (FSP, usato dal tool **LTSA**) per costruire modelli di sistemi concorrenti, e infine alle **reti di Petri** (tool **TINA**) come alternativa grafica ai modelli a stati.
+> Il **model checking** è una tecnica di verifica automatica che controlla se un modello di sistema rispetta determinate regole o proprietà
 
 ```mermaid
 flowchart LR
@@ -19,27 +14,23 @@ flowchart LR
     F -->|marking graph| B
 ```
 
-> [!tip] Filo conduttore
-> Tutto converge su un'idea sola: qualunque sia il formalismo con cui descrivo il sistema (FSP o rete di Petri), ne ricavo un **LTS**; l'LTS genera delle **tracce**; ogni traccia è letta come una **sequenza di mondi**; e una formula LTL è vera sull'LTS se è vera su tutte le tracce massimali.
-
 ---
-
 ## Logiche temporali
 
-### Perché servono
-
-La logica classica (proposizionale o dei predicati) ragiona su un unico "mondo": le proposizioni sono sempre vere o sempre false. Ad esempio "è lunedì" in quel mondo è o vera o falsa per sempre.
-
-I sistemi software però sono **dinamici**: la proposizione "la variabile x contiene il valore 10" è vera in certi istanti e falsa in altri. Le **logiche temporali** permettono di dire che una proprietà è vera in alcuni "mondi" e falsa in altri, dove ogni mondo corrisponde a un diverso **momento temporale**.
+> [!note] Differenza dalle logiche classiche
+> Le logiche classiche considerano un unico “mondo” sul quale esprimono proprietà che sono sempre vere o false 
+> > [!example] La proposizione “è lunedì” risulta essere o sempre vera o sempre falsa
+>  
+> I sistemi software sono sistemi “dinamici”
+> > [!example] La proposizione “la variabile x contiene il valore 10” puo’ essere a volte vera a volte falsa
+> 
+> Le logiche temporali permettono di esprimere proprietà vere in alcuni "mondi" e false in altri
 
 ### Modi di collegare i mondi
 
 I mondi possono essere messi in relazione in modi diversi, e questo distingue due famiglie di logiche.
 
-| Famiglia | Struttura del tempo | Intuizione |
-|---|---|---|
-| **Linear time** | una sola sequenza di mondi, ciascuno con un unico successore | esiste un solo futuro possibile per volta |
-| **Branching time** | albero di mondi, ciascuno può avere più successori | da ogni istante si aprono più futuri alternativi |
+![[Pasted image 20261211184125.png]]
 
 > [!note] Nel corso si usa linear time
 > LTL (Linear Temporal Logic) appartiene alla famiglia linear time. Una singola esecuzione del sistema è una sequenza; il sistema nel suo complesso ha tante sequenze (una per ogni scelta non deterministica), e la formula deve valere su tutte.

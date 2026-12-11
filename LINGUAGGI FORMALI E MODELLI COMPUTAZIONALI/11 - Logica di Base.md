@@ -446,15 +446,22 @@ $$\phi ::= p(t_1, \dots, t_n) \mid \top \mid \bot \mid \neg\phi \mid \phi \land 
 
 ### Variabili libere e legate
 
-- l'occorrenza di una variabile $x$ in una formula $\phi$ è detta **legata** se si trova all'interno di un *binder* del tipo $\forall x$ o $\exists x$
-- l'occorrenza di una variabile $x$ in una formula $\phi$ è detta **libera** se non è legata
-- Esempio: in $p(x) \land \forall x(p(x) \lor c)$ l'occorrenza più a sinistra di $x$ è **libera**, quella più a destra è **legata**
+Un quantificatore ($\forall x$ o $\exists x$) **lega** la variabile $x$ nella parte di formula che segue.
 
-### Formule chiuse
+- **LEGATA**: l'occorrenza di $x$ che sta dentro un $\forall x$ o $\exists x$.
+- **LIBERA**: l'occorrenza di $x$ che non è dentro nessun quantificatore su $x$.
 
-$\phi$ è una **formula chiusa** se non include occorrenze libere di variabili.
+> [!example] Esempio
+> $$p(x) \land \forall x\,(p(x) \lor c)$$
+>
+>- la prima $x$ (in $p(x)$, fuori dal $\forall$) è **libera**
+>- la seconda $x$ (dentro il $\forall x$) è **legata**
 
-Si considerano solo formule chiuse, salvo diversa indicazione.
+> [!abstract] Formule chiuse
+> $\phi$ è una **formula chiusa** se non include occorrenze libere di variabili.
+>
+>Una formula con variabili libere, come $p(x)$, non è né vera né falsa finché non dici chi è $x$.
+
 
 ## Semantica della logica dei predicati
 

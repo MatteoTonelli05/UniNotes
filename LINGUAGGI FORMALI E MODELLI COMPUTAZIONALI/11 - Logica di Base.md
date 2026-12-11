@@ -359,41 +359,27 @@ $$\frac{\vdash \phi_1 \ \dots\ \vdash \phi_n}{\vdash \phi}$$
 
 # Logica dei predicati (del primo ordine)
 
-## Dalla logica proposizionale ai predicati
+> [!question] Cosa cambia dalla logica proposizionale?
+> Con la logica proposizionale avresti tre lettere separate: $p$ = "tutti gli uomini sono mortali", $q$ = "Socrate è un uomo", $r$ = "Socrate è mortale". Ma $p, q \models r$ **non vale**, perché le lettere non hanno struttura interna e non si vede il legame tra "uomini", "Socrate" e "mortale".
+>
+> Serve un linguaggio che parli di **individui** (Socrate), di loro **proprietà** (essere uomo, essere mortale) e di **tutti/qualcuno**. È la logica dei predicati, detta anche **del primo ordine**.
 
-**Logica proposizionale**
+> [!example] **Esempio 1**
+>
+>- Tutti gli uomini sono mortali, Socrate è un uomo. Quindi Socrate è mortale
+>- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
 
-Si possono modellare frasi come:
+> [!example] **Esempio 2**
+>
+>- Ogni studente è più giovane di qualche docente
+>- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
 
-- "Se piove, allora è vero che piove o nevica!"
-- $p$ = piove, $q$ = nevica
-- $\models p \to p \lor q$
-
-**Logica dei predicati (del primo ordine)**
-
-I predicati devono essere più strutturati e poter parlare di proprietà **individuali** e **globali**:
-
-- "Tutti gli uomini sono mortali, Socrate è un uomo, quindi Socrate è mortale"
-- …
-
-## Esempi
-
-**Esempio 1**
-
-- Tutti gli uomini sono mortali, Socrate è un uomo. Quindi Socrate è mortale
-- $\models (\forall X(man(X) \to mort(X)) \land man(socrat)) \to mort(socrat)$
-
-**Esempio 2**
-
-- Ogni studente è più giovane di qualche docente
-- $M \models (\forall X(stud(X) \to (\exists Y(instr(Y) \land younger(X, Y)))))$
-
-## Ingredienti rispetto alla logica proposizionale
-
-- quantificazione **universale** ($\forall$) ed **esistenziale** ($\exists$)
-- le formule atomiche non sono più solo simboli proposizionali $p, q, \dots$
-- ma sono **predicati applicati a termini** (`man/1`, `younger/2`, …)
-- i termini possono essere **variabili** ($X$) o **costanti** ($socrat$)
+> [!abstract] Ingredienti rispetto alla logica proposizionale
+>
+>- quantificazione **universale** ($\forall$) ed **esistenziale** ($\exists$)
+>- le formule atomiche non sono più solo simboli proposizionali $p, q, \dots$
+>- ma sono **predicati applicati a termini** (`man/1`, `younger/2`, …)
+>- i termini possono essere **variabili** ($X$) o **costanti** ($socrat$)
 
 ## Interpretazione
 

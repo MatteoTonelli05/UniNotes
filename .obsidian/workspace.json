@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
+                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/12 - Model Checking.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "11 - Logica di Base"
+              "title": "12 - Model Checking"
             }
           }
         ]
@@ -94,8 +94,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 413.5,
-    "collapsed": true
+    "width": 413.5
   },
   "right": {
     "id": "994e93d0a7538110",
@@ -203,12 +202,13 @@
   },
   "active": "9c283b0b404b3a3c",
   "lastOpenFiles": [
+    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
+    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/12 - Model Checking.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261211113500.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261210161900.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261210134206.png",
     "MACHINE LEARNING/09 - Deep Learning.md",
     "MACHINE LEARNING/08 - Reti Neurali.md",
-    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/11 - Logica di Base.md",
     "MACHINE LEARNING/03 - Classificatore di Bayes.md",
     "MACHINE LEARNING/02 - Training e Valutazione Prestazioni.md",
     "MACHINE LEARNING/02 - Problemi di Learning.md",
@@ -225,7 +225,6 @@
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203123216.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/pg128.pdf",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203111557.png",
-    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Allegati/Pasted image 20261203111513.png",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/9 - Language Models and Generative Models.md",
     "SISTEMI INFORMATIVI/Innovazione nei SI.md",
     "SISTEMI INFORMATIVI/Classificazione dei SI.md",

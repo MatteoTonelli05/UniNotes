@@ -472,30 +472,46 @@ Un quantificatore ($\forall x$ o $\exists x$) **lega** la variabile $x$ nella pa
 
 ### Semantica (per formule chiuse)
 
-Le regole per $\neg, \land, \lor, \to, \top, \bot$ sono identiche a quelle proposizionali. Le novità sono due:
+Le regole di $\models$ per $\neg, \land, \lor, \to, \top, \bot$ sono identiche a quelle proposizionali. Le novità sono due:
 
 - $M \models \forall x\,\phi \iff$ **per ogni** $v \in A$ si ha $M \models \phi[v/x]$
 - $M \models \exists x\,\phi \iff$ **esiste** un $v \in A$ tale che $M \models \phi[v/x]$
 
 > [!question] Cos'è $\phi[v/x]$?
-> È la formula $\phi$ in cui ogni occorrenza **libera** di $x$ è stata sostituita con il valore concreto $v$. Quindi per controllare $\forall x\,\phi$ provi **tutti** gli individui dell'universo uno alla volta al posto di $x$.
+> È la formula $\phi$ in cui ogni occorrenza **libera** di $x$ è stata sostituita con il valore concreto $v$. 
+>>[!example] Per esmepio
+>>Per esempio, se $\phi = p(x) \land q(x, 3)$:
+>>
+>>- $\phi[1/x] = p(1) \land q(1, 3)$, che è vera ($T \land T$)
+>>- $\phi[2/x] = p(2) \land q(2, 3)$, che è falsa ($F \land T$)
 
 > [!note] Nota
 > La definizione di $M \models \phi$ si basa sul verificare $M \models \phi'$ per (sotto)-formule $\phi'$ che includono valori $v$ al posto delle variabili libere $x$.
 
+> [!quote] Regola pratica
+> $\forall$ si **smentisce con un controesempio**, $\exists$ si **conferma con un esempio**.
 ### Definizione formale di $M(p(t_1, \dots, t_n))$
 
-Ricorda: modello $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$
+Il modello è $M = \langle A, \mathcal{C}, \mathcal{F}, \mathcal{P} \rangle$. Qui si dice come calcolare il valore di termini e atomi.
 
-**$M()$ sulle formule atomiche**
+**Sui termini** (il risultato è un individuo di $A$):
 
-- $M(p(t_1, \dots, t_n)) = \mathcal{P}(p)(M(t_1), \dots, M(t_n))$
+- $M(v) = v$: un valore concreto vale sé stesso.
+- $M(c) = \mathcal{C}(c)$: una costante vale l'individuo che il modello le associa.
+- $M(f(t_1, \dots, t_n)) = \mathcal{F}(f)(M(t_1), \dots, M(t_n))$: si calcolano prima gli argomenti, poi si applica la funzione concreta del modello.
 
-**$M()$ sui termini $t$** (con le variabili $x$ sostituite da valori $v$)
+**Sulle formule atomiche** (il risultato è T o F):
 
-- $M(v) = v$
-- $M(c) = \mathcal{C}(c)$
-- $M(f(t_1, \dots, t_n)) = \mathcal{F}(f)(M(t_1), \dots, M(t_n))$
+- $M(p(t_1, \dots, t_n)) = \mathcal{P}(p)(M(t_1), \dots, M(t_n))$: si calcolano i termini, poi si applica il predicato concreto.
+
+**Esempio in $M_P$ (Peano).** Calcoliamo $M(s(z) + s(z) = s(s(z)))$:
+
+- $M(z) = \mathcal{C}(z) = 0$
+- $M(s(z)) = 1$, quindi $M(s(z) + s(z)) = 1 + 1 = 2$
+- $M(s(s(z))) = 2$
+- il predicato $=$ applicato a $(2, 2)$ dà T
+
+Si calcola **dal basso verso l'alto**: prima i termini (individui), poi l'atomo (T/F), poi le formule più grandi.
 
 ## Conseguenza / Equivalenza, Validità / Soddisfacibilità
 

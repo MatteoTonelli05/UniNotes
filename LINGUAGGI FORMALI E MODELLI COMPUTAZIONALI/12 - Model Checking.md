@@ -28,29 +28,31 @@ flowchart LR
 
 ### Modi di collegare i mondi
 
-I mondi possono essere messi in relazione in modi diversi, e questo distingue due famiglie di logiche.
+> [!fail] Un mondo singolo per descrivere un software non basterebbe
+
+La soluzione è avere **tanti mondi**, uno per ogni istante, e dei modi per collegarli:
+
+- **Linear time**: i mondi formano una catena, ognuno ha un solo successore. Una sola storia possibile.
+- **Branching time**: i mondi formano un albero, da ogni punto si aprono più futuri.
 
 ![[Pasted image 20261211184125.png]]
 
 > [!note] Nel corso si usa linear time
-> LTL (Linear Temporal Logic) appartiene alla famiglia linear time. Una singola esecuzione del sistema è una sequenza; il sistema nel suo complesso ha tante sequenze (una per ogni scelta non deterministica), e la formula deve valere su tutte.
+> Il corso usa il **linear time**. Il collegamento importante è questo: un sistema reale ha tante esecuzioni possibili, ma ognuna, presa singolarmente, è una catena. Quindi si ragiona su una sequenza alla volta e si chiede che la proprietà valga su **tutte**
 
 ### Sequenze lineari di mondi
 
 Una sequenza linear time è una sequenza di **insiemi di proposizioni**: ogni insieme contiene i fatti veri in quell'istante.
 
 > [!example] Due esempi di sequenze
-> Giorni della settimana: `{lun} {mar} {mer} {gio} {ven} {sab} …` dove in ogni mondo è vera una sola proposizione.
->
-> Meteo: `{s} {s,v} {p} {} {v} {s} …` con s = sole, v = vento, p = pioggia. Nel secondo mondo sono veri contemporaneamente sole e vento; nel quarto mondo non è vera nessuna proposizione (insieme vuoto).
+> 
+> ![[Pasted image 20261213172641.png]]
 
 ---
-
 ## Linear Temporal Logic (LTL)
 
-### Idea
-
-LTL **estende la logica proposizionale** aggiungendo operatori per esprimere proprietà su sequenze linear time di mondi.
+> [!abstract] Idea
+>LTL **estende la logica proposizionale** aggiungendo operatori per esprimere proprietà su sequenze linear time di mondi.
 
 | Simbolo | Nome | Significato |
 |---|---|---|
@@ -59,8 +61,8 @@ LTL **estende la logica proposizionale** aggiungendo operatori per esprimere pro
 | $\Diamond\varphi$ | sometime | $\varphi$ è vera in qualche momento futuro (ora compreso) |
 | $\varphi\ \mathcal{U}\ \psi$ | until | $\varphi$ è vera finché non diventa vera $\psi$ |
 
-> [!example] Primo esempio: passaporto e biglietto
-> $\Box((\neg passport \lor \neg ticket) \Rightarrow \bigcirc\neg board\_flight)$
+> [!example] Esempio: passaporto e biglietto
+> $\Box((\neg\, passport \lor \neg\, ticket) \Rightarrow \bigcirc\,\neg\, board\_flight)$
 >
 > In ogni istante, se manca il passaporto o manca il biglietto, allora nell'istante dopo non si sale sull'aereo.
 
@@ -68,9 +70,9 @@ LTL **estende la logica proposizionale** aggiungendo operatori per esprimere pro
 
 Una formula LTL è costruita con la grammatica seguente, dove $p$ è una proposizione atomica:
 
-$$\varphi,\psi \;\to\; p \;\mid\; \top \;\mid\; \bot \;\mid\; \neg\varphi \;\mid\; \varphi\land\psi \;\mid\; \varphi\lor\psi \;\mid\; \bigcirc\varphi \;\mid\; \Box\varphi \;\mid\; \Diamond\varphi \;\mid\; \varphi\,\mathcal{U}\,\psi$$
+$$\varphi,\psi \;\to\; p \;\mid\; \top \;\mid\; \bot \;\mid\; \neg\,\varphi \;\mid\; \varphi\land\psi \;\mid\; \varphi\lor\psi \;\mid\; \bigcirc\varphi \;\mid\; \Box\varphi \;\mid\; \Diamond\varphi \;\mid\; \varphi\,\mathcal{U}\,\psi$$
 
-Le prime sei produzioni sono la logica proposizionale (atomica, vero, falso, complemento, congiunzione, disgiunzione); le ultime quattro sono gli operatori temporali: next time, always, sometime, until. Si usa anche l'implicazione $\Rightarrow$ (o $\to$) come abbreviazione di $\neg\varphi\lor\psi$.
+>Le prime sei produzioni sono la logica proposizionale $$atomica, vero, falso, complemento, congiunzione, disgiunzione$$le ultime quattro sono gli operatori temporali: $$next time, always, sometime, until$$Si usa anche l'implicazione $\Rightarrow$ (o $\to$) come abbreviazione di $\neg\,\varphi\lor\psi$.
 
 ### Modelli: sequenze infinite di mondi
 

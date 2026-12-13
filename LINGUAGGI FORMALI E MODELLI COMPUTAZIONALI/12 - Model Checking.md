@@ -76,7 +76,7 @@ $$\varphi,\psi \;\to\; p \;\mid\; \top \;\mid\; \bot \;\mid\; \neg\,\varphi \;\m
 
 ### Modelli: sequenze infinite di mondi
 
-Si considerano formule che usano proposizioni $p \in P$ (insieme delle proposizioni).
+Si considerano formule che usano proposizioni $p \in P$ *(insieme delle proposizioni)*.
 
 Un **modello** $\pi$ è una **sequenza infinita** $\pi_1, \pi_2, \pi_3, \dots$ di "mondi", dove ogni mondo è una funzione
 

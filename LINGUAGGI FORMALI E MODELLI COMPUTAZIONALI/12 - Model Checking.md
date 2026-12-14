@@ -417,25 +417,11 @@ Nella composizione parallela di LTS valgono queste regole:
 - **Interleaving** per le transizioni specifiche di un processo (cioè assenti negli altri): si esegue **una azione alla volta in ordine arbitrario**, senza alcuna assunzione sulla velocità relativa dei processi.
 - **Sincronizzazione** sulle **etichette comuni** (quelle presenti nell'alfabeto di più LTS): l'azione è eseguita **simultaneamente** da tutti gli LTS che la hanno nel proprio alfabeto; se uno dei processi non è pronto a eseguirla, l'azione non può avvenire.
 
-### Esempio: interleaving (alfabeti disgiunti)
+> [!example] Esempio: interleaving (alfabeti disgiunti)
+> ![[Pasted image 20261214153917.png]]
 
-```
-ITCH     = (scratch -> STOP).
-CONVERSE = (think -> talk -> STOP).
-||CONVERSE_ITCH = (ITCH || CONVERSE).
-```
-
-Gli alfabeti sono disgiunti ({scratch} e {think, talk}), quindi tutte le azioni vanno in interleaving. L'LTS risultante ha 6 stati (2 × 3 = prodotto degli stati dei due processi, tutti raggiungibili) e termina in `(STOP,STOP)`. `scratch` può avvenire prima di `think`, tra `think` e `talk`, o dopo `talk`, mentre `think` precede sempre `talk`.
-
-### Esempio: sincronizzazione
-
-```
-MAKER = (make -> ready -> used -> MAKER).
-USER  = (ready -> use -> used -> USER).
-||MAKER_USER = (MAKER || USER).
-```
-
-Le etichette `ready` e `used` sono in entrambi gli alfabeti, quindi **devono sincronizzarsi**. `make` e `use` sono private di un solo processo. Risultato: un ciclo di quattro stati `make → ready → use → used`. Notare che `make` e `use` non vanno mai in interleaving tra loro perché sono separate dalle sincronizzazioni.
+> [!example] Esempio: sincronizzazione
+![[Pasted image 20261214153937.png]]
 
 ### Definizione formale di composizione parallela
 

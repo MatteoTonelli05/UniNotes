@@ -107,36 +107,27 @@ I casi proposizionali sono quelli classici:
 ### Operatore next
 
 Serve a dire che qualcosa è vero **nel prossimo momento**.
-
+![[Pasted image 20261214130639.png|526]]
 $$\pi \models \bigcirc\varphi \iff \pi^2 \models \varphi$$
 
-Si guarda la sequenza a partire dal secondo mondo e si controlla $\varphi$ lì.
-
 > [!example] Esempi
-> $(sad \land \neg rich) \Rightarrow \bigcirc sad$: se sono triste e non ricco, allora domani sono ancora triste.
+> $(sad \land \neg\,rich) \Rightarrow \bigcirc sad$: se sono triste e non ricco, allora domani sono ancora triste.
 >
 > $((x=0)\land add3) \Rightarrow \bigcirc(x=3)$: se ora $x$ vale 0 e si esegue l'azione `add3`, allora nell'istante successivo $x$ vale 3. È il modo tipico di descrivere l'effetto di un'istruzione su una variabile.
 
 ### Operatore sometime
 
 Serve a dire che qualcosa è vero **ora o in un qualche momento futuro** (non si dice quando).
-
+![[Pasted image 20261214130812.png|507]]
 $$\pi \models \Diamond\varphi \iff \text{esiste } i \ge 1 \text{ tale che } \pi^i \models \varphi$$
 
-> [!note] Ora compreso
-> Poiché $i \ge 1$ e $\pi^1=\pi$, il caso "è vera già adesso" è incluso. Anche per $\Box$ vale la stessa convenzione.
-
 > [!example] Esempi
-> $(\neg resigned \land sad) \Rightarrow \Diamond famous$: se non mi sono dimesso e sono triste, prima o poi diventerò famoso.
->
-> $sad \Rightarrow \Diamond happy$: se sono triste, prima o poi sarò felice.
->
 > $send \Rightarrow \Diamond receive$: se un messaggio viene inviato, prima o poi viene ricevuto.
 
 ### Operatore always
 
 Serve a dire che qualcosa è vero **ora e in tutti i momenti futuri**.
-
+![[Pasted image 20261214131013.png|518]]
 $$\pi \models \Box\varphi \iff \text{per ogni } i \ge 1 \text{ si ha } \pi^i \models \varphi$$
 
 > [!example] Esempio
@@ -145,55 +136,45 @@ $$\pi \models \Box\varphi \iff \text{per ogni } i \ge 1 \text{ si ha } \pi^i \mo
 ### Operatore until
 
 Mette in relazione **due** proposizioni: la prima è vera ora e in tutti i momenti successivi **fino a** un momento in cui è vera la seconda.
-
+![[Pasted image 20261214131038.png|529]]
 $$\pi \models \varphi\,\mathcal{U}\,\psi \iff \exists i \ge 1 \text{ tale che } \pi^i \models \psi \;\text{ e }\; \forall j = 1\dots i-1 \;\; \pi^j \models \varphi$$
 
 > [!warning] Dettagli che spesso confondono
-> L'until richiede che $\psi$ **accada davvero** (esiste un $i$): non basta che $\varphi$ resti vera per sempre. Inoltre $\varphi$ deve valere solo **prima** di $i$ (da 1 a $i-1$), mentre nell'istante $i$ conta solo $\psi$. Se $\psi$ è vera già ora ($i=1$), l'intervallo $1\dots 0$ è vuoto e $\varphi\,\mathcal{U}\,\psi$ è subito vera.
+> 1. L'until richiede che $\psi$ **accada davvero** (esiste un $i$): non basta che $\varphi$ resti vera per sempre. 
+> 2. $\varphi$ deve valere solo **prima** di $i$ (da 1 a $i-1$), mentre nell'istante $i$ conta solo $\psi$. 
+> 3. Se $\psi$ è vera già ora ($i=1$), l'intervallo $1\dots 0$ è vuoto e $\varphi\,\mathcal{U}\,\psi$ è subito vera.
 
 > [!example] Esempi
 > $start\_lecture \Rightarrow talk\ \mathcal{U}\ end\_lecture$: iniziata la lezione, si parla fino alla fine della lezione.
->
-> $born \Rightarrow alive\ \mathcal{U}\ dead$: dalla nascita si è vivi finché non si muore.
->
-> $request \Rightarrow reply\ \mathcal{U}\ acknowledgement$: dopo una richiesta si continua a rispondere finché non arriva la conferma.
 
 ### Altri esempi: il sistema che esegue un task
 
 Si descrive un sistema in cui si richiede l'esecuzione di un task; la richiesta viene ricevuta, elaborata ed eseguita. Tre formule ne catturano il comportamento:
-
-$$\Box(requested \Rightarrow \Diamond received)$$
-$$\Box(received \Rightarrow \bigcirc processed)$$
-$$\Box(processed \Rightarrow \Diamond\Box done)$$
-
-La prima dice che ogni richiesta sarà prima o poi ricevuta; la seconda che ciò che è ricevuto viene elaborato subito dopo; la terza che ciò che è elaborato porterà prima o poi a uno stato in cui `done` resta vero per sempre ($\Diamond\Box$ = "da un certo punto in poi sempre").
-
-Conseguenza: in questo sistema, se si richiede il task, questo verrà sicuramente eseguito. Formalmente, la formula seguente è **falsa** per un tale sistema (nessuna esecuzione la soddisfa):
-
-$$requested \land \Box\neg done$$
+$$\Box(requested \Rightarrow \Diamond received)\qquad\text{ogni richiesta sarà prima o poi ricevuta}$$
+$$\Box(received \Rightarrow \bigcirc processed)\qquad\text{ ciò che è ricevuto viene elaborato subito dopo}$$
+$$\Box(processed \Rightarrow \Diamond\Box done)\qquad\text{l'elaborato porterà a uno stato in cui `done` resta vero per sempre}$$
 
 > [!tip] Come ragionare sulle formule "false"
+> $$requested \land \Box\neg done$$
 > Questa formula descrive il comportamento *cattivo*: richiesta fatta ma `done` mai vero. Se il sistema soddisfa le tre proprietà sopra, un'esecuzione simile non può esistere. Dimostrare che la formula del comportamento indesiderato è falsa è un modo comune di verificare una proprietà.
 
 ---
-
 ## Operatori minimali ed equivalenze
 
 ### Dualità e riduzione
 
 Non servono tutti gli operatori: alcuni si ottengono dagli altri.
 
-$always$ e $sometime$ sono **duali**:
-$$\neg\Box\varphi \equiv \Diamond\neg\varphi$$
-"non è sempre vero $\varphi$" equivale a "prima o poi è vero $\neg\varphi$".
+> $always$ e $sometime$ sono **duali**:
+> $$\neg\,\Box\varphi \equiv \Diamond\neg\,\varphi$$
+"non è sempre vero $\varphi$" equivale a "prima o poi è vero $\neg\,\varphi$".
 
-$sometime$ si esprime con $until$:
-$$\Diamond\varphi \equiv \top\,\mathcal{U}\,\varphi$$
-"prima o poi $\varphi$" equivale a "vero (cioè qualunque cosa) finché non vale $\varphi$".
 
-> [!important] Conseguenza
-> Tutti gli operatori temporali si possono esprimere usando **solo next e until** (e i connettivi proposizionali). Infatti $\Diamond$ si ottiene da $\mathcal{U}$, e $\Box\varphi \equiv \neg\Diamond\neg\varphi$.
+>$sometime$ si esprime con $until$:
+>$$\Diamond\varphi \equiv \top\,\mathcal{U}\,\varphi$$
+>"prima o poi $\varphi$" equivale a "vero (cioè qualunque cosa) finché non vale $\varphi$".
 
+> [!important] Tutti gli operatori temporali si possono esprimere usando **solo next e until** (e i connettivi proposizionali). 
 ### Relazione con gli operatori classici
 
 $sometime$ **distribuisce su or** e $always$ **distribuisce su and**:

@@ -407,15 +407,11 @@ In FSP un processo è rappresentato come un LTS: si **danno nomi agli stati** e 
 ### Concorrenza e sincronizzazione
 
 > [!info] Definizioni
-> **CONCORRENZA (interleaving)**: esecuzione *logicamente* parallela di processi, come in un sistema multitasking dove le azioni si alternano in un ordine arbitrario.
+> **CONCORRENZA (interleaving)**: esecuzione *logicamente* parallela di processi, come in un sistema multitasking dove le azioni si alternano in un ordine arbitrario, senza alcuna assunzione sulla velocità relativa dei processi.
 > 
 > ![[Pasted image 20261214151326.png]]
-> **SINCRONIZZAZIONE**: esecuzione *fisicamente* contemporanea di azioni: più processi compiono insieme la stessa azione.
+> **SINCRONIZZAZIONE**: esecuzione *fisicamente* contemporanea di azioni: più processi compiono insieme la stessa azione. L'azione è eseguita **simultaneamente** da tutti gli LTS che la hanno nel proprio alfabeto; se uno dei processi non è pronto a eseguirla, l'azione non può avvenire.
 
-Nella composizione parallela di LTS valgono queste regole:
-
-- **Interleaving** per le transizioni specifiche di un processo (cioè assenti negli altri): si esegue **una azione alla volta in ordine arbitrario**, senza alcuna assunzione sulla velocità relativa dei processi.
-- **Sincronizzazione** sulle **etichette comuni** (quelle presenti nell'alfabeto di più LTS): l'azione è eseguita **simultaneamente** da tutti gli LTS che la hanno nel proprio alfabeto; se uno dei processi non è pronto a eseguirla, l'azione non può avvenire.
 
 > [!example] Esempio: interleaving (alfabeti disgiunti)
 > ![[Pasted image 20261214153917.png]]
@@ -427,13 +423,11 @@ Nella composizione parallela di LTS valgono queste regole:
 
 Dati due LTS $A_i=(Q_i,\Sigma_i,\delta_i,q_0^i)$, la loro composizione parallela $A_1\|A_2$ è l'LTS $(Q_1\times Q_2,\ \Sigma_1\cup\Sigma_2,\ \delta,\ (q_0^1,q_0^2))$, dove $\delta$ è definita così:
 
-**Sincronizzazione**, per ogni $a\in\Sigma_1\cap\Sigma_2$:
-$$\delta((p,q),a)=\delta_1(p,a)\times\delta_2(q,a)$$
-cioè se $p\xrightarrow{a}p'$ e $q\xrightarrow{a}q'$ allora $(p,q)\xrightarrow{a}(p',q')$.
+- **Sincronizzazione**, per ogni $a\in\Sigma_1\cap\Sigma_2$:$$\delta((p,q),a)=\delta_1(p,a)\times\delta_2(q,a)$$cioè se $p\xrightarrow{a}p'$ e $q\xrightarrow{a}q'$ allora $(p,q)\xrightarrow{a}(p',q')$.
 
-**Interleaving**, per ogni $a\notin\Sigma_1\cap\Sigma_2$:
-- se $a\in\Sigma_1$: $\delta((p,q),a)=\delta_1(p,a)\times\{q\}$, cioè se $p\xrightarrow{a}p'$ allora $(p,q)\xrightarrow{a}(p',q)$;
-- se $a\in\Sigma_2$: $\delta((p,q),a)=\{p\}\times\delta_2(q,a)$, cioè se $q\xrightarrow{a}q'$ allora $(p,q)\xrightarrow{a}(p,q')$.
+- **Interleaving**, per ogni $a\notin\Sigma_1\cap\Sigma_2$:
+	- se $a\in\Sigma_1$: $\delta((p,q),a)=\delta_1(p,a)\times\{q\}$, cioè se $p\xrightarrow{a}p'$ allora $(p,q)\xrightarrow{a}(p',q)$;
+	- se $a\in\Sigma_2$: $\delta((p,q),a)=\{p\}\times\delta_2(q,a)$, cioè se $q\xrightarrow{a}q'$ allora $(p,q)\xrightarrow{a}(p,q')$.
 
 > [!tip] A parole
 > Gli stati del sistema composto sono **coppie** di stati. Un'azione comune si fa solo se *entrambi* i processi possono farla in quel momento, e li fa avanzare entrambi. Un'azione non comune fa avanzare solo il processo a cui appartiene, lasciando fermo l'altro.
@@ -447,16 +441,8 @@ La composizione parallela è **commutativa** e **associativa**:
 
 Si può quindi scrivere semplicemente $A_1\|A_2\|\dots\|A_n$ senza parentesi.
 
-### Esempio: composizione di tre processi
-
-```
-MAKE_A   = (makeA -> ready -> used -> MAKE_A).
-MAKE_B   = (makeB -> ready -> used -> MAKE_B).
-ASSEMBLE = (ready -> assemble -> used -> ASSEMBLE).
-||FACTORY = (MAKE_A || MAKE_B || ASSEMBLE).
-```
-
-`ready` e `used` appartengono a **tutti e tre** gli alfabeti, quindi i tre processi devono sincronizzarsi su di essi. Le azioni `makeA` e `makeB`, invece, sono private e quindi vanno in interleaving: si possono fare in qualunque ordine. Ma `ready` può avvenire solo quando **sia** `MAKE_A` **sia** `MAKE_B` hanno prodotto il loro pezzo **e** `ASSEMBLE` è pronto. L'LTS ha 6 stati: i due stati intermedi `makeA`/`makeB` in entrambi gli ordini, poi `ready`, `assemble`, `used`.
+> [!example] Esempio: composizione di tre processi
+![[Pasted image 20261214155037.png]]
 
 ### Esempio: mutua esclusione in FSP (versione 1)
 
@@ -681,57 +667,3 @@ Le slide propongono quattro proprietà da verificare con TINA (alcune vere, alcu
 > Le slide chiedono esplicitamente di usare TINA per controllare; le valutazioni nella tabella sono un ragionamento sulla struttura della rete e vanno confermate eseguendo il model checker. In particolare le formule senza ipotesi di fairness sono spesso false proprio perché esistono tracce infinite "sbilanciate" (un filosofo monopolizza il sistema), esattamente come visto con `<>re1 /\ <>re2` nella mutua esclusione.
 
 ---
-
-## Riepilogo e confronti
-
-### Mappa dei concetti
-
-| Concetto | In una frase |
-|---|---|
-| Logica temporale | logica con operatori che permettono di parlare di istanti diversi |
-| LTL | logica temporale linear time: ogni esecuzione è una singola sequenza |
-| Modello LTL | sequenza infinita di mondi, ciascuno insieme di proposizioni vere |
-| LTS | NFA senza stati finali, con etichette sulle transizioni |
-| Traccia massimale | sequenza di etichette infinita o che termina in uno stato di blocco |
-| Soddisfacimento su LTS | la formula vale per tutte le tracce massimali |
-| Safety | $\Box\neg$ cattivo |
-| Liveness | $\Diamond$ buono |
-| Fairness | $\Box\Diamond$ richiesta $\Rightarrow$ $\Box\Diamond$ esecuzione |
-| Interleaving | azioni non comuni eseguite una alla volta in ordine arbitrario |
-| Sincronizzazione | azioni comuni eseguite insieme da tutti i processi coinvolti |
-| Hiding (`@`) | azioni fuori dall'alfabeto mantenuto diventano `tau` |
-| Piazza / token / transizione | stato parziale / "gettone" di attività / evento che consuma e produce token |
-| Marking | distribuzione dei token sulle piazze (stato globale) |
-| Marking graph | LTS che ha per stati i marking |
-| Rete bounded | nessuna piazza può accumulare token senza limite (grafo finito) |
-
-### Operatori temporali: formule da ricordare
-
-| Cosa | Formula |
-|---|---|
-| Dualità | $\neg\Box\varphi\equiv\Diamond\neg\varphi$ |
-| Sometime via until | $\Diamond\varphi\equiv\top\,\mathcal{U}\,\varphi$ |
-| Distribuzione | $\Diamond(\varphi\lor\psi)\equiv\Diamond\varphi\lor\Diamond\psi$, $\ \Box(\varphi\land\psi)\equiv\Box\varphi\land\Box\psi$ |
-| Negazione di next | $\neg\bigcirc\varphi\equiv\bigcirc\neg\varphi$ |
-| Negazione di until | $\neg(\varphi\,\mathcal{U}\,\psi)\equiv(\neg\psi\,\mathcal{U}\,(\neg\varphi\land\neg\psi))\lor\Box\neg\psi$ |
-
-### Flusso tipico di verifica
-
-```mermaid
-flowchart TD
-    S[Sistema reale] --> M{Come lo modello?}
-    M -->|processi concorrenti| FSP[FSP in LTSA]
-    M -->|piazze e token| PN[Rete di Petri in TINA]
-    FSP --> L[LTS]
-    PN --> MG[Marking graph = LTS]
-    MG --> L
-    L --> V[Model checker]
-    P[Proprietà in LTL<br/>safety, liveness, fairness] --> V
-    V -->|vera| OK[Proprietà soddisfatta]
-    V -->|falsa| CE[Controesempio:<br/>traccia che la viola]
-    CE --> FIX[Correggo il modello]
-    FIX --> M
-```
-
-> [!question] Domande di autoverifica
-> Perché in LTL $\Diamond\varphi$ equivale a $\top\,\mathcal{U}\,\varphi$? Che differenza c'è tra "se richiedi, entrerai" e "riuscirai a richiedere"? Perché un LTS che bloccandosi termina comunque una traccia massimale? Che cosa succede ai mondi dopo la fine di una traccia finita? Cosa differenzia interleaving e sincronizzazione nella composizione parallela e come entra in gioco l'hiding? Perché una rete di Petri unbounded non si può verificare con il marking graph?

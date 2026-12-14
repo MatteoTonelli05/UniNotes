@@ -177,20 +177,19 @@ Non servono tutti gli operatori: alcuni si ottengono dagli altri.
 > [!important] Tutti gli operatori temporali si possono esprimere usando **solo next e until** (e i connettivi proposizionali). 
 ### Relazione con gli operatori classici
 
-$sometime$ **distribuisce su or** e $always$ **distribuisce su and**:
+$sometime$ **distribuisce su or** e $always$ **distribuisce sull' and**:
 
 $$\Diamond(\varphi\lor\psi) \equiv \Diamond\varphi \lor \Diamond\psi \qquad \Box(\varphi\land\psi) \equiv \Box\varphi \land \Box\psi$$
 
+> [!fail] $\Diamond$ non distribuisce su and, e $\Box$ non distribuisce su or.
+
 Relazione con la negazione:
 
-$$\neg\bigcirc\varphi \equiv \bigcirc\neg\varphi$$
-$$\neg(\varphi\,\mathcal{U}\,\psi) \equiv (\neg\psi\ \mathcal{U}\ (\neg\varphi\land\neg\psi)) \lor \Box\neg\psi$$
+$$\neg\bigcirc\varphi \equiv \bigcirc\neg\,\varphi$$
+$$\neg\,(\varphi\,\mathcal{U}\,\psi) \equiv (\neg\,\psi\ \mathcal{U}\ (\neg\,\varphi\land\neg\,\psi)) \lor \Box\neg\,\psi$$
 
 > [!question] Come si legge la negazione dell'until
-> Dire che "$\varphi$ vale fino a $\psi$" è falso significa che succede una di due cose: o **$\varphi$ diventa falsa prima che $\psi$ sia vera** (il primo disgiunto: finché non vale $\psi$ si ha $\neg\psi$, fino a un punto in cui sia $\varphi$ sia $\psi$ sono false), oppure **$\psi$ non è mai vera** (il secondo disgiunto $\Box\neg\psi$). Nel primo caso la richiesta $\neg\psi$ prima del punto di rottura serve a garantire che $\psi$ non sia già diventata vera prima.
-
-> [!warning] Distribuzioni che NON valgono
-> $\Diamond$ non distribuisce su and, e $\Box$ non distribuisce su or. Ad esempio $\Diamond(a\land b)$ è più forte di $\Diamond a\land\Diamond b$ (nel secondo caso $a$ e $b$ possono accadere in momenti diversi).
+> Dire che "$\varphi$ vale fino a $\psi$" è falso significa che succede una di due cose: o **$\varphi$ diventa falsa prima che $\psi$ sia vera** (il primo disgiunto: finché non vale $\psi$ si ha $\neg\psi$, fino a un punto in cui sia $\varphi$ sia $\psi$ sono false), oppure **$\psi$ non è mai vera** (il secondo disgiunto $\Box\neg\,\psi$). Nel primo caso la richiesta $\neg\,\psi$ prima del punto di rottura serve a garantire che $\psi$ non sia già diventata vera prima.
 
 ### Notazione alternativa
 
@@ -202,16 +201,15 @@ Esiste una notazione testuale standard (usata dal libro) per gli operatori tempo
 | $\Box$ | **G** | **G**lobally in the future | `[]` |
 | $\bigcirc$ | **X** | ne**X**ttime | `()` |
 
-Nelle slide e negli esempi del tool si scrive quindi, per esempio, `[](en1 => (-en2 U ex1))`, dove `-` è la negazione, `/\` la congiunzione e `=>` l'implicazione.
-
 ---
-
 ## Proprietà tipiche dei sistemi software
 
 Esistono tre grandi categorie di proprietà che compaiono continuamente nella verifica dei sistemi informatici.
 
 > [!info] Safety, liveness, fairness in una riga
-> **Safety**: qualcosa di cattivo non accadrà mai. **Liveness**: qualcosa di buono prima o poi accadrà. **Fairness**: se qualcosa viene richiesto infinite volte, verrà eseguito infinite volte.
+> - **Safety**: qualcosa di cattivo non accadrà mai. 
+> - **Liveness**: qualcosa di buono prima o poi accadrà. 
+> - **Fairness**: se qualcosa viene richiesto infinite volte, verrà eseguito infinite volte.
 
 ### Safety
 
@@ -238,24 +236,42 @@ Esistono tre grandi categorie di proprietà che compaiono continuamente nella ve
 $$\Box\Diamond ready \Rightarrow \Box\Diamond run$$
 
 > [!note] Come si legge $\Box\Diamond$
-> $\Box\Diamond p$ significa "in ogni istante, prima o poi $p$ è vera", cioè **$p$ è vera infinite volte** (non sparisce definitivamente). Il suo duale $\Diamond\Box p$ significa invece "da un certo punto in poi $p$ è sempre vera". La formula di fairness dice: se un processo è pronto infinite volte, allora viene eseguito infinite volte.
+> $\Box\Diamond p$ significa "in ogni istante, prima o poi $p$ è vera", cioè **$p$ è vera infinite volte** (non sparisce definitivamente). 
+> 
+> Il suo duale $\Diamond\Box p$ significa invece "da un certo punto in poi $p$ è sempre vera". La formula di fairness dice: se un processo è pronto infinite volte, allora viene eseguito infinite volte.
 
 ---
-
 ## LTL come frammento decidibile della logica dei predicati
 
-LTL può essere vista come un **frammento** della logica dei predicati del primo ordine, ed è un frammento **decidibile** (a differenza della logica del primo ordine in generale).
+> [!abstract] Idea
+> **una formula LTL si può riscrivere come una normale formula di logica del primo ordine**, dove gli istanti di tempo diventano numeri naturali (0, 1, 2, ...) e gli operatori temporali diventano quantificatori ("esiste", "per ogni") su quei numeri.
 
-Le proposizioni $\pi_i(p)$ per $i\ge1$ vengono codificate con **predicati unari** $p(i)$ sui numeri naturali, dove la costante $z$ rappresenta 0 e $s(i)$ è la funzione successore. Una formula LTL $\varphi$ è codificata dalla formula $[\![\varphi]\!]_{s(z)}$ (si parte dall'istante 1 = $s(0)$), dove:
+| In LTL                                 | Nella logica dei predicati                       |
+| -------------------------------------- | ------------------------------------------------ |
+| mondo i-esimo                          | il numero naturale i                             |
+| "p è vera nel mondo i" (cioè π_i(p)=T) | predicato unario **p(i)**                        |
+| mondo successivo                       | funzione successore **s(i)**, cioè i+1           |
+| primo istante                          | **s(z)**, dove z è la costante che rappresenta 0 |
+> [!hint] "Unario" significa che il predicato ha un solo argomento: p(i) dice solo se p è vera o falsa all'istante i.
 
+**PROPOSIZIONE** - La formula $p$ valutata a partire dall'istante $t$ è vera. Dire $p$ all'istante $t$ significa che il predicato $p$ è vero in $t$.
 $$[\![p]\!]_t = p(t)$$
+
+**NEXT** - Non compare nessun quantificatore, ma basta spostarsi di un istante in avanti e valutare φ lì. 
 $$[\![\bigcirc\varphi]\!]_t = [\![\varphi]\!]_{s(t)}$$
+
+**SOMETIME* - "Esiste un istante t' non precedente a t in cui vale φ." Compare "≥" perché ora è incluso.
 $$[\![\Diamond\varphi]\!]_t = \exists t'\ \ t'\ge t \land [\![\varphi]\!]_{t'}$$
+
+**ALWAYS** - "Per ogni istante t' da t in poi vale φ."
 $$[\![\Box\varphi]\!]_t = \forall t'\ \ t'\ge t \to [\![\varphi]\!]_{t'}$$
+
+**UNTIL**
 $$[\![\varphi\,\mathcal{U}\,\psi]\!]_t = \exists t'\ \ t'\ge t \land [\![\psi]\!]_{t'} \land \forall t''\ (t\le t'' \land s(t'')\le t') \to [\![\varphi]\!]_{t''}$$
 
-> [!tip] Come leggerla
-> La variabile $t$ è "l'istante corrente". Next sposta $t$ al successore; sometime cerca un istante $t'$ non precedente in cui vale $\varphi$; always richiede $\varphi$ per tutti gli istanti $t'$ non precedenti; until cerca un $t'$ in cui vale $\psi$ e richiede $\varphi$ in tutti gli istanti $t''$ da $t$ fino a quello immediatamente precedente a $t'$ (la condizione $s(t'')\le t'$ equivale a $t''<t'$).
+- $∃t' (t' ≥ t ∧ [[ψ]]_{t'})$: esiste un istante t' dove vale ψ.
+- $∀t'' (t ≤ t'' ∧ s(t'') ≤ t')$: per tutti gli istanti t'' che partono da t e arrivano **fino a prima di t'**.
+- $→ [[φ]]_{t''}$: in tutti quegli istanti vale φ.
 
 ---
 
@@ -263,9 +279,18 @@ $$[\![\varphi\,\mathcal{U}\,\psi]\!]_t = \exists t'\ \ t'\ge t \land [\![\psi]\!
 
 ### LTS e tracce
 
-Un **Labeled Transition System (LTS)** è un NFA (automa a stati finiti non deterministico) **senza stati di accettazione**: è una quadrupla $(Q, \Sigma, \delta, q_0)$ con $\Sigma$ insieme di **etichette** (l'alfabeto delle azioni), $\delta$ la funzione di transizione e $q_0$ lo stato iniziale.
+Un **Labeled Transition System (LTS)** è un NFA (automa a stati finiti non deterministico) **senza stati di accettazione**.
 
-Una **traccia** di un LTS è una sequenza di etichette $l_1 l_2 l_3 \dots$ che corrisponde a un cammino che parte dallo stato iniziale. Ricorda le stringhe degli NFA, ma qui interessano soprattutto le tracce **massimali**.
+> [!abstract] Definizione formale
+> LTS è una quadrupla $(Q, \Sigma, \delta, q_0)$ con $\Sigma$ insieme di **etichette** (l'alfabeto delle azioni), $\delta$ la funzione di transizione e $q_0$ lo stato iniziale.
+
+Una **TRACCIA** di un LTS è una sequenza di etichette $l_1 l_2 l_3 \dots$ che corrisponde a un cammino che parte dallo stato iniziale. 
+
+> [!attention] Ricorda le stringhe degli NFA, ma qui interessano soprattutto le tracce **massimali**.
+> Le tracce massimali sono quelle di lunghezza infinita o che terminano in uno stato di blocco (senza transizioni di uscita)
+> 
+![[Pasted image 20261214142011.png]]
+
 
 Formalmente: una traccia $\sigma = l_1 l_2 \dots$ di $(Q,\Sigma,\delta,q_0)$ è una sequenza di etichette tale che esistono stati $q_1, q_2,\dots$ con $q_i \in \delta(q_{i-1}, l_i)$ per ogni $i = 1\dots len(\sigma)$, dove $len(\sigma)$ è la lunghezza (può valere $\infty$).
 

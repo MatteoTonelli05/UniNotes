@@ -1,0 +1,18 @@
+{
+  "mode": "single",
+  "includeSubfolders": false,
+  "pageSize": "A4",
+  "landscape": false,
+  "margin": 15,
+  "dateSource": "frontmatter",
+  "dateProperty": "date",
+  "dateFormat": "YYYY-MM-DD",
+  "includeCoverAndToc": true,
+  "pageNumbers": true,
+  "inlineCodeColors": "light",
+  "codeBlockColors": "light",
+  "useTheme": false,
+  "renderTimeout": 10,
+  "lastExportDirectory": "C:\\Users\\matte\\OneDrive\\Desktop",
+  "savedSelections": {}
+}

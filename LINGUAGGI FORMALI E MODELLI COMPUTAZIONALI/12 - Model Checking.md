@@ -485,6 +485,8 @@ Si possono **nascondere le azioni di richiesta**, così da poter comporre l'LTS 
 ![[Pasted image 20261214162056.png]]
 Nel grafo risultante tutte le transizioni `request1`/`request2` diventano `tau`, mentre `enter` ed `exit` restano visibili.
 
+![[Pasted image 20261214163226.png]]
+
 ---
 
 ## Reti di Petri
@@ -498,47 +500,7 @@ Le **reti di Petri (Petri nets)** sono un approccio **grafico** alla rappresenta
 - le **transizioni** modificano gli stati attivi: **consumano** un multi-insieme di token dalle piazze di ingresso e **generano** un nuovo multi-insieme di token nelle piazze di uscita.
 
 > [!tip] Differenza chiave con un automa
-> In un automa ordinario il sistema è in **un solo stato** alla volta. In una rete di Petri lo "stato" globale è la distribuzione dei token su **tutte** le piazze, quindi più parti del sistema sono attive insieme. Questo la rende molto più compatta per descrivere sistemi paralleli: l'equivalente automa dovrebbe elencare tutte le combinazioni.
-
-### Esempio: distributore automatico
-
-Il distributore fornisce due tipi di snack, da **15 e 20 centesimi**. Si usano monete da **10 e 5 centesimi** e il distributore **non dà resto**. Le piazze rappresentano il credito accumulato: `0c`, `5c`, `10c`, `15c`, `20c`. Le transizioni sono i depositi di monete e il ritiro della barretta.
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> 0c
-    0c --> 5c: deposit 5c
-    0c --> 10c: deposit 10c
-    5c --> 10c: deposit 5c
-    5c --> 15c: deposit 10c
-    10c --> 15c: deposit 5c
-    10c --> 20c: deposit 10c
-    15c --> 20c: deposit 5c
-    15c --> 0c: take 15c bar
-    20c --> 0c: take 20c bar
-```
-
-> [!note] Nota sul diagramma
-> Dalle slide si legge solo la struttura del distributore (stati di credito e transizioni etichettate); il disegno originale è una rete in cui il credito corrente è indicato dal token nella piazza corrispondente, quindi qui è riportato come automa equivalente per chiarezza. Si noti che da 15c si può prendere la barretta da 15 oppure aggiungere altri 5c per arrivare a 20c e prendere quella da 20; l'importo massimo è 20c perché non si dà resto.
-
-### Esempio: ristorante
-
-Una rete con tre attori: un **cameriere (Waiter)** con piazza `free` e due **clienti (Customer 1, Customer 2)**. Il flusso per ciascun cliente è: richiesta di prendere l'ordine (`Take order`), `Order taken`, il cameriere comunica alla cucina (`Tell kitchen`), il cliente attende (`wait`), il cibo viene servito (`Serve food`), il cliente mangia (`eating`).
-
-> [!important] Il punto da capire: risorsa condivisa
-> Il cameriere è **uno solo**, quindi la piazza `free` contiene un solo token. Entrambe le transizioni `Take order` dei due clienti consumano quel token: sono **in conflitto**. Solo una delle due può scattare. Questo è esattamente il meccanismo con cui le reti di Petri modellano la mutua esclusione e la competizione per le risorse.
-
-Le slide mostrano poi due **scenari**: nello scenario 1 il cameriere serve prima il cliente 1, nello scenario 2 prima il cliente 2. Sono due possibili evoluzioni della stessa rete, a seconda di quale transizione in conflitto scatta per prima. Mentre il cameriere è occupato col primo cliente, l'altro resta nello stato di attesa.
-
-### Esempio: produttore / consumatori
-
-Un **produttore** produce elementi e li invia in un **buffer** (`p3`), da cui due **consumatori** li prelevano e li consumano. Il produttore ha le piazze `ready` e `idle` e le transizioni `produce` e `send`. I consumatori accettano (`accept`), poi consumano (`consume`) e tornano `ready`. Il buffer, essendo una piazza che accumula token, funge da coda tra produttore e consumatori.
-
-> [!note] Numeri nel disegno
-> Nella figura compaiono i numeri 3 e 2 nei pressi del buffer e dei consumatori; dalle slide non è possibile distinguere con certezza se siano pesi degli archi o marcature iniziali. Il significato generale resta quello descritto: il numero di token rappresenta la capacità o il numero di consumatori/elementi disponibili.
-
-Le slide successive mostrano l'evoluzione passo passo della rete con lo spostamento dei token.
+> In un automa ordinario il sistema è in **un solo stato** alla volta. In una rete di Petri lo "stato" globale è la distribuzione dei token su **tutte** le piazze, quindi più parti del sistema sono attive insieme.
 
 ### Definizione formale
 
@@ -558,7 +520,8 @@ con $P\cap T=\emptyset$ e $P\cup T\neq\emptyset$.
 
 ### Marking, abilitazione, scatto
 
-Un **marking** $M$ è un multi-insieme di piazze, cioè una funzione $M:P\to\{0,1,2,\dots\}$ che dice quanti token ci sono in ciascuna piazza. Si scrive spesso come vettore, ad esempio $M_0=(1,0,0,0,0)$ per una rete con 5 piazze.
+Un **marking** $M$ è un multi-insieme di piazze, cioè una funzione $M:P\to\{0,1,2,\dots\}$ che dice quanti token ci sono in ciascuna piazza. Si scrive spesso come vettore, ad esempio 
+$M_0=(1,0,0,0,0)$ per una rete con 5 piazze.
 
 Una transizione $t\in T$ è **abilitata** in un marking $M$ se per ogni piazza $p\in P$:
 $$M(p)\ge W(p,t)$$
@@ -574,6 +537,8 @@ cioè si tolgono i token consumati e si aggiungono quelli prodotti.
 ### Esempio di marking
 
 Rete con 5 piazze $p_1,\dots,p_5$ e transizioni $t_1,t_2,t_3$: $t_1$ consuma da $p_1$ e produce in $p_2$ e $p_3$; $t_2$ porta il token da $p_2$ a $p_4$; $t_3$ da $p_3$ a $p_5$.
+
+![[Pasted image 20261214163605.png|439]]
 
 | Marking | Vettore $(p_1,p_2,p_3,p_4,p_5)$ | Come si ottiene |
 |---|---|---|
@@ -593,19 +558,14 @@ Il **marking graph** di una rete di Petri è un **LTS** che ne definisce il comp
 - lo **stato iniziale** è il marking iniziale $M_0$;
 - le **transizioni** dell'LTS corrispondono allo scatto di una transizione della rete: da $M$ a $M'$ etichettata con la transizione scattata $t$.
 
-Esempio nelle slide: una rete con 9 transizioni ($t_1\dots t_9$) e 5 piazze in cui un solo token si sposta; ha 5 marking, $M_0=(1,0,0,0,0)$, $M_1=(0,1,0,0,0)$, $M_2=(0,0,1,0,0)$, $M_3=(0,0,0,1,0)$, $M_4=(0,0,0,0,1)$, e le transizioni del marking graph sono le varie $t_i$ che portano da un marking all'altro (ciclo e scorciatoie).
+> [!example] ![[Pasted image 20261214163655.png|441]]
 
 ### Reti unbounded
 
 A volte il marking graph risulta **infinito**: succede quando la rete è **unbounded**, cioè può produrre una **quantità illimitata di token** in qualche piazza.
 
-> [!example] Esempio di rete unbounded
-> Si riprende la rete del fork con una transizione aggiuntiva $t_4$ che consuma i token di $p_4$ e $p_5$ e produce un token in $p_1$ e uno in $p_2$. Allora:
->
-> $M_0=(1,0,0,0,0)$, $M_1=(0,1,1,0,0)$, $M_3=(0,0,0,1,1)$,
-> $M_4=(1,1,0,0,0)$ (dopo $t_4$), $M_5=(0,2,1,0,0)$ (dopo di nuovo $t_1$).
->
-> Ogni giro di ciclo lascia un token in più in $p_2$: i marking non si ripetono mai e il grafo è infinito.
+> [!example] Esempio
+> Un ciclo che genera più token di quelli che consuma
 
 > [!warning] Conseguenza per la verifica
 > Il model checking basato sul marking graph richiede che il grafo sia **finito**, quindi funziona solo per reti **bounded**.
@@ -621,24 +581,6 @@ Su Petri net **bounded** si verifica se una formula LTL è soddisfatta **come gi
 > [!important] Cosa cambia rispetto agli LTS visti prima
 > Nel caso degli LTS etichettati le proposizioni erano le **etichette delle transizioni**. Qui le proposizioni parlano degli **stati**: gli stati sono i marking, e sono definite proposizioni che consentono di osservare le piazze. La proposizione "$p$" è **vera se e solo se la piazza $p$ contiene almeno un token**. Quindi in ogni mondo della sequenza sono vere tutte le proposizioni relative alle piazze marcate in quel marking.
 
-### Esempio: i quattro filosofi a cena
-
-Quattro filosofi siedono a un tavolo con quattro forchette, una tra ogni coppia di filosofi vicini. Per mangiare un filosofo ha bisogno di **entrambe** le forchette adiacenti. Nella rete (modello dello strumento **TINA**):
-
-- le piazze $p_8,p_9,p_{10},p_{11}$ rappresentano le **forchette** (token = forchetta libera);
-- per ogni filosofo c'è una coppia di piazze: ad esempio $p_0$ (non sta mangiando) e $p_1$ (sta mangiando) per il filosofo 1;
-- le transizioni $t_0,t_1$ fanno prendere e rilasciare le forchette del filosofo 1 (prendere = consumare i token delle due forchette e di $p_0$, produrre in $p_1$; rilasciare = l'inverso), e così le altre coppie per gli altri filosofi.
-
-Le slide propongono quattro proprietà da verificare con TINA (alcune vere, alcune false):
-
-| Formula | Significato | Valutazione |
-|---|---|---|
-| `[](-(p1 /\ p3))` | due filosofi vicini non mangiano contemporaneamente | si aspetta vera: due filosofi vicini condividono una forchetta, e quella forchetta è un solo token |
-| `[]((-p8) => (<>p8))` | una forchetta in uso verrà rilasciata | da verificare: non vale se esiste un'esecuzione in cui un filosofo non smette mai di mangiare |
-| `<>p1` | il primo filosofo mangerà | da verificare: non vale se esiste un'esecuzione in cui gli altri tengono sempre occupate le sue forchette o il sistema non lo fa mai avanzare |
-| `-(<>(p1 /\ p5))` | non si raggiunge uno stato in cui due filosofi lontani mangiano insieme | falsa: i filosofi opposti usano forchette diverse, quindi possono mangiare insieme |
-
-> [!warning] Valutazioni da confermare con il tool
-> Le slide chiedono esplicitamente di usare TINA per controllare; le valutazioni nella tabella sono un ragionamento sulla struttura della rete e vanno confermate eseguendo il model checker. In particolare le formule senza ipotesi di fairness sono spesso false proprio perché esistono tracce infinite "sbilanciate" (un filosofo monopolizza il sistema), esattamente come visto con `<>re1 /\ <>re2` nella mutua esclusione.
+> [!example] ![[Pasted image 20261214163937.png]]
 
 ---

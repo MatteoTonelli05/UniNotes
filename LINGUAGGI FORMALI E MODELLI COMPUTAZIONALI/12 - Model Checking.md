@@ -362,19 +362,13 @@ Proprietà:
 
 ### Seconda versione: alternanza forzata
 
-Nell'automa modificato (stati 0–10) si **forza l'alternanza** tra gli utenti: dopo che un utente è entrato, il turno passa all'altro. Così è sempre vero che entrambi potranno eseguire prima o poi la loro richiesta. Proprietà verificata:
+![[Pasted image 20261214150316.png|469]]
 
-```
-[](<>re1 /\ <>re2)
-```
+In questo caso si **forza l'alternanza** tra gli utenti: dopo che un utente è entrato, il turno passa all'altro. Così è sempre vero che entrambi potranno eseguire prima o poi la loro richiesta. 
 
-**Risultato: TRUE.**
-
-> [!tip] Idea progettuale
-> Il difetto del primo automa (starvation) si risolve **cambiando il modello** (aggiungendo uno stato di turno), non la formula. Questo è lo schema tipico del model checking: scrivo la proprietà, il tool trova un controesempio, correggo il modello e riverifico.
+Ora la **fairness** risulta **TRUE**
 
 ---
-
 ## Sistemi concorrenti e process algebra
 
 ### Perché le process algebra

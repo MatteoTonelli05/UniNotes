@@ -444,57 +444,36 @@ Si può quindi scrivere semplicemente $A_1\|A_2\|\dots\|A_n$ senza parentesi.
 > [!example] Esempio: composizione di tre processi
 ![[Pasted image 20261214155037.png]]
 
-### Esempio: mutua esclusione in FSP (versione 1)
-
-```
+> [!example] Esempio: mutua esclusione in FSP (versione 1)
+>
+>```
 USER1 = (request1 -> enter1 -> exit1 -> USER1).
 USER2 = (request2 -> enter2 -> exit2 -> USER2).
+>
+>CONTROLLER = (request1 -> enter1 -> exit1 -> CONTROLLER
+  >          | request2 -> enter2 -> exit2 -> CONTROLLER).
+>
+>||MUTUAL_EXCLUSION = (USER1 || USER2 || CONTROLLER).
+>```
+>
+>Tutte le azioni sono comuni a un utente e al controllore, quindi si sincronizzano sempre. Il `CONTROLLER` scegliendo il ramo 1 o il ramo 2 forza un **intero ciclo** `request → enter → exit` prima di poter servire l'altro. 
 
-CONTROLLER = (request1 -> enter1 -> exit1 -> CONTROLLER
-            | request2 -> enter2 -> exit2 -> CONTROLLER).
-
-||MUTUAL_EXCLUSION = (USER1 || USER2 || CONTROLLER).
-```
-
-Tutte le azioni sono comuni a un utente e al controllore, quindi si sincronizzano sempre. Il `CONTROLLER` scegliendo il ramo 1 o il ramo 2 forza un **intero ciclo** `request → enter → exit` prima di poter servire l'altro. L'LTS risultante ha 5 stati: da 0, o si fa il ciclo dell'utente 1 (`request1, enter1, exit1`), o quello dell'utente 2 (`request2, enter2, exit2`).
-
-> [!warning] Limite di questa soluzione
+> [!fail] Limite di questa soluzione
 > Poiché il controllore non permette a un utente di richiedere mentre l'altro è in sezione critica, il sistema è corretto per la mutua esclusione ma poco "reattivo": una richiesta arrivata durante la sezione critica dell'altro non è nemmeno modellata.
 
-### Esempio: mutua esclusione (versione 2)
-
-```
-USER1 = (request1 -> enter1 -> exit1 -> USER1).
-USER2 = (request2 -> enter2 -> exit2 -> USER2).
-
-CONTROLLER = ( request1 -> TURN1
-             | request2 -> TURN2 ),
-TURN1 = ( request2 -> enter1 -> exit1 -> TURN2
-        | enter1 -> ( request2 -> exit1 -> TURN2
-                    | exit1 -> CONTROLLER ) ),
-TURN2 = ( request1 -> enter2 -> exit2 -> TURN1
-        | enter2 -> ( request1 -> exit2 -> TURN1
-                    | exit2 -> CONTROLLER ) ).
-
-||MUTUAL_EXCLUSION = (USER1 || USER2 || CONTROLLER).
-```
-
-Qui il controllore **ricorda chi ha richiesto per primo** (`TURN1`/`TURN2`) e permette all'altro utente di mettersi in coda con la propria richiesta anche mentre il primo è in sezione critica. Poi serve a turno: chi ha atteso entra subito dopo che l'altro è uscito. L'LTS prodotto ha 11 stati (0–10).
+> [!example] Esempio: mutua esclusione (versione reattiva)
+>![[Pasted image 20261214161839.png]]
+![[Pasted image 20261214161727.png]]
 
 ### Hiding: nascondere azioni
 
 Con `P @ {a1,...,ax}` si **limita l'alfabeto** di `P` alle azioni `{a1,...,ax}`: le altre azioni non scompaiono, ma vengono **trasformate nell'azione locale `tau`**. In questo modo si evita che tali azioni vengano sincronizzate con altri processi (diventano invisibili all'esterno).
-
-```
-USER = (acquire -> use -> release -> USER) @ {acquire, release}.
-```
-
-L'LTS ha le transizioni `acquire`, `tau` (che era `use`), `release`.
-
-Formalmente, dato $A=(Q,\Sigma,\delta,q_0)$ e $\Sigma'\subseteq\Sigma$, l'LTS $A@\Sigma'=(Q,\Sigma',\delta',q_0)$ ha:
-
-- per l'azione speciale `tau`: $\delta'(p,tau)=\bigcup_{a\notin\Sigma'}\delta(p,a)$, cioè se $p\xrightarrow{a}p'$ con $a\notin\Sigma'$ allora $p\xrightarrow{tau}p'$;
-- per ogni $a\in\Sigma'$: $\delta'(p,a)=\delta(p,a)$, cioè le azioni mantenute restano invariate.
+![[Pasted image 20261214161938.png|532]]
+> [!abstract] Formalmente
+> Dato $A=(Q,\Sigma,\delta,q_0)$ e $\Sigma'\subseteq\Sigma$, l'LTS $A@\Sigma'=(Q,\Sigma',\delta',q_0)$ ha:
+>
+>- per l'azione speciale `tau`: $\delta'(p,tau)=\bigcup_{a\notin\Sigma'}\delta(p,a)$, cioè se $p\xrightarrow{a}p'$ con $a\notin\Sigma'$ allora $p\xrightarrow{tau}p'$;
+>- per ogni $a\in\Sigma'$: $\delta'(p,a)=\delta(p,a)$, cioè le azioni mantenute restano invariate.
 
 > [!note] Che cos'è `tau`
 > `tau` è l'azione **interna/invisibile**: sta per "qualcosa è successo ma da fuori non lo vedo". Non può mai essere sincronizzata con un altro processo, e non fa parte dell'alfabeto osservabile.
@@ -503,11 +482,7 @@ Formalmente, dato $A=(Q,\Sigma,\delta,q_0)$ e $\Sigma'\subseteq\Sigma$, l'LTS $A
 
 Si possono **nascondere le azioni di richiesta**, così da poter comporre l'LTS risultante con un altro LTS che usa azioni di richiesta con lo stesso nome **senza che avvenga sincronizzazione**:
 
-```
-||MUTUAL_EXCLUSION =
-   (USER1 || USER2 || CONTROLLER) @ {enter1, enter2, exit1, exit2}.
-```
-
+![[Pasted image 20261214162056.png]]
 Nel grafo risultante tutte le transizioni `request1`/`request2` diventano `tau`, mentre `enter` ed `exit` restano visibili.
 
 ---

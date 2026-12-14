@@ -79,13 +79,14 @@ $$\varphi,\psi \;\to\; p \;\mid\; \top \;\mid\; \bot \;\mid\; \neg\,\varphi \;\m
 Si considerano formule che usano proposizioni $p \in P$ *(insieme delle proposizioni)*.
 
 Un **modello** $\pi$ è una **sequenza infinita** $\pi_1, \pi_2, \pi_3, \dots$ di "mondi", dove ogni mondo è una funzione
-
 $$\pi_i : P \to \{T, F\}$$
+che a ogni proposizione associa vero o falso. 
 
-che a ogni proposizione associa vero o falso. Nei disegni si rappresenta più comodamente l'**insieme delle proposizioni vere** in quel mondo.
+> [!hint] Nei disegni degli esempi si rappresenta solo l'**insieme delle proposizioni vere** in quel mondo.
 
 > [!note] Notazione $\pi^i$
-> Con $\pi^i$ si indica la sequenza infinita ottenuta da $\pi$ **partendo dal mondo i-esimo**, cioè $\pi_i, \pi_{i+1}, \dots$. Quindi $\pi^1 = \pi$ e $\pi^2$ è $\pi$ "privata" del primo mondo. La numerazione parte da 1, non da 0.
+> Con $\pi^i$ si indica la sequenza infinita ottenuta da $\pi$ **partendo dal mondo i-esimo**, cioè $\pi_i, \pi_{i+1}, \dots$. 
+> > [!attention] La numerazione parte da 1, non da 0.
 
 ### Semantica
 

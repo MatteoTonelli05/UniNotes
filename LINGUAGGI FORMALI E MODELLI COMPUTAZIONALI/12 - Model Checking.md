@@ -373,10 +373,11 @@ Ora la **fairness** risulta **TRUE**
 
 ### Perché le process algebra
 
-I sistemi modellati da LTS sono di solito **sistemi concorrenti**: più processi interagiscono (ad esempio i due utenti che interagiscono per accedere alla sezione critica). Disegnare a mano l'LTS globale è scomodo e soggetto a errori. Le **process algebra** sono un modo naturale per rappresentare questi sistemi:
+> [!fail] I sistemi modellati da LTS sono di solito **sistemi concorrenti**: più processi interagiscono (ad esempio i due utenti che interagiscono per accedere alla sezione critica). Disegnare a mano l'LTS globale è scomodo e soggetto a errori. 
 
-- si descrive **ogni processo da solo**;
-- si **combinano** le descrizioni per ottenere l'intero sistema (l'LTS globale è calcolato dal tool).
+> [!success] Le **process algebra** sono un modo naturale per rappresentare questi sistemi:
+> - si descrive **ogni processo da solo**;
+> - si **combinano** le descrizioni per ottenere l'intero sistema (l'LTS globale è calcolato dal tool).
 
 Esistono molti tipi di process algebra (CCS, ACP, CSP, pi-calculus, ...). Nel corso si tratta **FSP (Finite State Processes)**, usato dal tool **LTSA (Labeled Transition System Analyzer)**.
 
@@ -392,45 +393,24 @@ In FSP un processo è rappresentato come un LTS: si **danno nomi agli stati** e 
 > `P @{a,b}` limita l'alfabeto di `P` ad `{a,b}` (hiding).
 > Il nome di un processo composto si scrive con il prefisso `||`.
 
-### Esempio: interruttore
+> [!example] Esempio: interruttore
+> ![[Pasted image 20261214151139.png]]
 
-```
-OFF = (on -> ON),
-ON  = (off -> OFF).
-```
-
-Due stati con `on` e `off` che si alternano. Versione concisa equivalente:
-
-```
-SWITCH = (on -> off -> SWITCH).
-```
-
-### Esempio: semaforo
-
-```
-TRAFFICLIGHT = (red -> orange -> green -> orange -> TRAFFICLIGHT).
-```
-
-Un ciclo di quattro stati. Notare che `orange` compare due volte: sono due transizioni diverse, uscenti da stati diversi, con la stessa etichetta.
-
-### Esempio: lancio della moneta
-
-```
-COIN  = (toss -> HEADS | toss -> TAILS),
-HEADS = (heads -> COIN),
-TAILS = (tails -> COIN).
-```
+> [!example] Esempio: lancio della moneta
+> ![[Pasted image 20261214151211.png]]
 
 > [!note] Non determinismo
-> Dallo stato `COIN` partono **due transizioni con la stessa etichetta** `toss`, verso stati diversi. L'LTS è quindi non deterministico: l'esito del lancio non è controllato dal chiamante. È il modo FSP di modellare una scelta che dipende dall'ambiente.
+> Dallo stato `COIN` partono **due transizioni con la stessa etichetta** `toss`, verso stati diversi. L'LTS è quindi non deterministico: l'esito del lancio non è controllato dal chiamante. 
+> 
+> È il modo FSP di modellare una scelta che dipende dall'ambiente.
 
 ### Concorrenza e sincronizzazione
 
-Due concetti da non confondere:
-
 > [!info] Definizioni
-> **Concorrenza (interleaving)**: esecuzione *logicamente* parallela di processi, come in un sistema multitasking dove le azioni si alternano in un ordine arbitrario.
-> **Sincronizzazione**: esecuzione *fisicamente* contemporanea di azioni: più processi compiono insieme la stessa azione.
+> **CONCORRENZA (interleaving)**: esecuzione *logicamente* parallela di processi, come in un sistema multitasking dove le azioni si alternano in un ordine arbitrario.
+> 
+> ![[Pasted image 20261214151326.png]]
+> **SINCRONIZZAZIONE**: esecuzione *fisicamente* contemporanea di azioni: più processi compiono insieme la stessa azione.
 
 Nella composizione parallela di LTS valgono queste regole:
 

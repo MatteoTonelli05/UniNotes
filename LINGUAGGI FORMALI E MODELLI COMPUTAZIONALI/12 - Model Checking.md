@@ -292,30 +292,32 @@ Una **TRACCIA** di un LTS è una sequenza di etichette $l_1 l_2 l_3 \dots$ che c
 ![[Pasted image 20261214142011.png]]
 
 
-Formalmente: una traccia $\sigma = l_1 l_2 \dots$ di $(Q,\Sigma,\delta,q_0)$ è una sequenza di etichette tale che esistono stati $q_1, q_2,\dots$ con $q_i \in \delta(q_{i-1}, l_i)$ per ogni $i = 1\dots len(\sigma)$, dove $len(\sigma)$ è la lunghezza (può valere $\infty$).
+> [!abstract] Formalmente 
+> Una traccia $\sigma = l_1 l_2 \dots$ di $(Q,\Sigma,\delta,q_0)$ è una sequenza di etichette tale che esistono stati $q_1, q_2,\dots$ con $q_i \in \delta(q_{i-1}, l_i)$ per ogni $i = 1\dots len(\sigma)$, dove $len(\sigma)$ è la lunghezza (può valere $\infty$).
+>
+>Una traccia è **massimale** se:
+>- ha lunghezza infinita ($len(\sigma)=\infty$), oppure
+>- termina in uno **stato di blocco**, cioè $\delta(q_{len(\sigma)}, l)=\emptyset$ per ogni $l \in \Sigma$ (nessuna transizione in uscita).
 
-Una traccia è **massimale** se:
-- ha lunghezza infinita ($len(\sigma)=\infty$), oppure
-- termina in uno **stato di blocco**, cioè $\delta(q_{len(\sigma)}, l)=\emptyset$ per ogni $l \in \Sigma$ (nessuna transizione in uscita).
-
-> [!note] Perché solo le massimali
+> [!question] Perché solo le massimali
 > Una traccia non massimale è semplicemente un "pezzo iniziale" di un'esecuzione che potrebbe proseguire. Le esecuzioni vere e proprie del sistema sono quelle che non si possono estendere: o non finiscono mai, o si fermano perché il sistema è bloccato.
 
 ### Dalle tracce ai modelli LTL
 
-Per applicare LTL a un LTS bisogna trasformare una traccia in una sequenza di mondi. La scelta fatta è: **in ogni stato (mondo) attraversato lungo la traccia vale una sola proposizione, coincidente con l'etichetta della transizione successiva**.
+> [!hint] Idea
+> Per applicare LTL a un LTS bisogna trasformare una traccia in una sequenza di mondi. 
+> La scelta fatta è: **in ogni stato (mondo) attraversato lungo la traccia vale una sola proposizione, coincidente con l'etichetta della transizione successiva**.
 
-```
-traccia:     l1      l2      l3      l4      l5   ...
-mondi:     {l1}    {l2}    {l3}    {l4}    {l5}   ...
-```
+![[Pasted image 20261214144631.png]]
 
-Formalmente, una traccia $\sigma=l_1l_2\dots$ individua il modello $\pi$ (per formule LTL con proposizioni in $\Sigma$) definito da:
-
-$$\pi_i(p)=T \iff i \le len(\sigma) \land p = l_i \qquad (i\ge1,\ p\in\Sigma)$$
+> [!abstract] Formalmente
+> Una traccia $\sigma=l_1l_2\dots$ individua il modello $\pi$ (per formule LTL con proposizioni in $\Sigma$) definito da:
+>
+>$$\pi_i(p)=T \iff i \le len(\sigma) \land p = l_i \qquad (i\ge1,\ p\in\Sigma)$$
 
 > [!warning] Che succede alle tracce finite
-> Un modello LTL è per definizione infinito. Se la traccia è finita (termina in un blocco), per $i > len(\sigma)$ nessuna proposizione è vera: dopo la fine, i mondi sono "vuoti". Questo spiega perché la clausola include $i \le len(\sigma)$.
+> Un modello LTL è per definizione infinito. 
+> Se la traccia è finita (termina in un blocco), per $i > len(\sigma)$ nessuna proposizione è vera: dopo la fine, i mondi sono "vuoti". Questo spiega perché la clausola include $i \le len(\sigma)$.
 
 > [!important] Quando un LTS soddisfa una formula
 > Un LTS **soddisfa** una formula LTL $\phi$ se i modelli $\pi$ individuati da **tutte** le sue tracce **massimali** sono tali che $\pi \models \phi$. Basta una traccia massimale che la viola perché la formula sia falsa sull'LTS; quella traccia è il **controesempio**.
@@ -324,67 +326,35 @@ $$\pi_i(p)=T \iff i \le len(\sigma) \land p = l_i \qquad (i\ge1,\ p\in\Sigma)$$
 
 ## Esempio: mutua esclusione con LTS
 
-Due utenti competono per entrare in una **sezione critica**. Le etichette sono:
-
-| Etichetta | Significato |
-|---|---|
-| `re1` / `re2` | utente 1 / utente 2 richiede di entrare |
-| `en1` / `en2` | utente 1 / utente 2 entra in sezione critica |
-| `ex1` / `ex2` | utente 1 / utente 2 esce dalla sezione critica |
-
-L'LTS ha nove stati (0–8). Lo stato 0 è l'iniziale: da lì `re1` porta in 1 e `re2` porta in 5. Gli stati 1–4 descrivono l'utente 1 che è stato il primo a muoversi, gli stati 5–8 il caso simmetrico.
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> 0
-    0 --> 1: re1
-    0 --> 5: re2
-    1 --> 2: en1
-    1 --> 3: re2
-    2 --> 0: ex1
-    2 --> 4: re2
-    3 --> 4: en1
-    4 --> 5: ex1
-    5 --> 6: re1
-    5 --> 7: en2
-    6 --> 8: en2
-    7 --> 0: ex2
-    7 --> 8: re1
-    8 --> 1: ex2
-```
-
+Due utenti competono per entrare in una **sezione critica**. 
+![[Pasted image 20261214144929.png]]
 > [!note] Come leggere gli stati
-> Stato 1: l'utente 1 ha richiesto. Stato 2: l'utente 1 è in sezione critica. Stato 3: entrambi hanno richiesto, nessuno è dentro. Stato 4: l'utente 1 è dentro e anche l'utente 2 ha richiesto (attende). Gli stati 5–8 sono lo specchio per l'utente 2. Per esempio da 4 con `ex1` si va in 5, dove ora è l'utente 2 che ha richiesto e può entrare con `en2`.
+> Stato 1: l'utente 1 ha richiesto. 
+> Stato 2: l'utente 1 è in sezione critica. 
+> Stato 3: entrambi hanno richiesto, nessuno è dentro. 
+> Stato 4: l'utente 1 è dentro e anche l'utente 2 ha richiesto (attende). 
+> 
+> Gli stati 5–8 sono lo specchio per l'utente 2. Per esempio da 4 con `ex1` si va in 5, dove ora è l'utente 2 che ha richiesto e può entrare con `en2`.
 
 ### Safety: mutua esclusione
 
 Proprietà: **i due utenti non sono mai contemporaneamente in sezione critica.** In LTL:
-
-```
-[](en1 => (-en2 U ex1)) /\ [](en2 => (-en1 U ex2))
-```
-
+![[Pasted image 20261214145051.png]]
 Significa: dopo che l'utente 1 entra, l'utente 2 non entra finché l'utente 1 non esce, e simmetricamente. **Risultato: TRUE**.
 
 ### Liveness: ogni richiesta sarà soddisfatta
 
 Proprietà: ogni volta che un utente richiede di entrare, successivamente entrerà.
 
-```
-[](re1 => (<>en1)) /\ [](re2 => (<>en2))
-```
+![[Pasted image 20261214145111.png]]
 
 **Risultato: TRUE.** Dopo una richiesta (ad esempio `re1` che porta in 1), da quello stato l'unico modo di proseguire è `en1` oppure `re2` (che porta in 3 e poi `en1` è l'unica mossa), quindi `en1` prima o poi avviene.
 
 ### Fairness: ma tutti riescono a richiedere?
 
-Si noti che il sistema è sempre pronto ad accettare la richiesta di un utente (a meno che non l'abbia già accettata). Ma siamo sicuri che la richiesta **verrà effettivamente fatta**, da entrambi? Proprietà:
-
-```
-<>re1 /\ <>re2
-```
-
+Si noti che il sistema è sempre pronto ad accettare la richiesta di un utente (a meno che non l'abbia già accettata). Ma siamo sicuri che la richiesta **verrà effettivamente fatta**, da entrambi? 
+Proprietà:
+![[Pasted image 20261214145156.png]]
 **Risultato: FALSE**, con controesempio la traccia infinita `re2-en2-ex2-re2-en2-ex2-…`: l'utente 2 monopolizza il sistema e l'utente 1 non riesce mai a richiedere.
 
 > [!warning] Differenza tra liveness e fairness in questo esempio

@@ -13,15 +13,31 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "MACHINE LEARNING/02 - Training e Valutazione Prestazioni.md",
+                "file": "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/5 - Alberi Sintattici.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "02 - Training e Valutazione Prestazioni"
+              "title": "5 - Alberi Sintattici"
+            }
+          },
+          {
+            "id": "848edfbdcdf6c843",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.16.2"
+              },
+              "icon": "lucide-book-up",
+              "title": "Note di rilascio 1.16.2"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -80,7 +96,7 @@
             }
           },
           {
-            "id": "1783b24b57aa2a48",
+            "id": "50322a50a1c65f35",
             "type": "leaf",
             "state": {
               "type": "mk-path-view",
@@ -200,10 +216,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "9c283b0b404b3a3c",
+  "active": "848edfbdcdf6c843",
   "lastOpenFiles": [
-    "Senza nome.md",
+    "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/2 - Espressioni Regolari.md",
     "MACHINE LEARNING/02 - Training e Valutazione Prestazioni.md",
+    "Senza nome.md",
     "MACHINE LEARNING/02 - Tipi di Learning.md",
     "MACHINE LEARNING/02 - Problemi di Learning.md",
     "MACHINE LEARNING/02 - In pratica.md",
@@ -238,7 +255,6 @@
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/6 - Automi a pila.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/5 - Alberi Sintattici.md",
     "MACHINE LEARNING/10 - DeepLearning.md",
-    "MACHINE LEARNING/05 - Regressione.md",
     "LINGUAGGI FORMALI E MODELLI COMPUTAZIONALI/Lab/Allegati",
     "visione/Immagini",
     "visione/Analisi di immagini binarie",
